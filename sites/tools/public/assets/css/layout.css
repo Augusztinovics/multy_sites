@@ -1,0 +1,285 @@
+/* =========================
+   PAGE LAYOUT
+========================= */
+
+body {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+main {
+    flex: 1;
+}
+
+/* =========================
+   SHARED LAYOUT
+========================= */
+
+.container {
+    width: min(100% - 2rem, var(--container-width));
+    margin-inline: auto;
+}
+
+
+/* =========================
+   HEADER
+========================= */
+
+.site-header {
+    background-color: var(--color-background);
+    border-bottom: 1px solid var(--color-border);
+    box-shadow: var(--shadow-sm);
+}
+
+.site-header .container {
+    min-height: 76px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--spacing-lg);
+}
+
+.site-header a {
+    text-decoration: none;
+}
+
+.site-brand {
+    font-size: 1.25rem;
+    font-weight: 700;
+}
+
+.main-navigation ul {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-lg);
+}
+
+
+/* =========================
+   HERO SECTION
+========================= */
+
+.hero {
+    padding-block: clamp(4rem, 10vw, 7rem);
+    text-align: center;
+
+    background-color: var(--color-surface);
+}
+
+.hero .container {
+    max-width: 900px;
+}
+
+.hero h1 {
+    margin-bottom: var(--spacing-md);
+}
+
+.hero p {
+    max-width: 650px;
+    margin-inline: auto;
+    font-size: var(--font-size-large);
+}
+
+
+/* =========================
+   SEARCH AREA
+========================= */
+
+.tool-search {
+    max-width: 700px;
+    margin: var(--spacing-xl) auto 0;
+    text-align: left;
+}
+
+.tool-search label {
+    display: block;
+    margin-bottom: var(--spacing-xs);
+    font-weight: 600;
+}
+
+.search-input-wrapper {
+    display: flex;
+    gap: var(--spacing-sm);
+}
+
+.search-input-wrapper input {
+    flex: 1;
+    min-width: 0;
+}
+
+
+/* =========================
+   SECTION HEADINGS
+========================= */
+
+.section-heading {
+    max-width: 700px;
+    margin: 0 auto var(--spacing-xl);
+    text-align: center;
+}
+
+.section-heading h2 {
+    margin-bottom: var(--spacing-sm);
+}
+
+
+/* =========================
+   POPULAR TOOLS
+========================= */
+
+.popular-tools {
+    padding-block: var(--spacing-xl);
+}
+
+
+/* =========================
+   TOOL GRID
+========================= */
+
+.tool-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--spacing-lg);
+}
+
+
+/* =========================
+   CATEGORIES
+========================= */
+
+.categories-section {
+    padding-block: var(--spacing-xl);
+    background-color: var(--color-surface);
+}
+
+.category-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--spacing-lg);
+}
+
+
+/* =========================
+   ABOUT
+========================= */
+
+.about-section {
+    padding-block: clamp(4rem, 8vw, 6rem);
+}
+
+.about-section .container {
+    max-width: 800px;
+    text-align: center;
+}
+
+.about-section h2 {
+    margin-bottom: var(--spacing-md);
+}
+
+
+/* =========================
+   FOOTER
+========================= */
+
+.site-footer {
+    padding-block: var(--spacing-lg);
+    border-top: 1px solid var(--color-border);
+    text-align: center;
+}
+
+.site-footer p {
+    font-size: var(--font-size-small);
+}
+
+/* =========================
+   RESPONSIVE LAYOUT
+========================= */
+
+@media (max-width: 900px) {
+
+    .category-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+}
+
+
+@media (max-width: 700px) {
+
+    .site-header .container {
+        flex-direction: column;
+        justify-content: center;
+        padding-block: var(--spacing-md);
+        gap: var(--spacing-sm);
+    }
+
+    .main-navigation ul {
+        gap: var(--spacing-md);
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .tool-grid,
+    .category-grid {
+        grid-template-columns: 1fr;
+    }
+
+}
+
+
+@media (max-width: 560px) {
+
+    .search-input-wrapper {
+        flex-direction: column;
+    }
+
+    .search-input-wrapper button {
+        width: 100%;
+    }
+
+}
+
+
+/* =========================
+   SEARCH PAGE
+========================= */
+
+.page-hero {
+    padding: var(--spacing-xl) 0;
+}
+
+.page-hero h1 {
+    text-align: center;
+    margin-bottom: var(--spacing-lg);
+}
+
+.page-hero .tool-search {
+    max-width: 700px;
+    margin: 0 auto;
+}
+
+.search-results-section {
+    padding: var(--spacing-xl) 0;
+}
+
+.search-results-section h2 {
+    margin-bottom: var(--spacing-sm);
+}
+
+.search-results-section #results-message {
+    margin-bottom: var(--spacing-lg);
+}
+
+/* =========================
+   CATEGORY PAGE
+========================= */
+
+.category-tools-section {
+    padding: var(--spacing-xl) 0;
+}
+
+.category-tools-section h2 {
+    margin-bottom: var(--spacing-lg);
+}

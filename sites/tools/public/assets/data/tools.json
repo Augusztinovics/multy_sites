@@ -1,0 +1,77 @@
+
+{
+    "categories": [
+        {
+            "id": "calculators",
+            "name": "Calculators",
+            "url": "/calculators/"
+        },
+        {
+            "id": "converters",
+            "name": "Converters",
+            "url": "/converters/"
+        },
+        {
+            "id": "date-time",
+            "name": "Date & Time",
+            "url": "/date-time/"
+        },
+        {
+            "id": "text",
+            "name": "Text Tools",
+            "url": "/text/"
+        },
+        {
+            "id": "developer",
+            "name": "Developer Tools",
+            "url": "/developer/"
+        },
+        {
+            "id": "other",
+            "name": "Other Tools",
+            "url": "/other/"
+        }
+    ],
+    "tools": [
+        {
+            "id": "percentage-calculator",
+            "name": "Percentage Calculator",
+            "description": "Calculate percentages quickly and easily.",
+            "category": "calculators",
+            "url": "/calculators/percentage/",
+            "keywords": ["percentage", "percent", "discount", "increase"],
+            "popular": true,
+            "status": "planned"
+        },
+        {
+            "id": "age-calculator",
+            "name": "Age Calculator",
+            "description": "Calculate your age and time between dates.",
+            "category": "calculators",
+            "url": "/calculators/age/",
+            "keywords": ["age", "birthday", "birth date"],
+            "popular": true,
+            "status": "planned"
+        },
+        {
+            "id": "word-counter",
+            "name": "Word Counter",
+            "description": "Count words, characters and sentences.",
+            "category": "text",
+            "url": "/text/word-counter/",
+            "keywords": ["word", "character", "sentence", "text"],
+            "popular": true,
+            "status": "planned"
+        },
+        {
+            "id": "json-formatter",
+            "name": "JSON Formatter",
+            "description": "Format and validate JSON data.",
+            "category": "developer",
+            "url": "/developer/json-formatter/",
+            "keywords": ["json", "format", "formatter", "validate"],
+            "popular": true,
+            "status": "planned"
+        }
+    ]
+}

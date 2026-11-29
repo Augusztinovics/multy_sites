@@ -1,0 +1,312 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- TODO: Replace placeholder brand name when brand identity is finalized -->
+    <title>Free Online Tools & Calculators | TODO: Brand Name</title>
+
+    <meta
+        name="description"
+        content="Free online calculators, converters, text utilities and developer tools. Simple, fast and easy-to-use tools directly in your browser."
+    >
+
+    <meta name="robots" content="index, follow">
+
+    <!-- TODO: Add canonical URL after production domain is registered -->
+    <!-- <link rel="canonical" href="https://example.com/"> -->
+
+    <!-- TODO: Add favicon when brand identity is finalized -->
+    <!-- <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml"> -->
+
+    <link rel="stylesheet" href="/assets/css/reset.css">
+    <link rel="stylesheet" href="/assets/css/base.css">
+    <link rel="stylesheet" href="/assets/css/layout.css">
+    <link rel="stylesheet" href="/assets/css/components.css">
+
+</head>
+
+<body>
+
+    <a class="skip-link" href="#main-content">
+        Skip to main content
+    </a>
+
+
+    <!-- =========================
+         HEADER
+    ========================== -->
+
+    <header class="site-header">
+
+        <div class="container">
+
+            <a class="site-brand" href="/" aria-label="TODO: Brand Name - Home">
+                TODO: Brand Name
+            </a>
+
+            <nav class="main-navigation" aria-label="Main navigation">
+
+                <ul>
+                    <li>
+                        <a href="/" aria-current="page">Home</a>
+                    </li>
+
+                    <li>
+                        <a href="#categories">Categories</a>
+                    </li>
+
+                    <li>
+                        <a href="#popular-tools">Popular Tools</a>
+                    </li>
+
+                    <li>
+                        <a href="#about">About</a>
+                    </li>
+                </ul>
+
+            </nav>
+
+        </div>
+
+    </header>
+
+
+    <!-- =========================
+         MAIN CONTENT
+    ========================== -->
+
+    <main id="main-content">
+
+
+        <!-- HERO -->
+
+        <section class="hero" aria-labelledby="hero-title">
+
+            <div class="container">
+
+                <h1 id="hero-title">
+                    Free Online Tools for Everyday Tasks
+                </h1>
+
+                <p>
+                    Simple, practical and easy-to-use tools.
+                    Calculate, convert, organize and get things done.
+                </p>
+
+
+                <!-- TOOL SEARCH -->
+
+                <form class="tool-search"
+                    role="search"
+                    id="tool-search-form"
+                    action="/search/"
+                    method="get"
+                >
+
+                    <label for="tool-search-input">
+                        Find a tool
+                    </label>
+
+                    <div class="search-input-wrapper">
+
+                        <input
+                            type="search"
+                            id="tool-search-input"
+                            name="q"
+                            placeholder="Search calculators, converters, text tools..."
+                            autocomplete="off"
+                        >
+
+                        <button type="submit">
+                            Search
+                        </button>
+
+                    </div>
+
+                </form>
+
+                <p
+                    class="search-results-message"
+                    id="search-results-message"
+                    role="status"
+                    aria-live="polite"
+                    hidden
+                ></p>
+
+            </div>
+
+        </section>
+
+
+        <!-- POPULAR TOOLS -->
+
+        <section
+            class="popular-tools"
+            id="popular-tools"
+            aria-labelledby="popular-title"
+        >
+
+            <div class="container">
+
+                <div class="section-heading">
+
+                    <h2 id="popular-title">Popular Tools</h2>
+
+                    <p>
+                        Quick access to useful tools.
+                    </p>
+
+                </div>
+
+
+                <div class="tool-grid" id="popular-tools-grid">
+
+                    <!-- TODO: Add actual tool links when tool pages are created -->
+
+                    <article class="tool-card" data-searchable>
+                        <h3>Percentage Calculator</h3>
+                        <p>Calculate percentages quickly and easily.</p>
+                    </article>
+
+                    <article class="tool-card" data-searchable>
+                        <h3>Age Calculator</h3>
+                        <p>Calculate your age and time between dates.</p>
+                    </article>
+
+                    <article class="tool-card" data-searchable>
+                        <h3>Word Counter</h3>
+                        <p>Count words, characters and sentences.</p>
+                    </article>
+
+                    <article class="tool-card" data-searchable>
+                        <h3>JSON Formatter</h3>
+                        <p>Format and validate JSON data.</p>
+                    </article>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- CATEGORIES -->
+
+        <section
+            class="categories-section"
+            id="categories"
+            aria-labelledby="categories-title"
+        >
+
+            <div class="container">
+
+                <div class="section-heading">
+
+                    <h2 id="categories-title">Browse Categories</h2>
+
+                    <p>
+                        Find the right tool for your task.
+                    </p>
+
+                </div>
+
+
+                <div class="category-grid" id="category-grid">
+
+                    <article class="category-card" data-searchable>
+                        <h3>Calculators</h3>
+                        <p>Percentage, finance, dates and everyday calculations.</p>
+                        <span>Coming soon</span>
+                    </article>
+
+                    <article class="category-card" data-searchable>
+                        <h3>Converters</h3>
+                        <p>Convert units, measurements, temperatures and more.</p>
+                        <span>Coming soon</span>
+                    </article>
+
+                    <article class="category-card" data-searchable>
+                        <h3>Date & Time</h3>
+                        <p>Calculate dates, time differences and working days.</p>
+                        <span>Coming soon</span>
+                    </article>
+
+                    <article class="category-card" data-searchable>
+                        <h3>Text Tools</h3>
+                        <p>Count, format, clean and transform text.</p>
+                        <span>Coming soon</span>
+                    </article>
+
+                    <article class="category-card" data-searchable>
+                        <h3>Developer Tools</h3>
+                        <p>Format JSON, encode URLs and work with data.</p>
+                        <span>Coming soon</span>
+                    </article>
+
+                    <article class="category-card" data-searchable>
+                        <h3>Other Tools</h3>
+                        <p>Useful utilities for everyday tasks.</p>
+                        <span>Coming soon</span>
+                    </article>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ABOUT -->
+
+        <section class="about-section" id="about">
+
+            <div class="container">
+
+                <h2>Simple Tools. Practical Solutions.</h2>
+
+                <p>
+                    Our goal is to provide useful online tools that are
+                    simple to understand, easy to use and accessible
+                    whenever you need them.
+                </p>
+
+                <!-- TODO: Expand this section with the final brand story -->
+
+            </div>
+
+        </section>
+
+
+    </main>
+
+
+    <!-- =========================
+         FOOTER
+    ========================== -->
+
+    <footer class="site-footer">
+
+        <div class="container">
+
+            <p>
+                &copy; 2026 TODO: Brand Name. All rights reserved.
+            </p>
+
+            <!-- TODO: Add Contact, Privacy Policy and Terms pages before public launch -->
+            <!-- TODO: Add affiliate disclosure if affiliate links are introduced -->
+
+        </div>
+
+    </footer>
+
+
+    <!-- JavaScript -->
+    <script src="/assets/js/main.js" defer></script>
+
+</body>
+</html>
