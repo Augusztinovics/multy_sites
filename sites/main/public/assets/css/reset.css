@@ -1,0 +1,75 @@
+
+/* =========================
+   CSS RESET
+========================= */
+
+/* Use predictable box sizing */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+/* Remove default margins */
+* {
+    margin: 0;
+}
+
+/* Improve text rendering */
+html {
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+}
+
+/* Base body behavior */
+body {
+    min-height: 100vh;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+}
+
+/* Media elements */
+img,
+picture,
+video,
+canvas,
+svg {
+    display: block;
+    max-width: 100%;
+}
+
+/* Form elements inherit typography */
+input,
+button,
+textarea,
+select {
+    font: inherit;
+}
+
+/* Avoid text overflow */
+p,
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    overflow-wrap: break-word;
+}
+
+/* Lists */
+ul,
+ol {
+    list-style: none;
+    padding: 0;
+}
+
+/* Links */
+a {
+    color: inherit;
+}
+
+/* Buttons */
+button {
+    cursor: pointer;
+}

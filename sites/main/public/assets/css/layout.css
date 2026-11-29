@@ -1,0 +1,165 @@
+
+/* =========================
+   SHARED LAYOUT
+========================= */
+
+.container {
+    width: min(100% - 2rem, var(--container-width));
+    margin-inline: auto;
+}
+
+
+/* =========================
+   HEADER
+========================= */
+
+.site-header {
+    border-bottom: 1px solid var(--color-border);
+    background-color: var(--color-background);
+    box-shadow: var(--shadow-sm);
+}
+
+.site-header .container {
+    min-height: 76px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--spacing-lg);
+}
+
+.site-header a {
+    text-decoration: none;
+}
+
+.site-brand {
+    font-size: 1.25rem;
+    font-weight: 700;
+}
+
+.main-navigation ul {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-lg);
+}
+
+
+/* =========================
+   HERO SECTION
+========================= */
+
+.hero {
+    padding-block: clamp(4rem, 10vw, 8rem);
+    text-align: center;
+}
+
+.hero .container {
+    max-width: 850px;
+}
+
+.hero h1 {
+    margin-bottom: var(--spacing-md);
+}
+
+.hero p {
+    max-width: 650px;
+    margin-inline: auto;
+    font-size: var(--font-size-large);
+}
+
+.hero .button {
+    display: inline-block;
+    margin-top: var(--spacing-lg);
+}
+
+
+/* =========================
+   WEBSITE DIRECTORY
+========================= */
+
+.website-directory {
+    padding-block: var(--spacing-xl);
+    background-color: var(--color-surface);
+    box-shadow: inset 0 2px 6px rgba(20, 30, 50, 0.025);
+}
+
+.section-heading {
+    max-width: 700px;
+    margin: 0 auto var(--spacing-xl);
+    text-align: center;
+}
+
+.section-heading h2 {
+    margin-bottom: var(--spacing-sm);
+}
+
+.website-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--spacing-lg);
+}
+
+
+/* =========================
+   ABOUT SECTION
+========================= */
+
+.about-section {
+    padding-block: clamp(4rem, 8vw, 6rem);
+}
+
+.about-section .container {
+    max-width: 800px;
+    text-align: center;
+}
+
+.about-section h2 {
+    margin-bottom: var(--spacing-md);
+}
+
+
+/* =========================
+   FOOTER
+========================= */
+
+.site-footer {
+    padding-block: var(--spacing-lg);
+    border-top: 1px solid var(--color-border);
+    text-align: center;
+}
+
+.site-footer p {
+    font-size: var(--font-size-small);
+}
+
+
+/* =========================
+   RESPONSIVE LAYOUT
+========================= */
+
+@media (max-width: 700px) {
+
+    .site-header .container {
+        flex-direction: column;
+        justify-content: center;
+        padding-block: var(--spacing-md);
+        gap: var(--spacing-sm);
+    }
+
+    .main-navigation ul {
+        gap: var(--spacing-md);
+    }
+
+    .website-grid {
+        grid-template-columns: 1fr;
+    }
+
+}
+
+@media (max-width: 400px) {
+
+    .main-navigation ul {
+        gap: var(--spacing-sm);
+    }
+
+}

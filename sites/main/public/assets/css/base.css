@@ -1,0 +1,160 @@
+
+/* =========================
+   DESIGN TOKENS
+========================= */
+
+:root {
+
+    /* TODO: Replace placeholder brand colors after brand identity is finalized */
+    --color-primary: #2457a6;
+    --color-primary-hover: #19447f;
+
+    --color-background: #ffffff;
+    --color-surface: #f4f6f9;
+
+    --color-text: #202631;
+    --color-text-muted: #5d6878;
+
+    --color-border: #dce1e8;
+
+    --color-focus: #e09b28;
+
+    /* Typography */
+    --font-family: Arial, Helvetica, sans-serif;
+
+    --font-size-small: 0.875rem;
+    --font-size-base: 1rem;
+    --font-size-large: 1.125rem;
+
+    --line-height-base: 1.6;
+
+    /* Layout */
+    --container-width: 1200px;
+
+    /* Spacing */
+    --spacing-xs: 0.5rem;
+    --spacing-sm: 1rem;
+    --spacing-md: 1.5rem;
+    --spacing-lg: 2rem;
+    --spacing-xl: 3rem;
+
+    /* Borders */
+    --border-radius: 8px;
+
+    /* Box Shadows */
+    /* Shadows */
+    --shadow-sm: 0 2px 6px rgba(20, 30, 50, 0.06);
+    --shadow-md: 0 4px 14px rgba(20, 30, 50, 0.09);
+    --shadow-lg: 0 8px 24px rgba(20, 30, 50, 0.10);
+
+}
+
+
+/* =========================
+   GLOBAL STYLES
+========================= */
+
+body {
+
+    font-family: var(--font-family);
+
+    font-size: var(--font-size-base);
+
+    line-height: var(--line-height-base);
+
+    color: var(--color-text);
+
+    background-color: var(--color-background);
+
+}
+
+
+/* =========================
+   TYPOGRAPHY
+========================= */
+
+h1,
+h2,
+h3 {
+
+    line-height: 1.2;
+
+    font-weight: 700;
+
+}
+
+
+h1 {
+    font-size: clamp(2rem, 5vw, 3.5rem);
+}
+
+
+h2 {
+    font-size: clamp(1.75rem, 4vw, 2.5rem);
+}
+
+
+h3 {
+    font-size: 1.25rem;
+}
+
+
+p {
+    color: var(--color-text-muted);
+}
+
+
+/* =========================
+   LINKS
+========================= */
+
+a {
+
+    color: var(--color-primary);
+
+    text-decoration-thickness: 1px;
+
+    text-underline-offset: 3px;
+
+}
+
+
+a:hover {
+    color: var(--color-primary-hover);
+}
+
+
+/* =========================
+   ACCESSIBILITY
+========================= */
+
+/* Visible keyboard focus */
+
+:focus-visible {
+
+    outline: 3px solid var(--color-focus);
+
+    outline-offset: 3px;
+
+}
+
+
+/* Respect reduced motion preferences */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+
+        scroll-behavior: auto !important;
+
+        animation-duration: 0.01ms !important;
+
+        animation-iteration-count: 1 !important;
+
+        transition-duration: 0.01ms !important;
+
+    }
+
+}
