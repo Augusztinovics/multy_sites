@@ -1,0 +1,470 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Percentage Calculator - Free Online Tool | TODO: Brand Name</title>
+
+    <meta
+        name="description"
+        content="Calculate percentages, find what percentage one number is of another, and calculate percentage increases and decreases for free."
+    >
+
+    <!-- TODO: Add canonical URL before public launch. -->
+    <!-- TODO: Add favicon when brand identity is finalized. -->
+
+    <link rel="stylesheet" href="/assets/css/reset.css">
+    <link rel="stylesheet" href="/assets/css/base.css">
+    <link rel="stylesheet" href="/assets/css/layout.css">
+    <link rel="stylesheet" href="/assets/css/components.css">
+</head>
+
+<body>
+
+    <a class="skip-link" href="#main-content">
+        Skip to main content
+    </a>
+
+    <!-- HEADER -->
+
+    <header class="site-header">
+        <div class="container">
+
+            <a href="/" class="site-logo">
+                TODO: Brand Name
+            </a>
+
+            <nav class="main-nav" aria-label="Main navigation">
+
+                <a href="/">Home</a>
+
+                <details class="nav-dropdown">
+                    <summary>Categories</summary>
+
+                    <div class="nav-dropdown-menu">
+                        <a href="/calculators/">Calculators</a>
+                        <a href="/converters/">Converters</a>
+                        <a href="/date-time/">Date & Time</a>
+                        <a href="/text/">Text Tools</a>
+                        <a href="/developer/">Developer Tools</a>
+                        <a href="/other/">Other Tools</a>
+                    </div>
+                </details>
+
+                <a href="/search/">Search</a>
+
+            </nav>
+
+        </div>
+    </header>
+
+
+    <!-- MAIN CONTENT -->
+
+    <main id="main-content">
+
+        <!-- BREADCRUMBS -->
+
+        <nav class="breadcrumbs container" aria-label="Breadcrumb">
+
+            <a href="/">Home</a>
+
+            <span aria-hidden="true">/</span>
+
+            <a href="/calculators/">Calculators</a>
+
+            <span aria-hidden="true">/</span>
+
+            <span aria-current="page">Percentage Calculator</span>
+
+        </nav>
+
+
+        <!-- TOOL INTRODUCTION -->
+
+        <section class="tool-page-intro">
+            <div class="container">
+
+                <h1>Percentage Calculator</h1>
+
+                <p>
+                    Calculate percentages quickly and easily.
+                    Find a percentage of a number, calculate percentage
+                    changes, or find what percentage one number is of another.
+                </p>
+
+            </div>
+        </section>
+
+
+        <!-- CALCULATOR -->
+
+        <section class="calculator-section">
+            <div class="container">
+
+                <div class="calculator-grid">
+
+
+                    <!-- 1. PERCENTAGE OF A NUMBER -->
+
+                    <article class="calculator-card">
+
+                        <h2>What is X% of Y?</h2>
+
+                        <p>
+                            Calculate a percentage of a given number.
+                        </p>
+
+                        <form
+                            class="calculator-form"
+                            data-calculator="percentage-of"
+                        >
+
+                            <div class="form-group">
+
+                                <label for="percentage-value">
+                                    Percentage (%)
+                                </label>
+
+                                <input
+                                    type="number"
+                                    id="percentage-value"
+                                    name="percentage"
+                                    step="any"
+                                    placeholder="e.g. 20"
+                                    required
+                                >
+
+                            </div>
+
+                            <div class="form-group">
+
+                                <label for="percentage-total">
+                                    Number
+                                </label>
+
+                                <input
+                                    type="number"
+                                    id="percentage-total"
+                                    name="number"
+                                    step="any"
+                                    placeholder="e.g. 150"
+                                    required
+                                >
+
+                            </div>
+
+                            <button type="submit">
+                                Calculate
+                            </button>
+
+                            <output
+                                class="calculator-result"
+                                aria-live="polite"
+                            ></output>
+
+                        </form>
+
+                    </article>
+
+
+                    <!-- 2. WHAT PERCENTAGE -->
+
+                    <article class="calculator-card">
+
+                        <h2>X is what percentage of Y?</h2>
+
+                        <p>
+                            Find the percentage that one number
+                            represents of another.
+                        </p>
+
+                        <form
+                            class="calculator-form"
+                            data-calculator="what-percentage"
+                        >
+
+                            <div class="form-group">
+
+                                <label for="percentage-part">
+                                    Part
+                                </label>
+
+                                <input
+                                    type="number"
+                                    id="percentage-part"
+                                    name="part"
+                                    step="any"
+                                    placeholder="e.g. 30"
+                                    required
+                                >
+
+                            </div>
+
+                            <div class="form-group">
+
+                                <label for="percentage-whole">
+                                    Whole
+                                </label>
+
+                                <input
+                                    type="number"
+                                    id="percentage-whole"
+                                    name="whole"
+                                    step="any"
+                                    placeholder="e.g. 150"
+                                    required
+                                >
+
+                            </div>
+
+                            <button type="submit">
+                                Calculate
+                            </button>
+
+                            <output
+                                class="calculator-result"
+                                aria-live="polite"
+                            ></output>
+
+                        </form>
+
+                    </article>
+
+
+                    <!-- 3. PERCENTAGE INCREASE -->
+
+                    <article class="calculator-card">
+
+                        <h2>Percentage Increase</h2>
+
+                        <p>
+                            Calculate how much a value has increased
+                            in percentage terms.
+                        </p>
+
+                        <form
+                            class="calculator-form"
+                            data-calculator="percentage-increase"
+                        >
+
+                            <div class="form-group">
+
+                                <label for="increase-original">
+                                    Original Value
+                                </label>
+
+                                <input
+                                    type="number"
+                                    id="increase-original"
+                                    name="original"
+                                    step="any"
+                                    placeholder="e.g. 100"
+                                    required
+                                >
+
+                            </div>
+
+                            <div class="form-group">
+
+                                <label for="increase-new">
+                                    New Value
+                                </label>
+
+                                <input
+                                    type="number"
+                                    id="increase-new"
+                                    name="new"
+                                    step="any"
+                                    placeholder="e.g. 120"
+                                    required
+                                >
+
+                            </div>
+
+                            <button type="submit">
+                                Calculate
+                            </button>
+
+                            <output
+                                class="calculator-result"
+                                aria-live="polite"
+                            ></output>
+
+                        </form>
+
+                    </article>
+
+
+                    <!-- 4. PERCENTAGE DECREASE -->
+
+                    <article class="calculator-card">
+
+                        <h2>Percentage Decrease</h2>
+
+                        <p>
+                            Calculate how much a value has decreased
+                            in percentage terms.
+                        </p>
+
+                        <form
+                            class="calculator-form"
+                            data-calculator="percentage-decrease"
+                        >
+
+                            <div class="form-group">
+
+                                <label for="decrease-original">
+                                    Original Value
+                                </label>
+
+                                <input
+                                    type="number"
+                                    id="decrease-original"
+                                    name="original"
+                                    step="any"
+                                    placeholder="e.g. 150"
+                                    required
+                                >
+
+                            </div>
+
+                            <div class="form-group">
+
+                                <label for="decrease-new">
+                                    New Value
+                                </label>
+
+                                <input
+                                    type="number"
+                                    id="decrease-new"
+                                    name="new"
+                                    step="any"
+                                    placeholder="e.g. 120"
+                                    required
+                                >
+
+                            </div>
+
+                            <button type="submit">
+                                Calculate
+                            </button>
+
+                            <output
+                                class="calculator-result"
+                                aria-live="polite"
+                            ></output>
+
+                        </form>
+
+                    </article>
+
+
+                </div>
+
+            </div>
+        </section>
+
+
+        <!-- EXPLANATION -->
+
+        <section class="tool-explanation">
+            <div class="container">
+                <h2>How to Calculate Percentages</h2>
+
+                <p>A percentage represents a number as a fraction of 100. It is commonly used for calculating discounts, price changes, taxes, proportions, and much more.</p>
+
+                <h3>How to calculate a percentage of a number</h3>
+
+                <p>To calculate a percentage of a number, multiply the number by the percentage and divide by 100.</p>
+
+                <p><b>Formula:</b></p>
+
+                <p>Percentage x Number ÷ 100</p>
+
+                <p><b>Example:</b></p>
+
+                <p>What is 20% of 150?</p>
+
+                <p>20 x 150 ÷ 100 = 30</p>
+
+                <p>The answer is <b>30</b>.</p>
+
+                <h3>How to calculate what percentage one number is of another</h3>
+
+                <p>Divide the first number by the total number and multiply the result by 100.</p>
+
+                <p><b>Formula:</b></p>
+
+                <p>(Part ÷ Whole) x 100</p>
+
+                <p><b>Example:</b></p>
+
+                <p>What percentage is 30 of 150?</p>
+
+                <p>(30 ÷ 150) x 100 = 20%</p>
+
+                <p>The answer is <b>20%</b>.</p>
+
+                <h3>How to calculate percentage increase</h3>
+
+                <p>Subtract the original value from the new value, divide the difference by the original value, and multiply by 100.</p>
+
+                <p><b>Formula:</b></p>
+
+                <p>((New Value - Original Value) ÷ Original Value) x 100</p>
+
+                <p><b>Example:</b></p>
+
+                <p>A price increases from 100 to 120.</p>
+
+                <p>((120 - 100) ÷ 100) x 100 = 20%</p>
+
+                <p>The increase is <b>20%</b>.</p>
+
+                <h3>How to calculate percentage decrease</h3>
+
+                <p>Subtract the new value from the original value, divide the difference by the original value, and multiply by 100.</p>
+
+                <p><b>Formula:</b></p>
+
+                <p>((Original Value - New Value) ÷ Original Value) x 100</p>
+
+                <p><b>Example:</b></p>
+
+                <p>A price decreases from 150 to 120.</p>
+
+                <p>((150 - 120) ÷ 150) x 100 = 20%</p>
+
+                <p>The decrease is <b>20%</b>.</p>
+
+            </div>
+        </section>
+
+    </main>
+
+
+    <!-- FOOTER -->
+
+    <footer class="site-footer">
+        <div class="container">
+
+            <p>
+                &copy; <span id="current-year"></span>
+                TODO: Brand Name.
+                All rights reserved.
+            </p>
+
+            <!-- TODO: Add Privacy Policy, Contact and Affiliate Disclosure links. -->
+
+        </div>
+    </footer>
+
+
+    <script src="/assets/js/percentage-calculator.js" defer></script>
+
+</body>
+</html>
