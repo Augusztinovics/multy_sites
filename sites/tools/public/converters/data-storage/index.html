@@ -1,0 +1,197 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Data Storage Converter - Free Online Tool | TODO: Brand Name</title>
+
+    <meta
+        name="description"
+        content="Convert data storage units between bits, bytes, kilobytes, megabytes, gigabytes, terabytes and binary units."
+    >
+
+    <meta name="robots" content="index, follow">
+
+    <!-- TODO: Add canonical URL before launch -->
+    <!-- TODO: Add favicon when brand identity is decided -->
+
+    <link rel="stylesheet" href="/assets/css/reset.css">
+    <link rel="stylesheet" href="/assets/css/base.css">
+    <link rel="stylesheet" href="/assets/css/layout.css">
+    <link rel="stylesheet" href="/assets/css/components.css">
+</head>
+
+<body>
+
+    <a href="#main-content" class="skip-link">Skip to content</a>
+
+    <header class="site-header">
+        <div class="container header-content">
+
+            <a href="/" class="site-logo">TODO: Brand Name</a>
+
+            <nav class="main-nav" aria-label="Main navigation">
+                <a href="/">Home</a>
+
+                <details class="nav-dropdown">
+                    <summary>Categories</summary>
+
+                    <div class="nav-dropdown-menu">
+                        <a href="/calculators/">Calculators</a>
+                        <a href="/converters/">Converters</a>
+                        <a href="/date-time/">Date & Time</a>
+                        <a href="/text/">Text Tools</a>
+                        <a href="/developer/">Developer Tools</a>
+                        <a href="/other/">Other Tools</a>
+                    </div>
+                </details>
+
+                <a href="/search/">Search</a>
+            </nav>
+
+        </div>
+    </header>
+
+    <main id="main-content">
+
+        <nav class="breadcrumbs container" aria-label="Breadcrumb">
+            <a href="/">Home</a>
+            <span aria-hidden="true">/</span>
+            <a href="/converters/">Converters</a>
+            <span aria-hidden="true">/</span>
+            <span aria-current="page">Data Storage Converter</span>
+        </nav>
+
+        <section class="tool-page-intro">
+            <div class="container">
+                <h1>Data Storage Converter</h1>
+                <p>
+                    Convert digital storage units between decimal and binary measurements.
+                </p>
+            </div>
+        </section>
+
+        <section class="calculator-section container">
+
+            <div class="calculator-card converter-card">
+
+                <form id="data-storage-converter-form" class="converter-form">
+
+                    <div class="converter-input-group">
+
+                        <div class="form-group">
+                            <label for="data-storage-value">Amount</label>
+                            <input
+                                type="number"
+                                id="data-storage-value"
+                                name="value"
+                                value="1"
+                                step="any"
+                                required
+                            >
+                        </div>
+
+                        <div class="form-group">
+                            <label for="data-storage-from">From</label>
+                            <select id="data-storage-from" name="from">
+                                <option value="bit">Bits (b)</option>
+                                <option value="byte" selected>Bytes (B)</option>
+                                <option value="kb">Kilobytes (KB)</option>
+                                <option value="mb">Megabytes (MB)</option>
+                                <option value="gb">Gigabytes (GB)</option>
+                                <option value="tb">Terabytes (TB)</option>
+                                <option value="kib">Kibibytes (KiB)</option>
+                                <option value="mib">Mebibytes (MiB)</option>
+                                <option value="gib">Gibibytes (GiB)</option>
+                                <option value="tib">Tebibytes (TiB)</option>
+                            </select>
+                        </div>
+
+                        <button
+                            type="button"
+                            id="swap-units"
+                            class="converter-swap-button"
+                            aria-label="Swap units"
+                            title="Swap units"
+                        >
+                            ⇄
+                        </button>
+
+                        <div class="form-group">
+                            <label for="data-storage-to">To</label>
+                            <select id="data-storage-to" name="to">
+                                <option value="bit">Bits (b)</option>
+                                <option value="byte">Bytes (B)</option>
+                                <option value="kb">Kilobytes (KB)</option>
+                                <option value="mb" selected>Megabytes (MB)</option>
+                                <option value="gb">Gigabytes (GB)</option>
+                                <option value="tb">Terabytes (TB)</option>
+                                <option value="kib">Kibibytes (KiB)</option>
+                                <option value="mib">Mebibytes (MiB)</option>
+                                <option value="gib">Gibibytes (GiB)</option>
+                                <option value="tib">Tebibytes (TiB)</option>
+                            </select>
+                        </div>
+
+                    </div>
+
+                    <button type="submit" class="button">
+                        Convert
+                    </button>
+
+                </form>
+
+                <output
+                    id="data-storage-result"
+                    class="calculator-result converter-result"
+                    aria-live="polite"
+                >
+                    Enter an amount to convert.
+                </output>
+
+            </div>
+
+        </section>
+
+        <section class="tool-explanation container">
+
+            <h2>Data Storage Conversion</h2>
+
+            <p>
+                Digital information is measured in bits and bytes.
+                Decimal units use multiples of 1,000, while binary units
+                use multiples of 1,024.
+            </p>
+
+            <h3>Common Data Storage Conversions</h3>
+
+            <ul>
+                <li>1 byte = 8 bits</li>
+                <li>1 kilobyte (KB) = 1,000 bytes</li>
+                <li>1 megabyte (MB) = 1,000 kilobytes</li>
+                <li>1 gigabyte (GB) = 1,000 megabytes</li>
+                <li>1 kibibyte (KiB) = 1,024 bytes</li>
+                <li>1 mebibyte (MiB) = 1,024 kibibytes</li>
+                <li>1 gibibyte (GiB) = 1,024 mebibytes</li>
+            </ul>
+
+        </section>
+
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <p>
+                &copy; <span id="current-year"></span> TODO: Brand Name.
+                All rights reserved.
+            </p>
+        </div>
+    </footer>
+
+    <script src="/assets/js/data-storage-converter.js" defer></script>
+
+</body>
+</html>

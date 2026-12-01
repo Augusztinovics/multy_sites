@@ -1,0 +1,208 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Weight Converter - Free Online Tool | TODO: Brand Name</title>
+
+    <meta
+        name="description"
+        content="Convert weight and mass measurements between metric and imperial units, including milligrams, grams, kilograms, tonnes, ounces and pounds."
+    >
+
+    <meta name="robots" content="index, follow">
+
+    <!-- TODO: Add canonical URL before public launch. -->
+    <!-- TODO: Add favicon when brand identity is decided. -->
+
+    <link rel="stylesheet" href="/assets/css/reset.css">
+    <link rel="stylesheet" href="/assets/css/base.css">
+    <link rel="stylesheet" href="/assets/css/layout.css">
+    <link rel="stylesheet" href="/assets/css/components.css">
+</head>
+
+<body>
+
+    <a href="#main-content" class="skip-link">Skip to content</a>
+
+    <header class="site-header">
+        <div class="container header-inner">
+
+            <a href="/" class="site-logo">TODO: Brand Name</a>
+
+            <nav class="main-nav" aria-label="Main navigation">
+                <a href="/">Home</a>
+
+                <details class="nav-dropdown">
+                    <summary>Categories</summary>
+
+                    <div class="nav-dropdown-menu">
+                        <a href="/calculators/">Calculators</a>
+                        <a href="/converters/">Converters</a>
+                        <a href="/date-time/">Date &amp; Time</a>
+                        <a href="/text/">Text Tools</a>
+                        <a href="/developer/">Developer Tools</a>
+                        <a href="/other/">Other Tools</a>
+                    </div>
+                </details>
+
+                <a href="/search/">Search</a>
+            </nav>
+
+        </div>
+    </header>
+
+    <nav class="breadcrumbs container" aria-label="Breadcrumb">
+        <a href="/">Home</a>
+        <span aria-hidden="true">/</span>
+        <a href="/converters/">Converters</a>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">Weight Converter</span>
+    </nav>
+
+    <main id="main-content">
+
+        <section class="tool-page-intro container">
+            <h1>Weight Converter</h1>
+
+            <p>
+                Convert weight and mass measurements quickly and easily.
+                Switch between metric and imperial units, including
+                milligrams, grams, kilograms, tonnes, ounces and pounds.
+            </p>
+        </section>
+
+        <!-- CONVERTER -->
+        <section class="calculator-section container">
+
+            <article class="calculator-card converter-card">
+
+                <form id="weight-converter-form" class="converter-form">
+
+                    <div class="converter-input-group">
+
+                        <div class="form-group">
+                            <label for="weight-value">Amount</label>
+
+                            <input
+                                type="number"
+                                id="weight-value"
+                                name="value"
+                                value="1"
+                                step="any"
+                                required
+                            >
+                        </div>
+
+                        <div class="form-group">
+                            <label for="weight-from">From</label>
+
+                            <select id="weight-from" name="from" required>
+                                <option value="mg">Milligrams (mg)</option>
+                                <option value="g">Grams (g)</option>
+                                <option value="kg" selected>Kilograms (kg)</option>
+                                <option value="tonne">Metric Tonnes (t)</option>
+                                <option value="oz">Ounces (oz)</option>
+                                <option value="lb">Pounds (lb)</option>
+                            </select>
+                        </div>
+
+                    </div>
+
+                    <button
+                        type="button"
+                        id="swap-units"
+                        class="converter-swap-button"
+                        aria-label="Swap conversion units"
+                        title="Swap units"
+                    >
+                        ⇅
+                    </button>
+
+                    <div class="converter-input-group">
+
+                        <div class="form-group">
+                            <label for="weight-to">To</label>
+
+                            <select id="weight-to" name="to" required>
+                                <option value="mg">Milligrams (mg)</option>
+                                <option value="g">Grams (g)</option>
+                                <option value="kg">Kilograms (kg)</option>
+                                <option value="tonne">Metric Tonnes (t)</option>
+                                <option value="oz">Ounces (oz)</option>
+                                <option value="lb" selected>Pounds (lb)</option>
+                            </select>
+                        </div>
+
+                    </div>
+
+                    <button type="submit">Convert</button>
+
+                </form>
+
+                <output
+                    id="weight-result"
+                    class="calculator-result converter-result"
+                    aria-live="polite"
+                ></output>
+
+            </article>
+
+        </section>
+
+        <!-- EXPLANATION -->
+        <section class="tool-explanation">
+            <div class="container">
+
+                <h2>How to Convert Weight Units</h2>
+
+                <p>
+                    Weight and mass measurements are used in everyday life,
+                    cooking, shopping, science and industry. This converter
+                    helps you switch between metric and imperial units.
+                </p>
+
+                <h2>Metric and Imperial Weight Measurements</h2>
+
+                <p>
+                    The metric system uses milligrams, grams, kilograms
+                    and metric tonnes. The imperial system commonly uses
+                    ounces and pounds.
+                </p>
+
+                <h2>Common Weight Conversions</h2>
+
+                <ul>
+                    <li>1 gram = 1,000 milligrams</li>
+                    <li>1 kilogram = 1,000 grams</li>
+                    <li>1 metric tonne = 1,000 kilograms</li>
+                    <li>1 ounce = 28.349523125 grams</li>
+                    <li>1 pound = 16 ounces</li>
+                    <li>1 pound = 453.59237 grams</li>
+                </ul>
+
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+
+            <p>
+                &copy; <span id="current-year"></span>
+                TODO: Brand Name. All rights reserved.
+            </p>
+
+            <!-- TODO: Add Privacy Policy, Terms, Contact and Affiliate Disclosure links. -->
+
+        </div>
+    </footer>
+
+    <script src="/assets/js/weight-converter.js" defer></script>
+
+</body>
+</html>

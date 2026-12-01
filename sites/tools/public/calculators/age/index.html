@@ -1,0 +1,207 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Age Calculator - Free Online Tool | TODO: Brand Name</title>
+
+    <meta
+        name="description"
+        content="Calculate your exact age in years, months, and days. Find out how many days you have lived or calculate your age on a specific date."
+    >
+
+    <meta name="robots" content="index, follow">
+
+    <!-- TODO: Add canonical URL before public launch. -->
+    <!-- TODO: Add favicon when brand identity is decided. -->
+
+    <link rel="stylesheet" href="/assets/css/reset.css">
+    <link rel="stylesheet" href="/assets/css/base.css">
+    <link rel="stylesheet" href="/assets/css/layout.css">
+    <link rel="stylesheet" href="/assets/css/components.css">
+</head>
+
+<body>
+
+    <a href="#main-content" class="skip-link">Skip to content</a>
+
+    <header class="site-header">
+        <div class="container header-inner">
+
+            <a href="/" class="site-logo">TODO: Brand Name</a>
+
+            <nav class="main-nav" aria-label="Main navigation">
+                <a href="/">Home</a>
+
+                <details class="nav-dropdown">
+                    <summary>Categories</summary>
+
+                    <div class="nav-dropdown-menu">
+                        <a href="/calculators/">Calculators</a>
+                        <a href="/converters/">Converters</a>
+                        <a href="/date-time/">Date &amp; Time</a>
+                        <a href="/text/">Text Tools</a>
+                        <a href="/developer/">Developer Tools</a>
+                        <a href="/other/">Other Tools</a>
+                    </div>
+                </details>
+
+                <a href="/search/">Search</a>
+            </nav>
+
+        </div>
+    </header>
+
+    <nav class="breadcrumbs container" aria-label="Breadcrumb">
+        <a href="/">Home</a>
+        <span aria-hidden="true">/</span>
+        <a href="/calculators/">Calculators</a>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">Age Calculator</span>
+    </nav>
+
+    <main id="main-content">
+
+        <section class="tool-page-intro container">
+            <h1>Age Calculator</h1>
+
+            <p>
+                Calculate your exact age in years, months, and days.
+                You can also find out how many days you have lived
+                or calculate your age on a specific date.
+            </p>
+        </section>
+
+        <section class="calculator-section container">
+
+            <div class="calculator-grid">
+
+                <!-- AGE CALCULATOR -->
+                <article class="calculator-card">
+
+                    <h2>Calculate Your Age</h2>
+
+                    <p>Enter your date of birth to calculate your current age.</p>
+
+                    <form class="calculator-form" id="age-calculator-form">
+
+                        <div class="form-group">
+                            <label for="birth-date">Date of Birth</label>
+                            <input
+                                type="date"
+                                id="birth-date"
+                                name="birthDate"
+                                required
+                            >
+                        </div>
+
+                        <button type="submit">Calculate Age</button>
+
+                        <output
+                            class="calculator-result"
+                            id="age-result"
+                            aria-live="polite"
+                        ></output>
+
+                    </form>
+
+                </article>
+
+                <!-- AGE ON SPECIFIC DATE -->
+                <article class="calculator-card">
+
+                    <h2>Age on a Specific Date</h2>
+
+                    <p>Find out how old you were or will be on a particular date.</p>
+
+                    <form class="calculator-form" id="specific-age-form">
+
+                        <div class="form-group">
+                            <label for="specific-birth-date">Date of Birth</label>
+                            <input
+                                type="date"
+                                id="specific-birth-date"
+                                name="birthDate"
+                                required
+                            >
+                        </div>
+
+                        <div class="form-group">
+                            <label for="target-date">Calculate Age On</label>
+                            <input
+                                type="date"
+                                id="target-date"
+                                name="targetDate"
+                                required
+                            >
+                        </div>
+
+                        <button type="submit">Calculate Age</button>
+
+                        <output
+                            class="calculator-result"
+                            id="specific-age-result"
+                            aria-live="polite"
+                        ></output>
+
+                    </form>
+
+                </article>
+
+            </div>
+
+        </section>
+
+        <section class="tool-explanation">
+            <div class="container">
+
+                <h2>How to Calculate Your Age</h2>
+
+                <p>
+                    Your age is calculated by comparing your date of birth
+                    with the current date or another selected date.
+                </p>
+
+                <p>
+                    The calculation takes years, months, and days into account,
+                    including leap years and different month lengths.
+                </p>
+
+                <h2>How Does the Age Calculator Work?</h2>
+
+                <p>
+                    Enter your date of birth and the calculator determines
+                    the time elapsed between that date and the selected
+                    calculation date.
+                </p>
+
+                <p>
+                    You can use this calculator to find your current age
+                    or determine your age on a past or future date.
+                </p>
+
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+
+            <p>
+                &copy; <span id="current-year"></span>
+                TODO: Brand Name. All rights reserved.
+            </p>
+
+            <!-- TODO: Add Privacy Policy, Terms, Contact and Affiliate Disclosure links. -->
+
+        </div>
+    </footer>
+
+    <script src="/assets/js/age-calculator.js" defer></script>
+
+</body>
+</html>

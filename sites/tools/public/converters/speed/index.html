@@ -1,0 +1,185 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Speed Converter - Free Online Tool | TODO: Brand Name</title>
+
+    <meta
+        name="description"
+        content="Convert speed measurements between meters per second, kilometers per hour, miles per hour, feet per second and knots."
+    >
+
+    <meta name="robots" content="index, follow">
+
+    <!-- TODO: Add canonical URL before launch -->
+    <!-- TODO: Add favicon when brand identity is decided -->
+
+    <link rel="stylesheet" href="/assets/css/reset.css">
+    <link rel="stylesheet" href="/assets/css/base.css">
+    <link rel="stylesheet" href="/assets/css/layout.css">
+    <link rel="stylesheet" href="/assets/css/components.css">
+</head>
+
+<body>
+
+    <a href="#main-content" class="skip-link">Skip to content</a>
+
+    <header class="site-header">
+        <div class="container header-content">
+
+            <a href="/" class="site-logo">TODO: Brand Name</a>
+
+            <nav class="main-nav" aria-label="Main navigation">
+                <a href="/">Home</a>
+
+                <details class="nav-dropdown">
+                    <summary>Categories</summary>
+
+                    <div class="nav-dropdown-menu">
+                        <a href="/calculators/">Calculators</a>
+                        <a href="/converters/">Converters</a>
+                        <a href="/date-time/">Date & Time</a>
+                        <a href="/text/">Text Tools</a>
+                        <a href="/developer/">Developer Tools</a>
+                        <a href="/other/">Other Tools</a>
+                    </div>
+                </details>
+
+                <a href="/search/">Search</a>
+            </nav>
+
+        </div>
+    </header>
+
+    <main id="main-content">
+
+        <nav class="breadcrumbs container" aria-label="Breadcrumb">
+            <a href="/">Home</a>
+            <span aria-hidden="true">/</span>
+            <a href="/converters/">Converters</a>
+            <span aria-hidden="true">/</span>
+            <span aria-current="page">Speed Converter</span>
+        </nav>
+
+        <section class="tool-page-intro">
+            <div class="container">
+                <h1>Speed Converter</h1>
+                <p>
+                    Convert speed measurements between metric and imperial units.
+                </p>
+            </div>
+        </section>
+
+        <section class="calculator-section container">
+
+            <div class="calculator-card converter-card">
+
+                <form id="speed-converter-form" class="converter-form">
+
+                    <div class="converter-input-group">
+
+                        <div class="form-group">
+                            <label for="speed-value">Amount</label>
+                            <input
+                                type="number"
+                                id="speed-value"
+                                name="value"
+                                value="100"
+                                step="any"
+                                required
+                            >
+                        </div>
+
+                        <div class="form-group">
+                            <label for="speed-from">From</label>
+                            <select id="speed-from" name="from">
+                                <option value="ms">Meters per second (m/s)</option>
+                                <option value="kmh" selected>Kilometers per hour (km/h)</option>
+                                <option value="mph">Miles per hour (mph)</option>
+                                <option value="fts">Feet per second (ft/s)</option>
+                                <option value="kn">Knots (kn)</option>
+                            </select>
+                        </div>
+
+                        <button
+                            type="button"
+                            id="swap-units"
+                            class="converter-swap-button"
+                            aria-label="Swap units"
+                            title="Swap units"
+                        >
+                            ⇄
+                        </button>
+
+                        <div class="form-group">
+                            <label for="speed-to">To</label>
+                            <select id="speed-to" name="to">
+                                <option value="ms">Meters per second (m/s)</option>
+                                <option value="kmh">Kilometers per hour (km/h)</option>
+                                <option value="mph" selected>Miles per hour (mph)</option>
+                                <option value="fts">Feet per second (ft/s)</option>
+                                <option value="kn">Knots (kn)</option>
+                            </select>
+                        </div>
+
+                    </div>
+
+                    <button type="submit" class="button">
+                        Convert
+                    </button>
+
+                </form>
+
+                <output
+                    id="speed-result"
+                    class="calculator-result converter-result"
+                    aria-live="polite"
+                >
+                    Enter a speed to convert.
+                </output>
+
+            </div>
+
+        </section>
+
+        <section class="tool-explanation container">
+
+            <h2>Speed Conversion</h2>
+
+            <p>
+                Speed measures how far an object travels over a period of time.
+                This converter supports commonly used metric, imperial and
+                nautical speed units.
+            </p>
+
+            <h3>Common Speed Conversions</h3>
+
+            <ul>
+                <li>1 meter per second = 3.6 kilometers per hour</li>
+                <li>1 kilometer per hour ≈ 0.621371 miles per hour</li>
+                <li>1 mile per hour ≈ 1.609344 kilometers per hour</li>
+                <li>1 knot = 1.852 kilometers per hour</li>
+                <li>1 meter per second ≈ 3.28084 feet per second</li>
+            </ul>
+
+        </section>
+
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <p>
+                &copy; <span id="current-year"></span> TODO: Brand Name.
+                All rights reserved.
+            </p>
+        </div>
+    </footer>
+
+    <script src="/assets/js/speed-converter.js" defer></script>
+
+</body>
+</html>

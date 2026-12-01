@@ -1,0 +1,203 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Temperature Converter - Free Online Tool | TODO: Brand Name</title>
+
+    <meta
+        name="description"
+        content="Convert temperatures between Celsius, Fahrenheit and Kelvin. Calculate temperature values quickly and accurately with our free online temperature converter."
+    >
+
+    <meta name="robots" content="index, follow">
+
+    <!-- TODO: Add canonical URL before public launch. -->
+    <!-- TODO: Add favicon when brand identity is decided. -->
+
+    <link rel="stylesheet" href="/assets/css/reset.css">
+    <link rel="stylesheet" href="/assets/css/base.css">
+    <link rel="stylesheet" href="/assets/css/layout.css">
+    <link rel="stylesheet" href="/assets/css/components.css">
+</head>
+
+<body>
+
+    <a href="#main-content" class="skip-link">Skip to content</a>
+
+    <header class="site-header">
+        <div class="container header-inner">
+
+            <a href="/" class="site-logo">TODO: Brand Name</a>
+
+            <nav class="main-nav" aria-label="Main navigation">
+                <a href="/">Home</a>
+
+                <details class="nav-dropdown">
+                    <summary>Categories</summary>
+
+                    <div class="nav-dropdown-menu">
+                        <a href="/calculators/">Calculators</a>
+                        <a href="/converters/">Converters</a>
+                        <a href="/date-time/">Date &amp; Time</a>
+                        <a href="/text/">Text Tools</a>
+                        <a href="/developer/">Developer Tools</a>
+                        <a href="/other/">Other Tools</a>
+                    </div>
+                </details>
+
+                <a href="/search/">Search</a>
+            </nav>
+
+        </div>
+    </header>
+
+    <nav class="breadcrumbs container" aria-label="Breadcrumb">
+        <a href="/">Home</a>
+        <span aria-hidden="true">/</span>
+        <a href="/converters/">Converters</a>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">Temperature Converter</span>
+    </nav>
+
+    <main id="main-content">
+
+        <section class="tool-page-intro container">
+            <h1>Temperature Converter</h1>
+
+            <p>
+                Convert temperatures between Celsius, Fahrenheit and Kelvin.
+                Enter a temperature, choose your units and get an accurate
+                conversion instantly.
+            </p>
+        </section>
+
+        <!-- CONVERTER -->
+        <section class="calculator-section container">
+
+            <article class="calculator-card converter-card">
+
+                <form id="temperature-converter-form" class="converter-form">
+
+                    <div class="converter-input-group">
+
+                        <div class="form-group">
+                            <label for="temperature-value">Temperature</label>
+
+                            <input
+                                type="number"
+                                id="temperature-value"
+                                name="value"
+                                value="0"
+                                step="any"
+                                required
+                            >
+                        </div>
+
+                        <div class="form-group">
+                            <label for="temperature-from">From</label>
+
+                            <select id="temperature-from" name="from" required>
+                                <option value="celsius" selected>Celsius (°C)</option>
+                                <option value="fahrenheit">Fahrenheit (°F)</option>
+                                <option value="kelvin">Kelvin (K)</option>
+                            </select>
+                        </div>
+
+                    </div>
+
+                    <button
+                        type="button"
+                        id="swap-units"
+                        class="converter-swap-button"
+                        aria-label="Swap conversion units"
+                        title="Swap units"
+                    >
+                        ⇅
+                    </button>
+
+                    <div class="converter-input-group">
+
+                        <div class="form-group">
+                            <label for="temperature-to">To</label>
+
+                            <select id="temperature-to" name="to" required>
+                                <option value="celsius">Celsius (°C)</option>
+                                <option value="fahrenheit" selected>Fahrenheit (°F)</option>
+                                <option value="kelvin">Kelvin (K)</option>
+                            </select>
+                        </div>
+
+                    </div>
+
+                    <button type="submit">Convert</button>
+
+                </form>
+
+                <output
+                    id="temperature-result"
+                    class="calculator-result converter-result"
+                    aria-live="polite"
+                ></output>
+
+            </article>
+
+        </section>
+
+        <!-- EXPLANATION -->
+        <section class="tool-explanation">
+            <div class="container">
+
+                <h2>How to Convert Temperature</h2>
+
+                <p>
+                    Temperature can be measured using different scales.
+                    The three most commonly used are Celsius, Fahrenheit
+                    and Kelvin.
+                </p>
+
+                <h2>Temperature Scales</h2>
+
+                <p>
+                    Celsius is widely used around the world for everyday
+                    temperatures. Fahrenheit is primarily used in the
+                    United States. Kelvin is commonly used in scientific
+                    measurements.
+                </p>
+
+                <h2>Common Temperature Conversions</h2>
+
+                <ul>
+                    <li>0 °C = 32 °F</li>
+                    <li>100 °C = 212 °F</li>
+                    <li>0 °C = 273.15 K</li>
+                    <li>−40 °C = −40 °F</li>
+                    <li>20 °C = 68 °F</li>
+                    <li>Absolute zero = −273.15 °C = 0 K</li>
+                </ul>
+
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+
+            <p>
+                &copy; <span id="current-year"></span>
+                TODO: Brand Name. All rights reserved.
+            </p>
+
+            <!-- TODO: Add Privacy Policy, Terms, Contact and Affiliate Disclosure links. -->
+
+        </div>
+    </footer>
+
+    <script src="/assets/js/temperature-converter.js" defer></script>
+
+</body>
+</html>

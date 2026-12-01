@@ -41,7 +41,7 @@
             "url": "/calculators/percentage/",
             "keywords": ["percentage", "percent", "discount", "increase"],
             "popular": true,
-            "status": "planned"
+            "status": "available"
         },
         {
             "id": "age-calculator",
@@ -51,7 +51,7 @@
             "url": "/calculators/age/",
             "keywords": ["age", "birthday", "birth date"],
             "popular": true,
-            "status": "planned"
+            "status": "available"
         },
         {
             "id": "word-counter",
@@ -72,6 +72,77 @@
             "keywords": ["json", "format", "formatter", "validate"],
             "popular": true,
             "status": "planned"
+        },
+        {
+            "id": "length-converter",
+            "name": "Length Converter",
+            "description": "Convert between metric and imperial length units.",
+            "category": "converters",
+            "url": "/converters/length/",
+            "keywords": ["length", "distance", "meter", "kilometer", "mile", "feet", "inch"],
+            "popular": false,
+            "status": "available"
+        },
+        {
+            "id": "weight-converter",
+            "name": "Weight Converter",
+            "description": "Convert between metric and imperial weight units.",
+            "category": "converters",
+            "url": "/converters/weight/",
+            "keywords": ["weight", "mass", "kilogram", "gram", "pound", "ounce"],
+            "popular": false,
+            "status": "available"
+        },
+        {
+            "id": "temperature-converter",
+            "name": "Temperature Converter",
+            "description": "Convert between Celsius, Fahrenheit and Kelvin.",
+            "category": "converters",
+            "url": "/converters/temperature/",
+            "keywords": ["temperature", "celsius", "fahrenheit", "kelvin", "degrees"],
+            "popular": false,
+            "status": "available"
+        },
+        {
+            "id": "volume-converter",
+            "name": "Volume Converter",
+            "description": "Convert between metric and US customary volume units.",
+            "category": "converters",
+            "url": "/converters/volume/",
+            "keywords": ["volume", "liter", "milliliter", "gallon", "cup", "pint"],
+            "popular": false,
+            "status": "available"
+        },
+        {
+            "id": "speed-converter",
+            "name": "Speed Converter",
+            "description": "Convert between kilometers per hour, miles per hour and other speed units.",
+            "category": "converters",
+            "url": "/converters/speed/",
+            "keywords": ["speed", "velocity", "kmh", "mph", "knots", "meters per second"],
+            "popular": false,
+            "status": "available"
+        },
+        {
+            "id": "area-converter",
+            "name": "Area Converter",
+            "description": "Convert between metric and imperial area units.",
+            "category": "converters",
+            "url": "/converters/area/",
+            "keywords": ["area", "square meter", "hectare", "acre", "square feet"],
+            "popular": false,
+            "status": "available"
+        },
+        {
+            "id": "data-storage-converter",
+            "name": "Data Storage Converter",
+            "description": "Convert between decimal and binary digital storage units.",
+            "category": "converters",
+            "url": "/converters/data-storage/",
+            "keywords": ["data", "storage", "bytes", "bits", "kilobytes", "megabytes", "gigabytes", "kibibytes"],
+            "popular": false,
+            "status": "available"
         }
+
     ]
 }

@@ -410,20 +410,24 @@ button:focus-visible {
     color: var(--color-text);
 }
 
-.form-group input {
+.form-group input,
+.form-group select {
     width: 100%;
     min-width: 0;
     padding: 12px;
-
     font: inherit;
     color: var(--color-text);
-
     background: var(--color-background);
     border: 1px solid var(--color-border);
     border-radius: var(--border-radius);
 }
 
-.form-group input:focus {
+.form-group select {
+    cursor: pointer;
+}
+
+.form-group input:focus,
+.form-group select:focus {
     outline: 2px solid var(--color-focus);
     outline-offset: 2px;
 }
@@ -501,4 +505,61 @@ button:focus-visible {
 .calculator-result.error {
     color: #b42318;
     background: #fef3f2;
+}
+
+/* =========================
+   AGE CALCULATOR RESULTS
+========================= */
+
+.age-result-main {
+    color: var(--color-text);
+    font-size: 1.1rem;
+    font-weight: 700;
+    margin-bottom: 4px;
+}
+
+.age-result-days {
+    color: var(--color-text-muted);
+    font-size: var(--font-size-small);
+}
+
+/* =========================
+   LENGTH CONVERTER
+========================= */
+
+.converter-form {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-md);
+}
+
+.converter-input-group {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--spacing-sm);
+}
+
+.converter-swap-button {
+    align-self: center;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    font-size: 1.4rem;
+    border-radius: 50%;
+}
+
+.converter-form > button[type="submit"] {
+    width: 100%;
+}
+
+.converter-result {
+    margin-top: var(--spacing-md);
+    font-size: 1.1rem;
+}
+
+@media (min-width: 600px) {
+    .converter-input-group {
+        grid-template-columns: 1fr 1fr;
+        gap: var(--spacing-md);
+    }
 }
