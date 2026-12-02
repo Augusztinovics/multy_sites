@@ -1,0 +1,227 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Time Zone Converter | TODO: Brand Name</title>
+
+    <meta
+        name="description"
+        content="Convert date and time between different time zones around the world. Compare local times easily."
+    >
+
+    <meta name="robots" content="index, follow">
+
+    <!-- TODO: Add canonical URL before launch -->
+    <!-- TODO: Add favicon when brand identity is decided -->
+
+    <link rel="stylesheet" href="/assets/css/reset.css">
+    <link rel="stylesheet" href="/assets/css/base.css">
+    <link rel="stylesheet" href="/assets/css/layout.css">
+    <link rel="stylesheet" href="/assets/css/components.css">
+</head>
+
+<body>
+
+    <a href="#main-content" class="skip-link">Skip to content</a>
+
+    <header class="site-header">
+        <div class="container header-content">
+
+            <a href="/" class="site-logo">TODO: Brand Name</a>
+
+            <nav class="main-nav" aria-label="Main navigation">
+                <a href="/">Home</a>
+
+                <details class="nav-dropdown">
+                    <summary>Categories</summary>
+
+                    <div class="nav-dropdown-menu">
+                        <a href="/calculators/">Calculators</a>
+                        <a href="/converters/">Converters</a>
+                        <a href="/date-time/">Date &amp; Time</a>
+                        <a href="/text/">Text Tools</a>
+                        <a href="/developer/">Developer Tools</a>
+                        <a href="/other/">Other Tools</a>
+                    </div>
+                </details>
+
+                <a href="/search/">Search</a>
+            </nav>
+
+        </div>
+    </header>
+
+    <nav class="breadcrumbs container" aria-label="Breadcrumb">
+        <a href="/">Home</a>
+        <span aria-hidden="true">/</span>
+        <a href="/date-time/">Date &amp; Time</a>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">Time Zone Converter</span>
+    </nav>
+
+    <main id="main-content">
+
+        <section class="page-hero">
+            <div class="container">
+
+                <h1>Time Zone Converter</h1>
+
+                <p>
+                    Convert date and time between different
+                    time zones around the world.
+                </p>
+
+            </div>
+        </section>
+
+        <section class="calculator-section">
+            <div class="container">
+
+                <div class="calculator-card">
+
+                    <form id="timezone-form">
+
+                        <div class="calculator-fields">
+
+                            <div class="form-group">
+                                <label for="source-timezone">
+                                    From Time Zone
+                                </label>
+
+                                <select id="source-timezone" name="sourceTimezone" required>
+                                    <option value="Europe/London">London</option>
+                                    <option value="Europe/Belgrade">Belgrade</option>
+                                    <option value="Europe/Berlin">Berlin</option>
+                                    <option value="Europe/Paris">Paris</option>
+                                    <option value="Europe/Moscow">Moscow</option>
+                                    <option value="America/New_York">New York</option>
+                                    <option value="America/Chicago">Chicago</option>
+                                    <option value="America/Denver">Denver</option>
+                                    <option value="America/Los_Angeles">Los Angeles</option>
+                                    <option value="America/Toronto">Toronto</option>
+                                    <option value="America/Sao_Paulo">São Paulo</option>
+                                    <option value="Asia/Dubai">Dubai</option>
+                                    <option value="Asia/Kolkata">New Delhi</option>
+                                    <option value="Asia/Bangkok">Bangkok</option>
+                                    <option value="Asia/Singapore">Singapore</option>
+                                    <option value="Asia/Tokyo">Tokyo</option>
+                                    <option value="Asia/Seoul">Seoul</option>
+                                    <option value="Australia/Sydney">Sydney</option>
+                                    <option value="Pacific/Auckland">Auckland</option>
+                                    <option value="UTC">UTC</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="destination-timezone">
+                                    To Time Zone
+                                </label>
+
+                                <select id="destination-timezone" name="destinationTimezone" required>
+                                    <option value="Europe/Belgrade">Belgrade</option>
+                                    <option value="Europe/London">London</option>
+                                    <option value="Europe/Berlin">Berlin</option>
+                                    <option value="Europe/Paris">Paris</option>
+                                    <option value="Europe/Moscow">Moscow</option>
+                                    <option value="America/New_York">New York</option>
+                                    <option value="America/Chicago">Chicago</option>
+                                    <option value="America/Denver">Denver</option>
+                                    <option value="America/Los_Angeles">Los Angeles</option>
+                                    <option value="America/Toronto">Toronto</option>
+                                    <option value="America/Sao_Paulo">São Paulo</option>
+                                    <option value="Asia/Dubai">Dubai</option>
+                                    <option value="Asia/Kolkata">New Delhi</option>
+                                    <option value="Asia/Bangkok">Bangkok</option>
+                                    <option value="Asia/Singapore">Singapore</option>
+                                    <option value="Asia/Tokyo">Tokyo</option>
+                                    <option value="Asia/Seoul">Seoul</option>
+                                    <option value="Australia/Sydney">Sydney</option>
+                                    <option value="Pacific/Auckland">Auckland</option>
+                                    <option value="UTC">UTC</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="source-date">Date</label>
+
+                                <input
+                                    type="date"
+                                    id="source-date"
+                                    name="sourceDate"
+                                    required
+                                >
+                            </div>
+
+                            <div class="form-group">
+                                <label for="source-time">Time</label>
+
+                                <input
+                                    type="time"
+                                    id="source-time"
+                                    name="sourceTime"
+                                    value="12:00"
+                                    required
+                                >
+                            </div>
+
+                        </div>
+
+                        <button type="submit" class="btn btn-primary">
+                            Convert Time
+                        </button>
+
+                    </form>
+
+                    <div
+                        id="timezone-result"
+                        class="calculator-result"
+                        aria-live="polite"
+                    >
+                        Select time zones, date and time to convert.
+                    </div>
+
+                </div>
+
+            </div>
+        </section>
+
+        <section class="tool-info-section">
+            <div class="container">
+
+                <h2>How to Use the Time Zone Converter</h2>
+
+                <p>
+                    Choose the source and destination time zones,
+                    then enter the date and time you want to convert.
+                    The converter will calculate the corresponding
+                    local time in the destination zone.
+                </p>
+
+                <p>
+                    Time zone rules, including daylight saving time,
+                    are handled automatically using your browser's
+                    built-in time zone database.
+                </p>
+
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <p>
+                &copy; <span id="current-year"></span>
+                TODO: Brand Name. All rights reserved.
+            </p>
+        </div>
+    </footer>
+
+    <script src="/assets/js/timezone-converter.js" defer></script>
+
+</body>
+</html>

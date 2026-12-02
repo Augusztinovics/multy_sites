@@ -142,6 +142,76 @@
             "keywords": ["data", "storage", "bytes", "bits", "kilobytes", "megabytes", "gigabytes", "kibibytes"],
             "popular": false,
             "status": "available"
+        },
+        {
+            "id": "date-calculator",
+            "name": "Date Calculator",
+            "description": "Add or subtract days, weeks, months and years from a date.",
+            "category": "date-time",
+            "url": "/date-time/date-calculator/",
+            "keywords": ["date calculator", "add days", "subtract days", "add months", "date arithmetic"],
+            "popular": false,
+            "status": "available"
+        },
+        {
+            "id": "date-difference-calculator",
+            "name": "Date Difference Calculator",
+            "description": "Calculate the time between two dates in days, weeks, months and years.",
+            "category": "date-time",
+            "url": "/date-time/date-difference/",
+            "keywords": ["date difference", "days between dates", "date duration", "time between dates"],
+            "popular": false,
+            "status": "available"
+        },
+        {
+            "id": "countdown-timer",
+            "name": "Countdown Timer",
+            "description": "Create a countdown to any future date and time.",
+            "category": "date-time",
+            "url": "/date-time/countdown/",
+            "keywords": ["countdown", "timer", "event countdown", "time remaining"],
+            "popular": false,
+            "status": "available"
+        },
+        {
+            "id": "stopwatch",
+            "name": "Stopwatch",
+            "description": "Measure elapsed time with start, pause, reset and lap functions.",
+            "category": "date-time",
+            "url": "/date-time/stopwatch/",
+            "keywords": ["stopwatch", "lap timer", "elapsed time", "stop watch"],
+            "popular": false,
+            "status": "available"
+        },
+        {
+            "id": "time-zone-converter",
+            "name": "Time Zone Converter",
+            "description": "Convert dates and times between different time zones around the world.",
+            "category": "date-time",
+            "url": "/date-time/time-zone-converter/",
+            "keywords": ["time zone", "timezone", "world clock", "time conversion", "UTC"],
+            "popular": false,
+            "status": "available"
+        },
+        {
+            "id": "working-days-calculator",
+            "name": "Working Days Calculator",
+            "description": "Calculate working days between two dates, excluding weekends and holidays.",
+            "category": "date-time",
+            "url": "/date-time/working-days/",
+            "keywords": ["working days", "business days", "weekdays", "weekends", "holidays"],
+            "popular": false,
+            "status": "available"
+        },
+        {
+            "id": "unix-timestamp-converter",
+            "name": "Unix Timestamp Converter",
+            "description": "Convert Unix timestamps to readable dates and times, or convert dates into timestamps.",
+            "category": "date-time",
+            "url": "/date-time/unix-timestamp/",
+            "keywords": ["unix", "timestamp", "epoch", "seconds", "milliseconds", "UTC"],
+            "popular": false,
+            "status": "available"
         }
 
     ]

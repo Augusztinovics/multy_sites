@@ -1,0 +1,158 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Working Days Calculator | TODO: Brand Name</title>
+
+    <meta name="description"
+        content="Calculate working days between two dates, excluding weekends and optional holidays.">
+
+    <meta name="robots" content="index, follow">
+
+    <!-- TODO: Add canonical URL before public launch. -->
+    <!-- TODO: Add favicon after choosing the brand identity. -->
+
+    <link rel="stylesheet" href="/assets/css/reset.css">
+    <link rel="stylesheet" href="/assets/css/base.css">
+    <link rel="stylesheet" href="/assets/css/layout.css">
+    <link rel="stylesheet" href="/assets/css/components.css">
+
+    <script src="/assets/js/working-days.js" defer></script>
+</head>
+
+<body>
+
+    <a href="#main-content" class="skip-link">Skip to content</a>
+
+    <header class="site-header">
+        <div class="container header-inner">
+            <a href="/" class="site-logo">TODO: Brand Name</a>
+
+            <nav class="main-nav" aria-label="Main navigation">
+                <a href="/">Home</a>
+
+                <details class="nav-dropdown">
+                    <summary>Categories</summary>
+
+                    <div class="nav-dropdown-menu">
+                        <a href="/calculators/">Calculators</a>
+                        <a href="/converters/">Converters</a>
+                        <a href="/date-time/">Date &amp; Time</a>
+                        <a href="/text/">Text Tools</a>
+                        <a href="/developer/">Developer Tools</a>
+                        <a href="/other/">Other Tools</a>
+                    </div>
+                </details>
+
+                <a href="/search/">Search</a>
+            </nav>
+        </div>
+    </header>
+
+    <main id="main-content">
+
+        <nav class="breadcrumbs container" aria-label="Breadcrumb">
+            <a href="/">Home</a>
+            <span aria-hidden="true">/</span>
+            <a href="/date-time/">Date &amp; Time</a>
+            <span aria-hidden="true">/</span>
+            <span aria-current="page">Working Days Calculator</span>
+        </nav>
+
+        <section class="page-hero">
+            <div class="container">
+                <h1>Working Days Calculator</h1>
+
+                <p>
+                    Calculate the number of working days between two dates,
+                    excluding weekends and optional holidays.
+                </p>
+            </div>
+        </section>
+
+        <section class="calculator-section">
+            <div class="container">
+
+                <div class="calculator-card">
+
+                    <form id="working-days-form">
+
+                        <div class="form-group">
+                            <label for="start-date">Start Date</label>
+                            <input type="date" id="start-date" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="end-date">End Date</label>
+                            <input type="date" id="end-date" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="holidays">Public Holidays (Optional)</label>
+
+                            <textarea
+                                id="holidays"
+                                rows="4"
+                                placeholder="Enter one holiday date per line (YYYY-MM-DD)&#10;Example:&#10;2026-01-01&#10;2026-12-25"></textarea>
+
+                            <small>
+                                Enter dates in YYYY-MM-DD format. Holidays falling
+                                on weekends are not counted twice.
+                            </small>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary">
+                            Calculate Working Days
+                        </button>
+
+                    </form>
+
+                    <div
+                        id="working-days-result"
+                        class="calculator-result"
+                        aria-live="polite">
+                    </div>
+
+                </div>
+
+            </div>
+        </section>
+
+        <section class="content-section">
+            <div class="container">
+
+                <h2>How to Calculate Working Days</h2>
+
+                <p>
+                    Working days are typically Monday through Friday.
+                    Saturdays and Sundays are excluded, along with any
+                    public holidays you enter.
+                </p>
+
+                <p>
+                    Select a start date and an end date to calculate the
+                    number of working days in that period. Both dates
+                    are included in the calculation.
+                </p>
+
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <p>
+                &copy; <span id="current-year"></span> TODO: Brand Name.
+                All rights reserved.
+            </p>
+        </div>
+    </footer>
+
+</body>
+
+</html>

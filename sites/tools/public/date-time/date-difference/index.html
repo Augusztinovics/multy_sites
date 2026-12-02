@@ -1,0 +1,174 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Date Difference Calculator | TODO: Brand Name</title>
+
+    <meta
+        name="description"
+        content="Calculate the time between two dates in years, months, days, weeks and total days."
+    >
+
+    <meta name="robots" content="index, follow">
+
+    <!-- TODO: Add canonical URL before launch -->
+    <!-- TODO: Add favicon when brand identity is decided -->
+
+    <link rel="stylesheet" href="/assets/css/reset.css">
+    <link rel="stylesheet" href="/assets/css/base.css">
+    <link rel="stylesheet" href="/assets/css/layout.css">
+    <link rel="stylesheet" href="/assets/css/components.css">
+</head>
+
+<body>
+
+    <a href="#main-content" class="skip-link">Skip to content</a>
+
+    <header class="site-header">
+        <div class="container header-content">
+
+            <a href="/" class="site-logo">TODO: Brand Name</a>
+
+            <nav class="main-nav" aria-label="Main navigation">
+                <a href="/">Home</a>
+
+                <details class="nav-dropdown">
+                    <summary>Categories</summary>
+
+                    <div class="nav-dropdown-menu">
+                        <a href="/calculators/">Calculators</a>
+                        <a href="/converters/">Converters</a>
+                        <a href="/date-time/">Date &amp; Time</a>
+                        <a href="/text/">Text Tools</a>
+                        <a href="/developer/">Developer Tools</a>
+                        <a href="/other/">Other Tools</a>
+                    </div>
+                </details>
+
+                <a href="/search/">Search</a>
+            </nav>
+
+        </div>
+    </header>
+
+    <nav class="breadcrumbs container" aria-label="Breadcrumb">
+        <a href="/">Home</a>
+        <span aria-hidden="true">/</span>
+        <a href="/date-time/">Date &amp; Time</a>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">Date Difference Calculator</span>
+    </nav>
+
+    <main id="main-content">
+
+        <section class="page-hero">
+            <div class="container">
+
+                <h1>Date Difference Calculator</h1>
+
+                <p>
+                    Calculate the time between two dates in years,
+                    months, days and more.
+                </p>
+
+            </div>
+        </section>
+
+        <section class="calculator-section">
+            <div class="container">
+
+                <div class="calculator-card">
+
+                    <form id="date-difference-form">
+
+                        <div class="calculator-fields">
+
+                            <div class="form-group">
+                                <label for="start-date">Start Date</label>
+
+                                <input
+                                    type="date"
+                                    id="start-date"
+                                    name="startDate"
+                                    required
+                                >
+                            </div>
+
+                            <div class="form-group">
+                                <label for="end-date">End Date</label>
+
+                                <input
+                                    type="date"
+                                    id="end-date"
+                                    name="endDate"
+                                    required
+                                >
+                            </div>
+
+                        </div>
+
+                        <button type="submit" class="btn btn-primary">
+                            Calculate Difference
+                        </button>
+
+                    </form>
+
+                    <div
+                        id="date-difference-result"
+                        class="calculator-result"
+                        aria-live="polite"
+                        aria-atomic="true"
+                    ></div>
+
+                </div>
+
+            </div>
+        </section>
+
+        <section class="tool-info-section">
+            <div class="container">
+
+                <h2>How to Calculate the Difference Between Two Dates</h2>
+
+                <p>
+                    Select a start date and an end date to calculate
+                    the time between them. The calculator displays
+                    the calendar difference in years, months and days,
+                    as well as the total number of days and weeks.
+                </p>
+
+                <h3>Example</h3>
+
+                <p>
+                    From January 1, 2026 to January 8, 2026,
+                    the difference is 7 days, or 1 week.
+                </p>
+
+                <p>
+                    The calculation measures elapsed time between
+                    the dates. It does not count the start date as
+                    an additional day.
+                </p>
+
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <p>
+                &copy; <span id="current-year"></span>
+                TODO: Brand Name. All rights reserved.
+            </p>
+        </div>
+    </footer>
+
+    <script src="/assets/js/date-difference.js" defer></script>
+
+</body>
+</html>

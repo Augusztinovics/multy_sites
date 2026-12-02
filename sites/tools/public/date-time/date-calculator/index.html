@@ -1,0 +1,177 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Date Calculator - Free Online Tool | TODO: Brand Name</title>
+
+    <meta
+        name="description"
+        content="Add or subtract days, weeks, months and years from any date with this free online date calculator."
+    >
+
+    <meta name="robots" content="index, follow">
+
+    <!-- TODO: Add canonical URL before launch -->
+    <!-- TODO: Add favicon when brand identity is decided -->
+
+    <link rel="stylesheet" href="/assets/css/reset.css">
+    <link rel="stylesheet" href="/assets/css/base.css">
+    <link rel="stylesheet" href="/assets/css/layout.css">
+    <link rel="stylesheet" href="/assets/css/components.css">
+</head>
+
+<body>
+
+    <a href="#main-content" class="skip-link">Skip to content</a>
+
+    <header class="site-header">
+        <div class="container header-content">
+
+            <a href="/" class="site-logo">TODO: Brand Name</a>
+
+            <nav class="main-nav" aria-label="Main navigation">
+                <a href="/">Home</a>
+
+                <details class="nav-dropdown">
+                    <summary>Categories</summary>
+
+                    <div class="nav-dropdown-menu">
+                        <a href="/calculators/">Calculators</a>
+                        <a href="/converters/">Converters</a>
+                        <a href="/date-time/">Date & Time</a>
+                        <a href="/text/">Text Tools</a>
+                        <a href="/developer/">Developer Tools</a>
+                        <a href="/other/">Other Tools</a>
+                    </div>
+                </details>
+
+                <a href="/search/">Search</a>
+            </nav>
+
+        </div>
+    </header>
+
+    <main id="main-content">
+
+        <nav class="breadcrumbs container" aria-label="Breadcrumb">
+            <a href="/">Home</a>
+            <span aria-hidden="true">/</span>
+            <a href="/date-time/">Date & Time</a>
+            <span aria-hidden="true">/</span>
+            <span aria-current="page">Date Calculator</span>
+        </nav>
+
+        <section class="tool-page-intro">
+            <div class="container">
+                <h1>Date Calculator</h1>
+                <p>
+                    Add or subtract days, weeks, months and years from any date.
+                </p>
+            </div>
+        </section>
+
+        <section class="calculator-section container">
+
+            <div class="calculator-card">
+
+                <form id="date-calculator-form" class="calculator-form">
+
+                    <div class="form-group">
+                        <label for="start-date">Start Date</label>
+                        <input
+                            type="date"
+                            id="start-date"
+                            name="startDate"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="operation">Operation</label>
+                        <select id="operation" name="operation">
+                            <option value="add">Add</option>
+                            <option value="subtract">Subtract</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="amount">Amount</label>
+                        <input
+                            type="number"
+                            id="amount"
+                            name="amount"
+                            min="0"
+                            step="1"
+                            value="1"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="unit">Unit</label>
+                        <select id="unit" name="unit">
+                            <option value="days">Days</option>
+                            <option value="weeks">Weeks</option>
+                            <option value="months">Months</option>
+                            <option value="years">Years</option>
+                        </select>
+                    </div>
+
+                    <button type="submit" class="button">
+                        Calculate Date
+                    </button>
+
+                </form>
+
+                <output
+                    id="date-calculator-result"
+                    class="calculator-result"
+                    aria-live="polite"
+                >
+                    Select a date and enter an amount.
+                </output>
+
+            </div>
+
+        </section>
+
+        <section class="tool-explanation container">
+
+            <h2>How to Use the Date Calculator</h2>
+
+            <p>
+                Choose a starting date, select whether to add or subtract
+                time, enter an amount, and choose the unit. The calculator
+                will show the resulting date and its day of the week.
+            </p>
+
+            <h3>Examples</h3>
+
+            <ul>
+                <li>Adding 7 days to January 1 gives January 8.</li>
+                <li>Subtracting 2 weeks moves a date back 14 days.</li>
+                <li>Adding 1 month to January 31 gives the last valid day of February.</li>
+                <li>Adding 1 year to February 29 gives February 28 in a non-leap year.</li>
+            </ul>
+
+        </section>
+
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <p>
+                &copy; <span id="current-year"></span> TODO: Brand Name.
+                All rights reserved.
+            </p>
+        </div>
+    </footer>
+
+    <script src="/assets/js/date-calculator.js" defer></script>
+
+</body>
+</html>

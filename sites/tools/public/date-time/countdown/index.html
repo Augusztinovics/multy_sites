@@ -1,0 +1,206 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Countdown Timer | TODO: Brand Name</title>
+
+    <meta
+        name="description"
+        content="Create a live countdown to any date and time. Count down days, hours, minutes and seconds until your event."
+    >
+
+    <meta name="robots" content="index, follow">
+
+    <!-- TODO: Add canonical URL before launch -->
+    <!-- TODO: Add favicon when brand identity is decided -->
+
+    <link rel="stylesheet" href="/assets/css/reset.css">
+    <link rel="stylesheet" href="/assets/css/base.css">
+    <link rel="stylesheet" href="/assets/css/layout.css">
+    <link rel="stylesheet" href="/assets/css/components.css">
+</head>
+
+<body>
+
+    <a href="#main-content" class="skip-link">Skip to content</a>
+
+    <header class="site-header">
+        <div class="container header-content">
+
+            <a href="/" class="site-logo">TODO: Brand Name</a>
+
+            <nav class="main-nav" aria-label="Main navigation">
+                <a href="/">Home</a>
+
+                <details class="nav-dropdown">
+                    <summary>Categories</summary>
+
+                    <div class="nav-dropdown-menu">
+                        <a href="/calculators/">Calculators</a>
+                        <a href="/converters/">Converters</a>
+                        <a href="/date-time/">Date &amp; Time</a>
+                        <a href="/text/">Text Tools</a>
+                        <a href="/developer/">Developer Tools</a>
+                        <a href="/other/">Other Tools</a>
+                    </div>
+                </details>
+
+                <a href="/search/">Search</a>
+            </nav>
+
+        </div>
+    </header>
+
+    <nav class="breadcrumbs container" aria-label="Breadcrumb">
+        <a href="/">Home</a>
+        <span aria-hidden="true">/</span>
+        <a href="/date-time/">Date &amp; Time</a>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">Countdown Timer</span>
+    </nav>
+
+    <main id="main-content">
+
+        <section class="page-hero">
+            <div class="container">
+
+                <h1>Countdown Timer</h1>
+
+                <p>
+                    Count down to an important event, birthday,
+                    holiday or any date you choose.
+                </p>
+
+            </div>
+        </section>
+
+        <section class="calculator-section">
+            <div class="container">
+
+                <div class="calculator-card">
+
+                    <form id="countdown-form">
+
+                        <div class="calculator-fields">
+
+                            <div class="form-group">
+                                <label for="target-date">Target Date</label>
+
+                                <input
+                                    type="date"
+                                    id="target-date"
+                                    name="targetDate"
+                                    required
+                                >
+                            </div>
+
+                            <div class="form-group">
+                                <label for="target-time">Target Time</label>
+
+                                <input
+                                    type="time"
+                                    id="target-time"
+                                    name="targetTime"
+                                    value="00:00"
+                                    required
+                                >
+                            </div>
+
+                        </div>
+
+                        <div class="countdown-buttons">
+                            <button type="submit" class="btn btn-primary">
+                                Start Countdown
+                            </button>
+
+                            <button
+                                type="button"
+                                id="clear-countdown"
+                                class="btn btn-secondary"
+                            >
+                                Clear Countdown
+                            </button>
+                        </div>
+
+                    </form>
+
+                    <div id="countdown-result" class="countdown-display" aria-live="off">
+                        Select a date and time to start your countdown.
+                    </div>
+
+                </div>
+
+            </div>
+        </section>
+
+        <section class="tool-info-section">
+            <div class="container">
+
+                <h2>How to Use the Countdown Timer</h2>
+
+                <p>
+                    Choose a target date and time, then start
+                    the countdown. The timer displays the remaining
+                    days, hours, minutes and seconds.
+                </p>
+
+                <p>
+                    The countdown uses your device's local time.
+                    When the target time is reached, the timer
+                    will display that the event has started.
+                </p>
+
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <p>
+                &copy; <span id="current-year"></span>
+                TODO: Brand Name. All rights reserved.
+            </p>
+        </div>
+    </footer>
+
+    <!-- COUNTDOWN FINISHED POPUP -->
+    <div
+        id="countdown-popup"
+        class="countdown-popup"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="countdown-popup-title"
+        hidden
+    >
+        <div class="countdown-popup-content">
+
+            <div class="countdown-popup-icon">🎉</div>
+
+            <h2 id="countdown-popup-title">
+                Time's Up!
+            </h2>
+
+            <p>
+                The moment is here! Your countdown has reached zero.
+            </p>
+
+            <button
+                type="button"
+                id="close-countdown-popup"
+                class="btn btn-primary"
+            >
+                Awesome!
+            </button>
+
+        </div>
+    </div>
+
+    <script src="/assets/js/countdown.js" defer></script>
+
+</body>
+</html>

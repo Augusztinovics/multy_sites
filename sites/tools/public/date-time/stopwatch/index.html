@@ -1,0 +1,177 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Online Stopwatch | TODO: Brand Name</title>
+
+    <meta
+        name="description"
+        content="Use this free online stopwatch to measure elapsed time, record lap times, pause and resume the timer."
+    >
+
+    <meta name="robots" content="index, follow">
+
+    <!-- TODO: Add canonical URL before launch -->
+    <!-- TODO: Add favicon when brand identity is decided -->
+
+    <link rel="stylesheet" href="/assets/css/reset.css">
+    <link rel="stylesheet" href="/assets/css/base.css">
+    <link rel="stylesheet" href="/assets/css/layout.css">
+    <link rel="stylesheet" href="/assets/css/components.css">
+</head>
+
+<body>
+
+    <a href="#main-content" class="skip-link">Skip to content</a>
+
+    <header class="site-header">
+        <div class="container header-content">
+
+            <a href="/" class="site-logo">TODO: Brand Name</a>
+
+            <nav class="main-nav" aria-label="Main navigation">
+                <a href="/">Home</a>
+
+                <details class="nav-dropdown">
+                    <summary>Categories</summary>
+
+                    <div class="nav-dropdown-menu">
+                        <a href="/calculators/">Calculators</a>
+                        <a href="/converters/">Converters</a>
+                        <a href="/date-time/">Date &amp; Time</a>
+                        <a href="/text/">Text Tools</a>
+                        <a href="/developer/">Developer Tools</a>
+                        <a href="/other/">Other Tools</a>
+                    </div>
+                </details>
+
+                <a href="/search/">Search</a>
+            </nav>
+
+        </div>
+    </header>
+
+    <nav class="breadcrumbs container" aria-label="Breadcrumb">
+        <a href="/">Home</a>
+        <span aria-hidden="true">/</span>
+        <a href="/date-time/">Date &amp; Time</a>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">Stopwatch</span>
+    </nav>
+
+    <main id="main-content">
+
+        <section class="page-hero">
+            <div class="container">
+
+                <h1>Online Stopwatch</h1>
+
+                <p>
+                    Measure elapsed time with a simple stopwatch.
+                    Record laps, pause and resume whenever you need.
+                </p>
+
+            </div>
+        </section>
+
+        <section class="calculator-section">
+            <div class="container">
+
+                <div class="calculator-card stopwatch-card">
+
+                    <div
+                        id="stopwatch-display"
+                        class="stopwatch-display"
+                        role="timer"
+                        aria-label="Elapsed time"
+                    >
+                        00:00:00.000
+                    </div>
+
+                    <div class="stopwatch-buttons">
+
+                        <button
+                            type="button"
+                            id="start-pause-button"
+                            class="btn btn-primary"
+                        >
+                            Start
+                        </button>
+
+                        <button
+                            type="button"
+                            id="lap-button"
+                            class="btn btn-secondary"
+                            disabled
+                        >
+                            Lap
+                        </button>
+
+                        <button
+                            type="button"
+                            id="reset-button"
+                            class="btn btn-secondary"
+                            disabled
+                        >
+                            Reset
+                        </button>
+
+                    </div>
+
+                    <div class="stopwatch-laps-section">
+
+                        <h2>Lap Times</h2>
+
+                        <ol
+                            id="stopwatch-laps"
+                            class="stopwatch-laps"
+                        >
+                            <li>No laps recorded yet.</li>
+                        </ol>
+
+                    </div>
+
+                </div>
+
+            </div>
+        </section>
+
+        <section class="tool-info-section">
+            <div class="container">
+
+                <h2>How to Use the Stopwatch</h2>
+
+                <p>
+                    Press Start to begin measuring time.
+                    Use Pause to temporarily stop the stopwatch
+                    and Resume to continue.
+                </p>
+
+                <p>
+                    Press Lap while the stopwatch is running
+                    to record an interval without stopping the timer.
+                    Press Reset to clear the elapsed time and all laps.
+                </p>
+
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <p>
+                &copy; <span id="current-year"></span>
+                TODO: Brand Name. All rights reserved.
+            </p>
+        </div>
+    </footer>
+
+    <script src="/assets/js/stopwatch.js" defer></script>
+
+</body>
+</html>
