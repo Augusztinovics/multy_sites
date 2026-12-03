@@ -1,0 +1,187 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Duplicate Line Remover - Free Online Tool | TODO: Brand Name</title>
+
+    <meta
+        name="description"
+        content="Remove duplicate lines from text online. Keep unique lines, preserve their original order, and clean up lists quickly with this free tool."
+    >
+
+    <meta name="robots" content="index, follow">
+
+    <!-- TODO: Add canonical URL before publishing -->
+    <!-- TODO: Add favicon -->
+
+    <link rel="stylesheet" href="/assets/css/reset.css">
+    <link rel="stylesheet" href="/assets/css/base.css">
+    <link rel="stylesheet" href="/assets/css/layout.css">
+    <link rel="stylesheet" href="/assets/css/components.css">
+
+    <script src="/assets/js/duplicate-line-remover.js" defer></script>
+</head>
+
+<body>
+
+    <a class="skip-link" href="#main-content">Skip to content</a>
+
+    <header class="site-header">
+        <div class="container header-content">
+            <a href="/" class="site-logo">TODO: Brand Name</a>
+
+            <nav class="main-nav" aria-label="Main navigation">
+                <a href="/">Home</a>
+
+                <details class="nav-dropdown">
+                    <summary>Categories</summary>
+                    <div class="nav-dropdown-menu">
+                        <a href="/calculators/">Calculators</a>
+                        <a href="/converters/">Converters</a>
+                        <a href="/date-time/">Date &amp; Time</a>
+                        <a href="/text/">Text Tools</a>
+                        <a href="/developer/">Developer Tools</a>
+                        <a href="/other/">Other Tools</a>
+                    </div>
+                </details>
+
+                <a href="/search/">Search</a>
+            </nav>
+        </div>
+    </header>
+
+    <main id="main-content">
+
+        <nav class="breadcrumbs container" aria-label="Breadcrumb">
+            <a href="/">Home</a>
+            <span aria-hidden="true">/</span>
+            <a href="/text/">Text Tools</a>
+            <span aria-hidden="true">/</span>
+            <span aria-current="page">Duplicate Line Remover</span>
+        </nav>
+
+        <section class="page-hero">
+            <div class="container">
+                <h1>Duplicate Line Remover</h1>
+
+                <p>
+                    Remove repeated lines from your text while keeping
+                    the original order of unique lines.
+                </p>
+            </div>
+        </section>
+
+        <section class="calculator-section">
+            <div class="container">
+
+                <div class="calculator-card">
+
+                    <div class="form-group">
+                        <label for="text-input">Enter your text</label>
+
+                        <textarea
+                            id="text-input"
+                            rows="10"
+                            placeholder="Paste or type your text here..."
+                        ></textarea>
+
+                    </div>
+
+                    <div class="duplicate-line-options">
+
+                        <label>
+                            <input type="checkbox" id="ignore-case">
+                            Ignore uppercase and lowercase differences
+                        </label>
+
+                        <label>
+                            <input type="checkbox" id="ignore-whitespace">
+                            Ignore leading and trailing spaces
+                        </label>
+
+                        <label>
+                            <input type="checkbox" id="remove-empty-lines">
+                            Remove empty lines
+                        </label>
+
+                    </div>
+
+                    <div class="duplicate-line-actions">
+                        <button type="button" id="remove-duplicates">
+                            Remove Duplicates
+                        </button>
+
+                        <button type="button" id="clear-text" class="button-secondary">
+                            Clear
+                        </button>
+
+                        <button type="button" id="copy-text" class="button-secondary">
+                            Copy Result
+                        </button>
+                    </div>
+
+                    <div class="duplicate-line-stats">
+                        <p>Original lines: <strong id="original-count">0</strong></p>
+                        <p>Result lines: <strong id="result-count">0</strong></p>
+                        <p>Duplicates removed: <strong id="duplicates-count">0</strong></p>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="result-text">Result</label>
+
+                        <textarea
+                            id="result-text"
+                            rows="10"
+                            placeholder="Your unique lines will appear here..."
+                            readonly
+                        ></textarea>
+                    </div>
+
+                    <p id="copy-message" aria-live="polite"></p>
+
+                </div>
+
+            </div>
+        </section>
+
+        <section class="tool-info-section">
+            <div class="container">
+
+                <h2>About the Duplicate Line Remover</h2>
+
+                <p>
+                    This tool helps remove repeated lines from lists,
+                    copied text, and other multiline content. It keeps
+                    the first occurrence of each line and preserves
+                    the order of the remaining lines.
+                </p>
+
+                <h3>How to use it</h3>
+
+                <ol>
+                    <li>Paste your text into the input field.</li>
+                    <li>Choose whether to ignore case, whitespace, or empty lines.</li>
+                    <li>Click Remove Duplicates.</li>
+                    <li>Copy the resulting text.</li>
+                </ol>
+
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <p>
+                &copy; <span id="current-year"></span>
+                TODO: Brand Name. All rights reserved.
+            </p>
+        </div>
+    </footer>
+
+</body>
+</html>

@@ -1,0 +1,172 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Word Counter | TODO: Brand Name</title>
+
+    <meta name="description"
+        content="Count words, characters, sentences and paragraphs in your text with this free online word counter.">
+
+    <meta name="robots" content="index, follow">
+
+    <!-- TODO: Add canonical URL before public launch. -->
+    <!-- TODO: Add favicon after choosing the brand identity. -->
+
+    <link rel="stylesheet" href="/assets/css/reset.css">
+    <link rel="stylesheet" href="/assets/css/base.css">
+    <link rel="stylesheet" href="/assets/css/layout.css">
+    <link rel="stylesheet" href="/assets/css/components.css">
+
+    <script src="/assets/js/word-counter.js" defer></script>
+</head>
+
+<body>
+
+    <a href="#main-content" class="skip-link">Skip to content</a>
+
+    <header class="site-header">
+        <div class="container header-inner">
+            <a href="/" class="site-logo">TODO: Brand Name</a>
+
+            <nav class="main-nav" aria-label="Main navigation">
+                <a href="/">Home</a>
+
+                <details class="nav-dropdown">
+                    <summary>Categories</summary>
+
+                    <div class="nav-dropdown-menu">
+                        <a href="/calculators/">Calculators</a>
+                        <a href="/converters/">Converters</a>
+                        <a href="/date-time/">Date &amp; Time</a>
+                        <a href="/text/">Text Tools</a>
+                        <a href="/developer/">Developer Tools</a>
+                        <a href="/other/">Other Tools</a>
+                    </div>
+                </details>
+
+                <a href="/search/">Search</a>
+            </nav>
+        </div>
+    </header>
+
+    <main id="main-content">
+
+        <nav class="breadcrumbs container" aria-label="Breadcrumb">
+            <a href="/">Home</a>
+            <span aria-hidden="true">/</span>
+            <a href="/text/">Text Tools</a>
+            <span aria-hidden="true">/</span>
+            <span aria-current="page">Word Counter</span>
+        </nav>
+
+        <section class="page-hero">
+            <div class="container">
+                <h1>Word Counter</h1>
+
+                <p>
+                    Count words, characters, sentences and paragraphs
+                    in your text instantly.
+                </p>
+            </div>
+        </section>
+
+        <section class="calculator-section">
+            <div class="container">
+
+                <div class="calculator-card">
+
+                    <div class="form-group">
+                        <label for="text-input">Enter or paste your text</label>
+
+                        <textarea
+                            id="text-input"
+                            rows="12"
+                            placeholder="Start typing or paste your text here..."
+                            spellcheck="true"></textarea>
+                    </div>
+
+                    <div class="word-counter-actions">
+                        <button type="button" id="clear-text" class="btn btn-secondary">
+                            Clear Text
+                        </button>
+
+                        <button type="button" id="copy-text" class="btn btn-primary">
+                            Copy Text
+                        </button>
+                    </div>
+
+                    <div class="word-counter-results" aria-live="polite">
+
+                        <div class="word-counter-stat">
+                            <span class="word-counter-number" id="word-count">0</span>
+                            <span class="word-counter-label">Words</span>
+                        </div>
+
+                        <div class="word-counter-stat">
+                            <span class="word-counter-number" id="character-count">0</span>
+                            <span class="word-counter-label">Characters</span>
+                        </div>
+
+                        <div class="word-counter-stat">
+                            <span class="word-counter-number" id="character-no-spaces-count">0</span>
+                            <span class="word-counter-label">Characters (no spaces)</span>
+                        </div>
+
+                        <div class="word-counter-stat">
+                            <span class="word-counter-number" id="sentence-count">0</span>
+                            <span class="word-counter-label">Sentences</span>
+                        </div>
+
+                        <div class="word-counter-stat">
+                            <span class="word-counter-number" id="paragraph-count">0</span>
+                            <span class="word-counter-label">Paragraphs</span>
+                        </div>
+
+                    </div>
+
+                    <p id="copy-message" class="form-message" aria-live="polite"></p>
+
+                </div>
+
+            </div>
+        </section>
+
+        <section class="content-section">
+            <div class="container">
+
+                <h2>What Does the Word Counter Measure?</h2>
+
+                <p>
+                    This tool analyzes your text and provides several
+                    useful statistics:
+                </p>
+
+                <ul>
+                    <li><strong>Words:</strong> The number of words in your text.</li>
+                    <li><strong>Characters:</strong> All characters, including spaces.</li>
+                    <li><strong>Characters (no spaces):</strong> Characters excluding whitespace.</li>
+                    <li><strong>Sentences:</strong> An estimate based on sentence-ending punctuation.</li>
+                    <li><strong>Paragraphs:</strong> Non-empty blocks of text separated by blank lines.</li>
+                </ul>
+
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <p>
+                &copy; <span id="current-year"></span> TODO: Brand Name.
+                All rights reserved.
+            </p>
+        </div>
+    </footer>
+
+</body>
+
+</html>

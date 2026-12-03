@@ -1,0 +1,162 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>HTML Entity Encoder & Decoder | TODO: Brand Name</title>
+
+    <meta name="description"
+        content="Encode special characters into HTML entities or decode HTML entities into readable text with this free online tool.">
+
+    <meta name="robots" content="index, follow">
+
+    <!-- TODO: Add canonical URL before launch -->
+    <!-- TODO: Add favicon before launch -->
+
+    <link rel="stylesheet" href="/assets/css/reset.css">
+    <link rel="stylesheet" href="/assets/css/base.css">
+    <link rel="stylesheet" href="/assets/css/layout.css">
+    <link rel="stylesheet" href="/assets/css/components.css">
+
+    <script src="/assets/js/html-entities.js" defer></script>
+</head>
+
+<body>
+
+    <a href="#main-content" class="skip-link">Skip to content</a>
+
+    <header class="site-header">
+        <div class="container header-content">
+            <a href="/" class="site-logo">TODO: Brand Name</a>
+
+            <nav class="main-nav" aria-label="Main navigation">
+                <a href="/">Home</a>
+                <details class="nav-dropdown">
+                    <summary>Tools</summary>
+                    <div class="dropdown-menu">
+                        <a href="/calculators/">Calculators</a>
+                        <a href="/converters/">Converters</a>
+                        <a href="/date-time/">Date & Time</a>
+                        <a href="/text/">Text Tools</a>
+                        <a href="/developer/">Developer Tools</a>
+                        <a href="/other/">Other Tools</a>
+                    </div>
+                </details>
+            </nav>
+        </div>
+    </header>
+
+    <main id="main-content" class="container">
+
+        <nav class="breadcrumbs" aria-label="Breadcrumb">
+            <a href="/">Home</a>
+            <span aria-hidden="true">/</span>
+            <a href="/developer/">Developer Tools</a>
+            <span aria-hidden="true">/</span>
+            <span aria-current="page">HTML Entity Encoder / Decoder</span>
+        </nav>
+
+        <section class="calculator-section">
+            <h1>HTML Entity Encoder / Decoder</h1>
+
+            <p>
+                Convert special characters into HTML entities or
+                decode HTML entities back into readable text.
+            </p>
+
+            <div class="calculator-card">
+
+                <div class="form-group">
+                    <label for="html-input">Input</label>
+                    <textarea
+                        id="html-input"
+                        rows="8"
+                        placeholder="Enter text or HTML entities here..."
+                        spellcheck="false"></textarea>
+                </div>
+
+                <div class="html-entities-actions">
+                    <button type="button" id="encode-html">
+                        Encode HTML
+                    </button>
+
+                    <button type="button" id="decode-html">
+                        Decode HTML
+                    </button>
+
+                    <button type="button" id="swap-html" class="button-secondary">
+                        Use Result as Input
+                    </button>
+
+                    <button type="button" id="clear-html" class="button-secondary">
+                        Clear
+                    </button>
+                </div>
+
+                <p
+                    id="html-message"
+                    class="html-entities-message"
+                    aria-live="polite"></p>
+
+                <div class="form-group">
+                    <label for="html-output">Result</label>
+                    <textarea
+                        id="html-output"
+                        rows="8"
+                        readonly
+                        spellcheck="false"
+                        placeholder="Your result will appear here..."></textarea>
+                </div>
+
+                <div class="html-entities-actions">
+                    <button type="button" id="copy-html">
+                        Copy Result
+                    </button>
+                </div>
+
+                <p id="copy-message" aria-live="polite"></p>
+
+            </div>
+        </section>
+
+        <section class="tool-info-section">
+            <h2>What are HTML entities?</h2>
+
+            <p>
+                HTML entities are special character sequences used
+                to represent characters that have a special meaning
+                in HTML or that are difficult to type directly.
+            </p>
+
+            <p>
+                For example, the less-than character (&lt;) is
+                represented by <code>&amp;lt;</code>, while the
+                ampersand (&amp;) is represented by
+                <code>&amp;amp;</code>.
+            </p>
+
+            <h2>How to use this tool</h2>
+
+            <ul>
+                <li>Enter text or HTML entities in the input field.</li>
+                <li>Choose Encode or Decode.</li>
+                <li>Your result will appear in the output field.</li>
+                <li>Copy the result or use it as the next input.</li>
+            </ul>
+
+        </section>
+
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <p>&copy; <span id="current-year"></span> TODO: Brand Name.
+                All rights reserved.</p>
+        </div>
+    </footer>
+
+</body>
+</html>

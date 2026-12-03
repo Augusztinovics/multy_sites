@@ -1,0 +1,182 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Text Reverser - Free Online Tool | TODO: Brand Name</title>
+
+    <meta
+        name="description"
+        content="Reverse text online by characters, words, or lines. Quickly change text order with this free online Text Reverser."
+    >
+
+    <meta name="robots" content="index, follow">
+
+    <!-- TODO: Add canonical URL before publishing -->
+    <!-- TODO: Add favicon -->
+
+    <link rel="stylesheet" href="/assets/css/reset.css">
+    <link rel="stylesheet" href="/assets/css/base.css">
+    <link rel="stylesheet" href="/assets/css/layout.css">
+    <link rel="stylesheet" href="/assets/css/components.css">
+
+    <script src="/assets/js/text-reverser.js" defer></script>
+</head>
+
+<body>
+
+    <a class="skip-link" href="#main-content">Skip to content</a>
+
+    <header class="site-header">
+        <div class="container header-content">
+            <a href="/" class="site-logo">TODO: Brand Name</a>
+
+            <nav class="main-nav" aria-label="Main navigation">
+                <a href="/">Home</a>
+
+                <details class="nav-dropdown">
+                    <summary>Categories</summary>
+                    <div class="nav-dropdown-menu">
+                        <a href="/calculators/">Calculators</a>
+                        <a href="/converters/">Converters</a>
+                        <a href="/date-time/">Date &amp; Time</a>
+                        <a href="/text/">Text Tools</a>
+                        <a href="/developer/">Developer Tools</a>
+                        <a href="/other/">Other Tools</a>
+                    </div>
+                </details>
+
+                <a href="/search/">Search</a>
+            </nav>
+        </div>
+    </header>
+
+    <main id="main-content">
+
+        <nav class="breadcrumbs container" aria-label="Breadcrumb">
+            <a href="/">Home</a>
+            <span aria-hidden="true">/</span>
+            <a href="/text/">Text Tools</a>
+            <span aria-hidden="true">/</span>
+            <span aria-current="page">Text Reverser</span>
+        </nav>
+
+        <section class="page-hero">
+            <div class="container">
+                <h1>Text Reverser</h1>
+
+                <p>
+                    Reverse your text by characters, words, or lines
+                    with just one click.
+                </p>
+            </div>
+        </section>
+
+        <section class="calculator-section">
+            <div class="container">
+
+                <div class="calculator-card">
+                    <div class="form-group">
+                        <label for="text-input">Enter your text</label>
+
+                        <textarea
+                            id="text-input"
+                            rows="10"
+                            placeholder="Paste or type your text here..."
+                        ></textarea>
+                    </div>
+
+                    <div class="text-reverser-options">
+
+                        <label for="reverse-type">Reversal mode</label>
+
+                        <select id="reverse-type">
+                            <option value="characters">Reverse Characters</option>
+                            <option value="words">Reverse Words</option>
+                            <option value="lines">Reverse Lines</option>
+                        </select>
+
+                    </div>
+
+                    <div class="text-reverser-actions">
+                        <button type="button" id="reverse-text">
+                            Reverse Text
+                        </button>
+
+                        <button type="button" id="clear-text" class="button-secondary">
+                            Clear
+                        </button>
+
+                        <button type="button" id="copy-text" class="button-secondary">
+                            Copy Result
+                        </button>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="result-text">Reversed text</label>
+
+                        <textarea
+                            id="result-text"
+                            rows="10"
+                            placeholder="Your reversed text will appear here..."
+                            readonly
+                        ></textarea>
+                    </div>
+
+                    <p id="copy-message" aria-live="polite"></p>
+
+                </div>
+
+            </div>
+        </section>
+
+        <section class="tool-info-section">
+            <div class="container">
+
+                <h2>About the Text Reverser</h2>
+
+                <p>
+                    The Text Reverser changes the order of your text
+                    in different ways. You can reverse individual
+                    characters, the order of words, or the order
+                    of entire lines.
+                </p>
+
+                <h3>Available reversal modes</h3>
+
+                <ul>
+                    <li>
+                        <strong>Reverse Characters:</strong>
+                        Reverses every character in the text.
+                    </li>
+                    <li>
+                        <strong>Reverse Words:</strong>
+                        Reverses the order of words while keeping
+                        each word intact.
+                    </li>
+                    <li>
+                        <strong>Reverse Lines:</strong>
+                        Reverses the order of lines while preserving
+                        their contents.
+                    </li>
+                </ul>
+
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <p>
+                &copy; <span id="current-year"></span>
+                TODO: Brand Name. All rights reserved.
+            </p>
+        </div>
+    </footer>
+
+</body>
+</html>

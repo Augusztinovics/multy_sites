@@ -1,0 +1,166 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Case Converter | TODO: Brand Name</title>
+
+    <meta name="description"
+        content="Convert text between uppercase, lowercase, title case, sentence case and more with this free online case converter.">
+
+    <meta name="robots" content="index, follow">
+
+    <!-- TODO: Add canonical URL before public launch. -->
+    <!-- TODO: Add favicon after choosing the brand identity. -->
+
+    <link rel="stylesheet" href="/assets/css/reset.css">
+    <link rel="stylesheet" href="/assets/css/base.css">
+    <link rel="stylesheet" href="/assets/css/layout.css">
+    <link rel="stylesheet" href="/assets/css/components.css">
+
+    <script src="/assets/js/case-converter.js" defer></script>
+</head>
+
+<body>
+
+    <a href="#main-content" class="skip-link">Skip to content</a>
+
+    <header class="site-header">
+        <div class="container header-inner">
+            <a href="/" class="site-logo">TODO: Brand Name</a>
+
+            <nav class="main-nav" aria-label="Main navigation">
+                <a href="/">Home</a>
+
+                <details class="nav-dropdown">
+                    <summary>Categories</summary>
+
+                    <div class="nav-dropdown-menu">
+                        <a href="/calculators/">Calculators</a>
+                        <a href="/converters/">Converters</a>
+                        <a href="/date-time/">Date &amp; Time</a>
+                        <a href="/text/">Text Tools</a>
+                        <a href="/developer/">Developer Tools</a>
+                        <a href="/other/">Other Tools</a>
+                    </div>
+                </details>
+
+                <a href="/search/">Search</a>
+            </nav>
+        </div>
+    </header>
+
+    <main id="main-content">
+
+        <nav class="breadcrumbs container" aria-label="Breadcrumb">
+            <a href="/">Home</a>
+            <span aria-hidden="true">/</span>
+            <a href="/text/">Text Tools</a>
+            <span aria-hidden="true">/</span>
+            <span aria-current="page">Case Converter</span>
+        </nav>
+
+        <section class="page-hero">
+            <div class="container">
+                <h1>Case Converter</h1>
+
+                <p>
+                    Change the capitalization of your text instantly.
+                    Choose from several useful text case formats.
+                </p>
+            </div>
+        </section>
+
+        <section class="calculator-section">
+            <div class="container">
+
+                <div class="calculator-card">
+
+                    <div class="form-group">
+                        <label for="text-input">Enter or paste your text</label>
+
+                        <textarea
+                            id="text-input"
+                            rows="10"
+                            placeholder="Type or paste your text here..."
+                            spellcheck="true"></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="case-type">Choose conversion type</label>
+
+                        <select id="case-type">
+                            <option value="uppercase">UPPERCASE</option>
+                            <option value="lowercase">lowercase</option>
+                            <option value="title">Title Case</option>
+                            <option value="sentence">Sentence case</option>
+                            <option value="capitalize">Capitalize Each Word</option>
+                            <option value="alternating">aLtErNaTiNg CaSe</option>
+                        </select>
+                    </div>
+
+                    <div class="case-converter-actions">
+                        <button type="button" id="convert-text" class="btn btn-primary">
+                            Convert Text
+                        </button>
+
+                        <button type="button" id="clear-text" class="btn btn-secondary">
+                            Clear
+                        </button>
+
+                        <button type="button" id="copy-text" class="btn btn-secondary">
+                            Copy Result
+                        </button>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="result-text">Converted text</label>
+
+                        <textarea
+                            id="result-text"
+                            rows="10"
+                            placeholder="Your converted text will appear here..."
+                            readonly></textarea>
+                    </div>
+
+                    <p id="copy-message" class="form-message" aria-live="polite"></p>
+
+                </div>
+
+            </div>
+        </section>
+
+        <section class="content-section">
+            <div class="container">
+
+                <h2>Text Case Formats</h2>
+
+                <ul>
+                    <li><strong>UPPERCASE:</strong> Converts all letters to capital letters.</li>
+                    <li><strong>lowercase:</strong> Converts all letters to lowercase.</li>
+                    <li><strong>Title Case:</strong> Capitalizes the first letter of each word.</li>
+                    <li><strong>Sentence case:</strong> Capitalizes the first letter of each sentence.</li>
+                    <li><strong>Capitalize Each Word:</strong> Capitalizes the first letter of every word and preserves the remaining letters.</li>
+                    <li><strong>aLtErNaTiNg CaSe:</strong> Alternates between lowercase and uppercase letters.</li>
+                </ul>
+
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <p>
+                &copy; <span id="current-year"></span> TODO: Brand Name.
+                All rights reserved.
+            </p>
+        </div>
+    </footer>
+
+</body>
+
+</html>

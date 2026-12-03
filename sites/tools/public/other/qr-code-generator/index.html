@@ -1,0 +1,262 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>QR Code Generator | TODO: Brand Name</title>
+
+    <meta name="description"
+        content="Create custom QR codes from text or URLs. Choose QR code size and colors, then download your QR code as a PNG image for free.">
+
+    <meta name="robots" content="index, follow">
+
+    <!-- TODO: Add canonical URL before launch -->
+    <!-- TODO: Add favicon before launch -->
+
+    <link rel="stylesheet" href="/assets/css/reset.css">
+    <link rel="stylesheet" href="/assets/css/base.css">
+    <link rel="stylesheet" href="/assets/css/layout.css">
+    <link rel="stylesheet" href="/assets/css/components.css">
+
+    <script src="/assets/js/vendor/qrcode.min.js" defer></script>
+    <script src="/assets/js/qr-code-generator.js" defer></script>
+</head>
+
+<body>
+
+    <a href="#main-content" class="skip-link">Skip to content</a>
+
+    <header class="site-header">
+        <div class="container header-content">
+            <a href="/" class="site-logo">TODO: Brand Name</a>
+
+            <nav class="main-nav" aria-label="Main navigation">
+                <a href="/">Home</a>
+                <details class="nav-dropdown">
+                    <summary>Tools</summary>
+                    <div class="dropdown-menu">
+                        <a href="/calculators/">Calculators</a>
+                        <a href="/converters/">Converters</a>
+                        <a href="/date-time/">Date & Time</a>
+                        <a href="/text/">Text Tools</a>
+                        <a href="/developer/">Developer Tools</a>
+                        <a href="/other/">Other Tools</a>
+                    </div>
+                </details>
+            </nav>
+        </div>
+    </header>
+
+    <main id="main-content" class="container">
+
+        <nav class="breadcrumbs" aria-label="Breadcrumb">
+            <a href="/">Home</a>
+            <span aria-hidden="true">/</span>
+            <a href="/other/">Other Tools</a>
+            <span aria-hidden="true">/</span>
+            <span aria-current="page">QR Code Generator</span>
+        </nav>
+
+        <section class="calculator-section">
+            <h1>QR Code Generator</h1>
+
+            <p>
+                Create QR codes from text or URLs. Customize the
+                appearance and download your QR code as a PNG image.
+            </p>
+
+            <div class="calculator-card">
+
+                <div class="form-group">
+                    <label for="qr-content">Text or URL</label>
+                    <textarea
+                        id="qr-content"
+                        rows="4"
+                        placeholder="Enter text or paste a URL here..."
+                        maxlength="2000"></textarea>
+                </div>
+
+                
+                <div class="qr-options">
+
+                    <div class="form-group">
+                        <label for="qr-size">QR code size</label>
+                        <select id="qr-size">
+                            <option value="128">128 × 128 px</option>
+                            <option value="192">192 × 192 px</option>
+                            <option value="256" selected>256 × 256 px</option>
+                            <option value="384">384 × 384 px</option>
+                            <option value="512">512 × 512 px</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="qr-foreground">Foreground color</label>
+                        <input type="color" id="qr-foreground" value="#000000">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="qr-background">Background color</label>
+                        <input type="color" id="qr-background" value="#ffffff">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="qr-margin">Outside margin (px)</label>
+                        <input type="number" id="qr-margin" value="20" min="0" max="100">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="qr-dot-style">Dot style</label>
+                        <select id="qr-dot-style">
+                            <option value="square">Square</option>
+                            <option value="dots">Dots</option>
+                            <option value="rounded">Rounded</option>
+                            <option value="classy">Classy</option>
+                            <option value="classy-rounded">Classy Rounded</option>
+                            <option value="extra-rounded">Extra Rounded</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="qr-corner-style">Corner style</label>
+                        <select id="qr-corner-style">
+                            <option value="square">Square</option>
+                            <option value="dot">Dot</option>
+                            <option value="extra-rounded">Extra Rounded</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="qr-error-level">Error correction</label>
+                        <select id="qr-error-level">
+                            <option value="L">Low (L)</option>
+                            <option value="M">Medium (M)</option>
+                            <option value="Q">Quartile (Q)</option>
+                            <option value="H" selected>High (H)</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="qr-border-radius">Outside border radius (px)</label>
+                        <input type="number" id="qr-border-radius" value="0" min="0" max="100">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="qr-border-width">Outside border width (px)</label>
+                        <input type="number" id="qr-border-width" value="0" min="0" max="30">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="qr-border-color">Outside border color</label>
+                        <input type="color" id="qr-border-color" value="#000000">
+                    </div>
+
+                </div>
+
+                <div class="qr-logo-options">
+
+                    <h2>Center Logo (optional)</h2>
+
+                    <div class="form-group">
+                        <label for="qr-logo">Choose an image</label>
+                        <input
+                            type="file"
+                            id="qr-logo"
+                            accept="image/png,image/jpeg,image/svg+xml">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="qr-logo-size">Logo size (%)</label>
+                        <input
+                            type="number"
+                            id="qr-logo-size"
+                            value="20"
+                            min="10"
+                            max="30">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="qr-logo-margin">Space around logo (px)</label>
+                        <input
+                            type="number"
+                            id="qr-logo-margin"
+                            value="5"
+                            min="0"
+                            max="30">
+                    </div>
+
+                    <label class="qr-checkbox-option">
+                        <input type="checkbox" id="qr-logo-background" checked>
+                        Add white background behind logo
+                    </label>
+
+                </div>
+
+
+                <div class="qr-actions">
+                    <button type="button" id="generate-qr">
+                        Generate QR Code
+                    </button>
+
+                    <button type="button" id="clear-qr" class="button-secondary">
+                        Clear
+                    </button>
+                </div>
+
+                <p id="qr-message" class="qr-message" aria-live="polite"></p>
+
+                <div class="qr-result-section">
+                    <h2>QR Code Preview</h2>
+
+                    <div id="qr-preview" class="qr-preview">
+                        <p>Your QR code will appear here.</p>
+                    </div>
+
+                    <div class="qr-download-actions">
+                        <button type="button" id="download-qr" disabled>
+                            Download PNG
+                        </button>
+
+                        <button type="button" id="download-qr-svg" disabled>
+                            Download SVG
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <section class="tool-info-section">
+            <h2>How to use the QR Code Generator</h2>
+
+            <ol>
+                <li>Enter text or paste a URL into the input field.</li>
+                <li>Choose the desired QR code size.</li>
+                <li>Select foreground and background colors.</li>
+                <li>Click Generate QR Code.</li>
+                <li>Download the generated QR code as a PNG image.</li>
+            </ol>
+
+            <h2>What can QR codes contain?</h2>
+
+            <p>
+                QR codes can store website addresses, plain text,
+                contact information, and other data that compatible
+                QR code readers can interpret.
+            </p>
+        </section>
+
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <p>&copy; <span id="current-year"></span> TODO: Brand Name.
+                All rights reserved.</p>
+        </div>
+    </footer>
+
+</body>
+</html>

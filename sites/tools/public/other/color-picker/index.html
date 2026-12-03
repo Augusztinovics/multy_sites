@@ -1,0 +1,174 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Color Picker | TODO: Brand Name</title>
+
+    <meta name="description"
+        content="Pick colors and convert between HEX, RGB, and HSL formats. Preview colors, edit values, and copy color codes with this free online color picker.">
+
+    <meta name="robots" content="index, follow">
+
+    <!-- TODO: Add canonical URL before launch -->
+    <!-- TODO: Add favicon before launch -->
+
+    <link rel="stylesheet" href="/assets/css/reset.css">
+    <link rel="stylesheet" href="/assets/css/base.css">
+    <link rel="stylesheet" href="/assets/css/layout.css">
+    <link rel="stylesheet" href="/assets/css/components.css">
+
+    <script src="/assets/js/color-picker.js" defer></script>
+</head>
+
+<body>
+
+    <a href="#main-content" class="skip-link">Skip to content</a>
+
+    <header class="site-header">
+        <div class="container header-content">
+            <a href="/" class="site-logo">TODO: Brand Name</a>
+
+            <nav class="main-nav" aria-label="Main navigation">
+                <a href="/">Home</a>
+                <details class="nav-dropdown">
+                    <summary>Tools</summary>
+                    <div class="dropdown-menu">
+                        <a href="/calculators/">Calculators</a>
+                        <a href="/converters/">Converters</a>
+                        <a href="/date-time/">Date & Time</a>
+                        <a href="/text/">Text Tools</a>
+                        <a href="/developer/">Developer Tools</a>
+                        <a href="/other/">Other Tools</a>
+                    </div>
+                </details>
+            </nav>
+        </div>
+    </header>
+
+    <main id="main-content" class="container">
+
+        <nav class="breadcrumbs" aria-label="Breadcrumb">
+            <a href="/">Home</a>
+            <span aria-hidden="true">/</span>
+            <a href="/other/">Other Tools</a>
+            <span aria-hidden="true">/</span>
+            <span aria-current="page">Color Picker</span>
+        </nav>
+
+        <section class="calculator-section">
+            <h1>Color Picker</h1>
+
+            <p>
+                Pick a color, adjust its values, and convert it
+                between HEX, RGB, and HSL formats.
+            </p>
+
+            <div class="calculator-card">
+
+                <div class="color-preview" id="color-preview">
+                    <span id="preview-color-code">#2457A6</span>
+                </div>
+
+                <div class="color-picker-control">
+                    <label for="color-input">Choose a color</label>
+                    <input
+                        type="color"
+                        id="color-input"
+                        value="#2457a6">
+                </div>
+
+                <div class="color-value-group">
+                    <label for="hex-input">HEX</label>
+                    <div class="color-value-row">
+                        <input
+                            type="text"
+                            id="hex-input"
+                            value="#2457A6"
+                            maxlength="7"
+                            spellcheck="false">
+                        <button type="button" class="button-secondary" id="copy-hex">
+                            Copy
+                        </button>
+                    </div>
+                </div>
+
+                <div class="color-value-group">
+                    <label for="rgb-input">RGB</label>
+                    <div class="color-value-row">
+                        <input
+                            type="text"
+                            id="rgb-input"
+                            value="rgb(36, 87, 166)"
+                            spellcheck="false">
+                        <button type="button" class="button-secondary" id="copy-rgb">
+                            Copy
+                        </button>
+                    </div>
+                </div>
+
+                <div class="color-value-group">
+                    <label for="hsl-input">HSL</label>
+                    <div class="color-value-row">
+                        <input
+                            type="text"
+                            id="hsl-input"
+                            value="hsl(217, 64%, 40%)"
+                            spellcheck="false">
+                        <button type="button" class="button-secondary" id="copy-hsl">
+                            Copy
+                        </button>
+                    </div>
+                </div>
+
+                <div class="color-picker-actions">
+                    <button type="button" id="random-color">
+                        Random Color
+                    </button>
+
+                    <button type="button" id="reset-color" class="button-secondary">
+                        Reset
+                    </button>
+                </div>
+
+                <p id="color-message" class="color-message" aria-live="polite"></p>
+
+            </div>
+        </section>
+
+        <section class="tool-info-section">
+            <h2>How to use the Color Picker</h2>
+
+            <p>
+                Select a color using the visual color picker or enter
+                a HEX, RGB, or HSL color value. The preview and other
+                color formats update automatically.
+            </p>
+
+            <h2>Color formats explained</h2>
+
+            <ul>
+                <li><strong>HEX:</strong> A hexadecimal color code, such as #2457A6.</li>
+                <li><strong>RGB:</strong> Red, green, and blue values from 0 to 255.</li>
+                <li><strong>HSL:</strong> Hue, saturation, and lightness.</li>
+            </ul>
+
+            <p>
+                All color calculations happen locally in your browser.
+            </p>
+        </section>
+
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <p>&copy; <span id="current-year"></span> TODO: Brand Name.
+                All rights reserved.</p>
+        </div>
+    </footer>
+
+</body>
+</html>

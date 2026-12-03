@@ -1,0 +1,180 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Text Cleaner - Free Online Tool | TODO: Brand Name</title>
+
+    <meta
+        name="description"
+        content="Clean and format text online. Remove extra spaces, blank lines, duplicate spaces, and unwanted line breaks with this free text cleaner."
+    >
+
+    <meta name="robots" content="index, follow">
+
+    <!-- TODO: Add canonical URL before publishing -->
+    <!-- TODO: Add favicon -->
+
+    <link rel="stylesheet" href="/assets/css/reset.css">
+    <link rel="stylesheet" href="/assets/css/base.css">
+    <link rel="stylesheet" href="/assets/css/layout.css">
+    <link rel="stylesheet" href="/assets/css/components.css">
+
+    <script src="/assets/js/text-cleaner.js" defer></script>
+</head>
+
+<body>
+
+    <a class="skip-link" href="#main-content">Skip to content</a>
+
+    <header class="site-header">
+        <div class="container header-content">
+            <a href="/" class="site-logo">TODO: Brand Name</a>
+
+            <nav class="main-nav" aria-label="Main navigation">
+                <a href="/">Home</a>
+
+                <details class="nav-dropdown">
+                    <summary>Categories</summary>
+                    <div class="nav-dropdown-menu">
+                        <a href="/calculators/">Calculators</a>
+                        <a href="/converters/">Converters</a>
+                        <a href="/date-time/">Date &amp; Time</a>
+                        <a href="/text/">Text Tools</a>
+                        <a href="/developer/">Developer Tools</a>
+                        <a href="/other/">Other Tools</a>
+                    </div>
+                </details>
+
+                <a href="/search/">Search</a>
+            </nav>
+        </div>
+    </header>
+
+    <main id="main-content">
+
+        <nav class="breadcrumbs container" aria-label="Breadcrumb">
+            <a href="/">Home</a>
+            <span aria-hidden="true">/</span>
+            <a href="/text/">Text Tools</a>
+            <span aria-hidden="true">/</span>
+            <span aria-current="page">Text Cleaner</span>
+        </nav>
+
+        <section class="page-hero">
+            <div class="container">
+                <h1>Text Cleaner</h1>
+
+                <p>
+                    Clean up your text by removing unnecessary spaces,
+                    blank lines, and unwanted formatting.
+                </p>
+            </div>
+        </section>
+
+        <section class="calculator-section">
+            <div class="container">
+
+                <div class="calculator-card">
+
+                    <div class="form-group">
+                        <label for="text-input">Enter your text</label>
+                        <textarea
+                            id="text-input"
+                            rows="10"
+                            placeholder="Paste or type your text here..."
+                        ></textarea>
+                    </div>
+
+                    <div class="text-cleaner-options">
+
+                        <label>
+                            <input type="checkbox" id="trim-lines" checked>
+                            Remove spaces at the beginning and end of lines
+                        </label>
+
+                        <label>
+                            <input type="checkbox" id="remove-extra-spaces" checked>
+                            Replace multiple spaces with a single space
+                        </label>
+
+                        <label>
+                            <input type="checkbox" id="remove-empty-lines">
+                            Remove empty lines
+                        </label>
+
+                        <label>
+                            <input type="checkbox" id="remove-line-breaks">
+                            Join all lines into one paragraph
+                        </label>
+
+                    </div>
+
+                    <div class="text-cleaner-actions">
+                        <button type="button" id="clean-text">Clean Text</button>
+                        <button type="button" id="clear-text" class="button-secondary">
+                            Clear
+                        </button>
+                        <button type="button" id="copy-text" class="button-secondary">
+                            Copy Result
+                        </button>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="result-text">Cleaned text</label>
+
+                        <textarea
+                            id="result-text"
+                            rows="10"
+                            placeholder="Your cleaned text will appear here..."
+                            readonly
+                        ></textarea>
+                    </div>
+
+                    <p id="copy-message" aria-live="polite"></p>
+
+                </div>
+
+            </div>
+        </section>
+
+        <section class="tool-info-section">
+            <div class="container">
+
+                <h2>About the Text Cleaner</h2>
+
+                <p>
+                    The Text Cleaner helps you remove unwanted spaces
+                    and line breaks from copied or typed text.
+                    Choose the cleaning options you need and generate
+                    a cleaner version of your text.
+                </p>
+
+                <h3>How to use the Text Cleaner</h3>
+
+                <ol>
+                    <li>Paste or type your text into the input field.</li>
+                    <li>Select the cleaning options you want to apply.</li>
+                    <li>Click Clean Text to generate the result.</li>
+                    <li>Copy the cleaned text when you are satisfied.</li>
+                </ol>
+
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <p>
+                &copy; <span id="current-year"></span>
+                TODO: Brand Name. All rights reserved.
+            </p>
+        </div>
+    </footer>
+
+</body>
+</html>

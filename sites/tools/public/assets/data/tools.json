@@ -54,26 +54,6 @@
             "status": "available"
         },
         {
-            "id": "word-counter",
-            "name": "Word Counter",
-            "description": "Count words, characters and sentences.",
-            "category": "text",
-            "url": "/text/word-counter/",
-            "keywords": ["word", "character", "sentence", "text"],
-            "popular": true,
-            "status": "planned"
-        },
-        {
-            "id": "json-formatter",
-            "name": "JSON Formatter",
-            "description": "Format and validate JSON data.",
-            "category": "developer",
-            "url": "/developer/json-formatter/",
-            "keywords": ["json", "format", "formatter", "validate"],
-            "popular": true,
-            "status": "planned"
-        },
-        {
             "id": "length-converter",
             "name": "Length Converter",
             "description": "Convert between metric and imperial length units.",
@@ -210,6 +190,156 @@
             "category": "date-time",
             "url": "/date-time/unix-timestamp/",
             "keywords": ["unix", "timestamp", "epoch", "seconds", "milliseconds", "UTC"],
+            "popular": false,
+            "status": "available"
+        },
+        {
+            "id": "word-counter",
+            "name": "Word Counter",
+            "description": "Count words, characters, sentences, and paragraphs in your text.",
+            "category": "text",
+            "url": "/text/word-counter/",
+            "keywords": ["word count", "text statistics", "writing"],
+            "popular": true,
+            "status": "available"
+        },
+        {
+            "id": "character-counter",
+            "name": "Character Counter",
+            "description": "Count characters, letters, numbers, spaces, and special characters.",
+            "category": "text",
+            "url": "/text/character-counter/",
+            "keywords": ["character count", "letter count", "text statistics"],
+            "popular": true,
+            "status": "available"
+        },
+        {
+            "id": "case-converter",
+            "name": "Case Converter",
+            "description": "Convert text to uppercase, lowercase, title case, sentence case, and more.",
+            "category": "text",
+            "url": "/text/case-converter/",
+            "keywords": ["uppercase", "lowercase", "title case", "text formatting"],
+            "popular": false,
+            "status": "available"
+        },
+        {
+            "id": "text-cleaner",
+            "name": "Text Cleaner",
+            "description": "Remove extra spaces, blank lines, and unwanted formatting from text.",
+            "category": "text",
+            "url": "/text/text-cleaner/",
+            "keywords": ["clean text", "remove spaces", "formatting", "blank lines"],
+            "popular": false,
+            "status": "available"
+        },
+        {
+            "id": "duplicate-line-remover",
+            "name": "Duplicate Line Remover",
+            "description": "Remove duplicate lines from text while preserving their original order.",
+            "category": "text",
+            "url": "/text/duplicate-line-remover/",
+            "keywords": ["duplicate lines", "unique lines", "remove duplicates"],
+            "popular": false,
+            "status": "available"
+        },
+        {
+            "id": "text-reverser",
+            "name": "Text Reverser",
+            "description": "Reverse text by characters, words, or lines.",
+            "category": "text",
+            "url": "/text/text-reverser/",
+            "keywords": ["reverse text", "reverse words", "reverse characters"],
+            "popular": false,
+            "status": "available"
+        },
+        {
+            "id": "lorem-ipsum",
+            "name": "Lorem Ipsum Generator",
+            "description": "Generate placeholder Lorem Ipsum text with customizable paragraphs and sentences.",
+            "category": "text",
+            "url": "/text/lorem-ipsum/",
+            "keywords": ["lorem ipsum", "placeholder text", "dummy text"],
+            "popular": false,
+            "status": "available"
+        },
+        {
+            "id": "json-formatter",
+            "name": "JSON Formatter",
+            "description": "Format, validate, and minify JSON data.",
+            "category": "developer",
+            "url": "/developer/json-formatter/",
+            "keywords": ["json", "formatter", "format", "validate", "minify", "beautify"],
+            "popular": true,
+            "status": "available"
+        },
+        {
+            "id": "base64",
+            "name": "Base64 Encoder / Decoder",
+            "description": "Encode text into Base64 or decode Base64 data.",
+            "category": "developer",
+            "url": "/developer/base64/",
+            "keywords": ["base64", "encode", "decode", "text"],
+            "popular": false,
+            "status": "available"
+        },
+        {
+            "id": "url-encoder",
+            "name": "URL Encoder / Decoder",
+            "description": "Encode and decode URL components and special characters.",
+            "category": "developer",
+            "url": "/developer/url-encoder/",
+            "keywords": ["url", "encoder", "decoder", "percent encoding", "uri"],
+            "popular": false,
+            "status": "available"
+        },
+        {
+            "id": "html-entities",
+            "name": "HTML Entity Encoder / Decoder",
+            "description": "Encode special characters into HTML entities or decode HTML entities.",
+            "category": "developer",
+            "url": "/developer/html-entities/",
+            "keywords": ["html", "entities", "encode", "decode", "special characters"],
+            "popular": false,
+            "status": "available"
+        },
+        {
+            "id": "random-number-generator",
+            "name": "Random Number Generator",
+            "description": "Generate random numbers within a range, with options for quantity and duplicate values.",
+            "category": "other",
+            "url": "/other/random-number/",
+            "keywords": ["random number", "random integer", "number generator", "random values"],
+            "popular": false,
+            "status": "available"
+        },
+        {
+            "id": "password-generator",
+            "name": "Password Generator",
+            "description": "Generate secure random passwords with customizable length and character options.",
+            "category": "other",
+            "url": "/other/password-generator/",
+            "keywords": ["password generator", "secure password", "random password", "strong password"],
+            "popular": false,
+            "status": "available"
+        },
+        {
+            "id": "color-picker",
+            "name": "Color Picker",
+            "description": "Pick colors and convert between HEX, RGB, and HSL formats.",
+            "category": "other",
+            "url": "/other/color-picker/",
+            "keywords": ["color picker", "hex color", "rgb", "hsl", "color converter"],
+            "popular": false,
+            "status": "available"
+        },
+        {
+            "id": "qr-code-generator",
+            "name": "QR Code Generator",
+            "description": "Create customizable QR codes from text or URLs and download them as PNG or SVG images.",
+            "category": "other",
+            "url": "/other/qr-code-generator/",
+            "keywords": ["qr code", "qr generator", "qr code maker", "barcode"],
             "popular": false,
             "status": "available"
         }

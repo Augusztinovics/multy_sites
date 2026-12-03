@@ -1,0 +1,189 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Character Counter | TODO: Brand Name</title>
+
+    <meta name="description"
+        content="Analyze your text with a free character counter. Count letters, numbers, spaces, uppercase and lowercase characters.">
+
+    <meta name="robots" content="index, follow">
+
+    <!-- TODO: Add canonical URL before public launch. -->
+    <!-- TODO: Add favicon after choosing the brand identity. -->
+
+    <link rel="stylesheet" href="/assets/css/reset.css">
+    <link rel="stylesheet" href="/assets/css/base.css">
+    <link rel="stylesheet" href="/assets/css/layout.css">
+    <link rel="stylesheet" href="/assets/css/components.css">
+
+    <script src="/assets/js/character-counter.js" defer></script>
+</head>
+
+<body>
+
+    <a href="#main-content" class="skip-link">Skip to content</a>
+
+    <header class="site-header">
+        <div class="container header-inner">
+            <a href="/" class="site-logo">TODO: Brand Name</a>
+
+            <nav class="main-nav" aria-label="Main navigation">
+                <a href="/">Home</a>
+
+                <details class="nav-dropdown">
+                    <summary>Categories</summary>
+
+                    <div class="nav-dropdown-menu">
+                        <a href="/calculators/">Calculators</a>
+                        <a href="/converters/">Converters</a>
+                        <a href="/date-time/">Date &amp; Time</a>
+                        <a href="/text/">Text Tools</a>
+                        <a href="/developer/">Developer Tools</a>
+                        <a href="/other/">Other Tools</a>
+                    </div>
+                </details>
+
+                <a href="/search/">Search</a>
+            </nav>
+        </div>
+    </header>
+
+    <main id="main-content">
+
+        <nav class="breadcrumbs container" aria-label="Breadcrumb">
+            <a href="/">Home</a>
+            <span aria-hidden="true">/</span>
+            <a href="/text/">Text Tools</a>
+            <span aria-hidden="true">/</span>
+            <span aria-current="page">Character Counter</span>
+        </nav>
+
+        <section class="page-hero">
+            <div class="container">
+                <h1>Character Counter</h1>
+
+                <p>
+                    Analyze your text and count letters, numbers,
+                    spaces, symbols and more.
+                </p>
+            </div>
+        </section>
+
+        <section class="calculator-section">
+            <div class="container">
+
+                <div class="calculator-card">
+
+                    <div class="form-group">
+                        <label for="text-input">Enter or paste your text</label>
+
+                        <textarea
+                            id="text-input"
+                            rows="12"
+                            placeholder="Start typing or paste your text here..."
+                            spellcheck="true"></textarea>
+                    </div>
+
+                    <div class="character-counter-actions">
+                        <button type="button" id="clear-text" class="btn btn-secondary">
+                            Clear Text
+                        </button>
+
+                        <button type="button" id="copy-text" class="btn btn-primary">
+                            Copy Text
+                        </button>
+                    </div>
+
+                    <div class="character-counter-results" aria-live="polite">
+
+                        <div class="character-counter-stat">
+                            <span class="character-counter-number" id="total-characters">0</span>
+                            <span class="character-counter-label">Total Characters</span>
+                        </div>
+
+                        <div class="character-counter-stat">
+                            <span class="character-counter-number" id="characters-no-spaces">0</span>
+                            <span class="character-counter-label">Without Spaces</span>
+                        </div>
+
+                        <div class="character-counter-stat">
+                            <span class="character-counter-number" id="letters">0</span>
+                            <span class="character-counter-label">Letters</span>
+                        </div>
+
+                        <div class="character-counter-stat">
+                            <span class="character-counter-number" id="uppercase-letters">0</span>
+                            <span class="character-counter-label">Uppercase</span>
+                        </div>
+
+                        <div class="character-counter-stat">
+                            <span class="character-counter-number" id="lowercase-letters">0</span>
+                            <span class="character-counter-label">Lowercase</span>
+                        </div>
+
+                        <div class="character-counter-stat">
+                            <span class="character-counter-number" id="numbers">0</span>
+                            <span class="character-counter-label">Numbers</span>
+                        </div>
+
+                        <div class="character-counter-stat">
+                            <span class="character-counter-number" id="spaces">0</span>
+                            <span class="character-counter-label">Spaces</span>
+                        </div>
+
+                        <div class="character-counter-stat">
+                            <span class="character-counter-number" id="special-characters">0</span>
+                            <span class="character-counter-label">Special Characters</span>
+                        </div>
+
+                    </div>
+
+                    <p id="copy-message" class="form-message" aria-live="polite"></p>
+
+                </div>
+
+            </div>
+        </section>
+
+        <section class="content-section">
+            <div class="container">
+
+                <h2>What Does the Character Counter Measure?</h2>
+
+                <p>
+                    The character counter analyzes every character in your text,
+                    including letters, numbers, whitespace and symbols.
+                </p>
+
+                <ul>
+                    <li><strong>Total characters:</strong> All characters, including spaces and line breaks.</li>
+                    <li><strong>Without spaces:</strong> All characters excluding whitespace.</li>
+                    <li><strong>Letters:</strong> Alphabetic characters.</li>
+                    <li><strong>Uppercase and lowercase:</strong> Letters grouped by case.</li>
+                    <li><strong>Numbers:</strong> Numeric digits from 0 to 9.</li>
+                    <li><strong>Spaces:</strong> Space characters and other whitespace.</li>
+                    <li><strong>Special characters:</strong> Symbols and punctuation.</li>
+                </ul>
+
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <p>
+                &copy; <span id="current-year"></span> TODO: Brand Name.
+                All rights reserved.
+            </p>
+        </div>
+    </footer>
+
+</body>
+
+</html>

@@ -1,0 +1,194 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Password Generator | TODO: Brand Name</title>
+
+    <meta name="description"
+        content="Generate strong random passwords with customizable length, letters, numbers, and symbols using this free online password generator.">
+
+    <meta name="robots" content="index, follow">
+
+    <!-- TODO: Add canonical URL before launch -->
+    <!-- TODO: Add favicon before launch -->
+
+    <link rel="stylesheet" href="/assets/css/reset.css">
+    <link rel="stylesheet" href="/assets/css/base.css">
+    <link rel="stylesheet" href="/assets/css/layout.css">
+    <link rel="stylesheet" href="/assets/css/components.css">
+
+    <script src="/assets/js/password-generator.js" defer></script>
+</head>
+
+<body>
+
+    <a href="#main-content" class="skip-link">Skip to content</a>
+
+    <header class="site-header">
+        <div class="container header-content">
+            <a href="/" class="site-logo">TODO: Brand Name</a>
+
+            <nav class="main-nav" aria-label="Main navigation">
+                <a href="/">Home</a>
+                <details class="nav-dropdown">
+                    <summary>Tools</summary>
+                    <div class="dropdown-menu">
+                        <a href="/calculators/">Calculators</a>
+                        <a href="/converters/">Converters</a>
+                        <a href="/date-time/">Date & Time</a>
+                        <a href="/text/">Text Tools</a>
+                        <a href="/developer/">Developer Tools</a>
+                        <a href="/other/">Other Tools</a>
+                    </div>
+                </details>
+            </nav>
+        </div>
+    </header>
+
+    <main id="main-content" class="container">
+
+        <nav class="breadcrumbs" aria-label="Breadcrumb">
+            <a href="/">Home</a>
+            <span aria-hidden="true">/</span>
+            <a href="/other/">Other Tools</a>
+            <span aria-hidden="true">/</span>
+            <span aria-current="page">Password Generator</span>
+        </nav>
+
+        <section class="calculator-section">
+            <h1>Password Generator</h1>
+
+            <p>
+                Generate strong random passwords with customizable
+                length and character options.
+            </p>
+
+            <div class="calculator-card">
+
+                <div class="form-group">
+                    <label for="password-length">
+                        Password length:
+                        <strong id="password-length-value">16</strong>
+                    </label>
+
+                    <input
+                        type="range"
+                        id="password-length"
+                        min="8"
+                        max="64"
+                        value="16"
+                        step="1">
+                </div>
+
+                <div class="password-options">
+                    <label>
+                        <input type="checkbox" id="include-uppercase" checked>
+                        Uppercase letters (A–Z)
+                    </label>
+
+                    <label>
+                        <input type="checkbox" id="include-lowercase" checked>
+                        Lowercase letters (a–z)
+                    </label>
+
+                    <label>
+                        <input type="checkbox" id="include-numbers" checked>
+                        Numbers (0–9)
+                    </label>
+
+                    <label>
+                        <input type="checkbox" id="include-symbols" checked>
+                        Symbols (!@#$...)
+                    </label>
+
+                    <label>
+                        <input type="checkbox" id="exclude-ambiguous">
+                        Exclude ambiguous characters
+                    </label>
+                </div>
+
+                <div class="form-group">
+                    <label for="password-quantity">Number of passwords</label>
+                    <input
+                        type="number"
+                        id="password-quantity"
+                        value="1"
+                        min="1"
+                        max="50"
+                        step="1">
+                </div>
+
+                <div class="password-actions">
+                    <button type="button" id="generate-passwords">
+                        Generate Passwords
+                    </button>
+
+                    <button type="button" id="clear-passwords" class="button-secondary">
+                        Clear
+                    </button>
+                </div>
+
+                <p
+                    id="password-message"
+                    class="password-message"
+                    aria-live="polite"></p>
+
+                <div class="password-results-section">
+                    <h2>Generated Passwords</h2>
+
+                    <div
+                        id="password-results"
+                        class="password-results"
+                        aria-live="polite">
+                        Your passwords will appear here.
+                    </div>
+
+                    <button type="button" id="copy-all-passwords">
+                        Copy All Passwords
+                    </button>
+
+                    <p id="copy-message" aria-live="polite"></p>
+                </div>
+
+            </div>
+        </section>
+
+        <section class="tool-info-section">
+            <h2>How does the Password Generator work?</h2>
+
+            <p>
+                This tool creates random passwords using a
+                cryptographically secure random number generator
+                provided by your browser.
+            </p>
+
+            <h2>Password generation options</h2>
+
+            <ul>
+                <li>Choose a password length between 8 and 64 characters.</li>
+                <li>Select which character types to include.</li>
+                <li>Exclude ambiguous characters if you prefer easier-to-read passwords.</li>
+                <li>Generate multiple passwords at once.</li>
+            </ul>
+
+            <p>
+                Generated passwords are created locally in your
+                browser and are not sent to a server.
+            </p>
+        </section>
+
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <p>&copy; <span id="current-year"></span> TODO: Brand Name.
+                All rights reserved.</p>
+        </div>
+    </footer>
+
+</body>
+</html>

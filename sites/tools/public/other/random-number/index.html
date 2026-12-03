@@ -1,0 +1,173 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Random Number Generator | TODO: Brand Name</title>
+
+    <meta name="description"
+        content="Generate random numbers within a custom range. Generate one or multiple numbers with optional duplicate prevention using this free online tool.">
+
+    <meta name="robots" content="index, follow">
+
+    <!-- TODO: Add canonical URL before launch -->
+    <!-- TODO: Add favicon before launch -->
+
+    <link rel="stylesheet" href="/assets/css/reset.css">
+    <link rel="stylesheet" href="/assets/css/base.css">
+    <link rel="stylesheet" href="/assets/css/layout.css">
+    <link rel="stylesheet" href="/assets/css/components.css">
+
+    <script src="/assets/js/random-number.js" defer></script>
+</head>
+
+<body>
+
+    <a href="#main-content" class="skip-link">Skip to content</a>
+
+    <header class="site-header">
+        <div class="container header-content">
+            <a href="/" class="site-logo">TODO: Brand Name</a>
+
+            <nav class="main-nav" aria-label="Main navigation">
+                <a href="/">Home</a>
+                <details class="nav-dropdown">
+                    <summary>Tools</summary>
+                    <div class="dropdown-menu">
+                        <a href="/calculators/">Calculators</a>
+                        <a href="/converters/">Converters</a>
+                        <a href="/date-time/">Date & Time</a>
+                        <a href="/text/">Text Tools</a>
+                        <a href="/developer/">Developer Tools</a>
+                        <a href="/other/">Other Tools</a>
+                    </div>
+                </details>
+            </nav>
+        </div>
+    </header>
+
+    <main id="main-content" class="container">
+
+        <nav class="breadcrumbs" aria-label="Breadcrumb">
+            <a href="/">Home</a>
+            <span aria-hidden="true">/</span>
+            <a href="/other/">Other Tools</a>
+            <span aria-hidden="true">/</span>
+            <span aria-current="page">Random Number Generator</span>
+        </nav>
+
+        <section class="calculator-section">
+            <h1>Random Number Generator</h1>
+
+            <p>
+                Generate one or multiple random numbers within
+                a range you choose.
+            </p>
+
+            <div class="calculator-card">
+
+                <div class="form-group">
+                    <label for="minimum-number">Minimum number</label>
+                    <input
+                        type="number"
+                        id="minimum-number"
+                        value="1"
+                        step="1">
+                </div>
+
+                <div class="form-group">
+                    <label for="maximum-number">Maximum number</label>
+                    <input
+                        type="number"
+                        id="maximum-number"
+                        value="100"
+                        step="1">
+                </div>
+
+                <div class="form-group">
+                    <label for="number-quantity">Quantity</label>
+                    <input
+                        type="number"
+                        id="number-quantity"
+                        value="1"
+                        min="1"
+                        max="1000"
+                        step="1">
+                </div>
+
+                <div class="random-number-options">
+                    <label>
+                        <input type="checkbox" id="allow-duplicates" checked>
+                        Allow duplicate numbers
+                    </label>
+                </div>
+
+                <div class="random-number-actions">
+                    <button type="button" id="generate-numbers">
+                        Generate Numbers
+                    </button>
+
+                    <button type="button" id="clear-numbers" class="button-secondary">
+                        Clear
+                    </button>
+                </div>
+
+                <p
+                    id="random-message"
+                    class="random-message"
+                    aria-live="polite"></p>
+
+                <div class="random-number-results">
+                    <h2>Generated Numbers</h2>
+
+                    <div
+                        id="random-results"
+                        class="random-results"
+                        aria-live="polite">
+                        Your numbers will appear here.
+                    </div>
+
+                    <button type="button" id="copy-numbers">
+                        Copy Results
+                    </button>
+
+                    <p id="copy-message" aria-live="polite"></p>
+                </div>
+
+            </div>
+        </section>
+
+        <section class="tool-info-section">
+            <h2>How does the Random Number Generator work?</h2>
+
+            <p>
+                This tool generates random whole numbers between
+                your selected minimum and maximum values.
+                Both limits are included in the possible results.
+            </p>
+
+            <h2>How to use this tool</h2>
+
+            <ul>
+                <li>Enter the minimum and maximum numbers.</li>
+                <li>Choose how many numbers you want to generate.</li>
+                <li>Allow or prevent duplicate numbers.</li>
+                <li>Click Generate Numbers.</li>
+                <li>Copy the generated results if needed.</li>
+            </ul>
+        </section>
+
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <p>&copy; <span id="current-year"></span> TODO: Brand Name.
+                All rights reserved.</p>
+        </div>
+    </footer>
+
+</body>
+</html>
