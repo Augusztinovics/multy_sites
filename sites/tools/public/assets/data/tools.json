@@ -304,6 +304,30 @@
             "status": "available"
         },
         {
+            "id": "api-tester",
+            "name": "API Tester",
+            "description": "Send HTTP requests, configure headers and authentication, and inspect API responses directly in your browser.",
+            "category": "developer",
+            "url": "/developer/api-tester/",
+            "keywords": [
+                "api",
+                "api tester",
+                "rest api",
+                "http request",
+                "get",
+                "post",
+                "put",
+                "patch",
+                "delete",
+                "headers",
+                "authentication",
+                "json",
+                "response"
+            ],
+            "popular": true,
+            "status": "available"
+        },
+        {
             "id": "random-number-generator",
             "name": "Random Number Generator",
             "description": "Generate random numbers within a range, with options for quantity and duplicate values.",

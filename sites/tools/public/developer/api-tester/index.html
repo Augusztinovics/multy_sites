@@ -1,0 +1,457 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>API Tester | TODO: Brand Name</title>
+    <meta name="description" content="Test API endpoints directly from your browser. Configure HTTP requests, headers, parameters, authentication and request bodies, then inspect responses.">
+    <meta name="robots" content="index, follow">
+
+    <!-- TODO: Add canonical URL before public launch. -->
+    <!-- TODO: Add favicon before public launch. -->
+
+    <link rel="stylesheet" href="/assets/css/reset.css">
+    <link rel="stylesheet" href="/assets/css/base.css">
+    <link rel="stylesheet" href="/assets/css/layout.css">
+    <link rel="stylesheet" href="/assets/css/components.css">
+    <link rel="stylesheet" href="/assets/css/api-tester.css">
+
+    <script src="/assets/js/api-tester.js" defer></script>
+</head>
+
+<body>
+
+    <a class="skip-link" href="#main-content">Skip to content</a>
+
+    <header class="site-header">
+        <div class="container header-content">
+            <a href="/" class="site-logo">TODO: Brand Name</a>
+
+            <nav class="main-nav" aria-label="Main navigation">
+                <a href="/">Home</a>
+                <a href="/#categories">Categories</a>
+                <a href="/search/">Search Tools</a>
+            </nav>
+        </div>
+    </header>
+
+    <main id="main-content" class="container api-tester-page">
+
+        <nav class="breadcrumbs" aria-label="Breadcrumb">
+            <a href="/">Home</a>
+            <span aria-hidden="true">/</span>
+            <a href="/developer/">Developer Tools</a>
+            <span aria-hidden="true">/</span>
+            <span aria-current="page">API Tester</span>
+        </nav>
+
+        <section class="tool-intro">
+            <h1>API Tester</h1>
+            <p>
+                Send HTTP requests to API endpoints, configure request
+                options and inspect server responses.
+            </p>
+        </section>
+
+        <section class="api-toolbar" aria-label="Request management">
+
+            <div class="api-toolbar-left">
+                <button type="button" id="add-request-btn" class="btn-primary">
+                    + New Request
+                </button>
+
+                <button type="button" id="save-requests-btn" class="btn-secondary">
+                    Save Requests
+                </button>
+            </div>
+
+            <div class="api-toolbar-right">
+                <button type="button" id="import-requests-btn" class="btn-secondary">
+                    Import
+                </button>
+
+                <button type="button" id="export-requests-btn" class="btn-secondary">
+                    Export
+                </button>
+
+                <input
+                    type="file"
+                    id="import-requests-file"
+                    accept=".json,application/json"
+                    hidden
+                >
+            </div>
+
+        </section>
+
+        <div class="api-workspace">
+
+            <!-- Saved requests sidebar -->
+
+            <aside class="api-sidebar" aria-label="Saved requests">
+
+                <div class="api-sidebar-header">
+                    <h2>Requests</h2>
+                    <span id="request-count">0</span>
+                </div>
+
+                <div id="request-list" class="api-request-list">
+                    <p class="api-empty-state">
+                        No saved requests yet.
+                    </p>
+                </div>
+
+            </aside>
+
+            <!-- Main request and response area -->
+
+            <div class="api-main-panel">
+
+                <!-- Request editor -->
+
+                <section class="api-panel api-request-panel">
+
+                    <div class="api-request-title">
+                        <div class="api-request-name-wrapper">
+                            <label for="request-name">Request name</label>
+                            <input
+                                type="text"
+                                id="request-name"
+                                placeholder="New request"
+                                maxlength="100"
+                            >
+                        </div>
+                    </div>
+
+                    <div class="api-url-row">
+
+                        <div class="api-method-field">
+                            <label for="request-method">Method</label>
+                            <select id="request-method">
+                                <option value="GET">GET</option>
+                                <option value="POST">POST</option>
+                                <option value="PUT">PUT</option>
+                                <option value="PATCH">PATCH</option>
+                                <option value="DELETE">DELETE</option>
+                                <option value="HEAD">HEAD</option>
+                                <option value="OPTIONS">OPTIONS</option>
+                            </select>
+                        </div>
+
+                        <div class="api-url-field">
+                            <label for="request-url">Request URL</label>
+                            <input
+                                type="url"
+                                id="request-url"
+                                placeholder="https://api.example.com/users"
+                                autocomplete="url"
+                            >
+                        </div>
+
+                        <button type="button" id="send-request-btn" class="btn-primary">
+                            Send
+                        </button>
+
+                    </div>
+
+                    <!-- Request configuration tabs -->
+
+                    <div class="api-tabs" role="tablist" aria-label="Request configuration">
+
+                        <button
+                            type="button"
+                            class="api-tab active"
+                            id="params-tab"
+                            role="tab"
+                            aria-selected="true"
+                            aria-controls="params-panel"
+                            data-tab="params"
+                        >
+                            Params
+                        </button>
+
+                        <button
+                            type="button"
+                            class="api-tab"
+                            id="headers-tab"
+                            role="tab"
+                            aria-selected="false"
+                            aria-controls="headers-panel"
+                            data-tab="headers"
+                            tabindex="-1"
+                        >
+                            Headers
+                        </button>
+
+                        <button
+                            type="button"
+                            class="api-tab"
+                            id="auth-tab"
+                            role="tab"
+                            aria-selected="false"
+                            aria-controls="auth-panel"
+                            data-tab="auth"
+                            tabindex="-1"
+                        >
+                            Authorization
+                        </button>
+
+                        <button
+                            type="button"
+                            class="api-tab"
+                            id="body-tab"
+                            role="tab"
+                            aria-selected="false"
+                            aria-controls="body-panel"
+                            data-tab="body"
+                            tabindex="-1"
+                        >
+                            Body
+                        </button>
+
+                    </div>
+
+                    <!-- Query parameters -->
+
+                    <div class="api-tab-panel" id="params-panel" role="tabpanel" aria-labelledby="params-tab">
+
+                        <div class="api-section-heading">
+                            <div>
+                                <h3>Query Parameters</h3>
+                                <p>Parameters will be added to the request URL.</p>
+                            </div>
+
+                            <button type="button" class="btn-secondary" id="add-param-btn">
+                                + Add
+                            </button>
+                        </div>
+
+                        <div class="api-table-wrapper">
+                            <table class="api-edit-table">
+                                <thead>
+                                    <tr>
+                                        <th scope="col">Enabled</th>
+                                        <th scope="col">Key</th>
+                                        <th scope="col">Value</th>
+                                        <th scope="col">Action</th>
+                                    </tr>
+                                </thead>
+
+                                <tbody id="params-list"></tbody>
+                            </table>
+                        </div>
+
+                    </div>
+
+                    <!-- Custom headers -->
+
+                    <div class="api-tab-panel" id="headers-panel" role="tabpanel" aria-labelledby="headers-tab" hidden>
+
+                        <div class="api-section-heading">
+                            <div>
+                                <h3>Request Headers</h3>
+                                <p>Add custom HTTP headers to your request.</p>
+                            </div>
+
+                            <button type="button" class="btn-secondary" id="add-header-btn">
+                                + Add
+                            </button>
+                        </div>
+
+                        <div class="api-table-wrapper">
+                            <table class="api-edit-table">
+                                <thead>
+                                    <tr>
+                                        <th scope="col">Enabled</th>
+                                        <th scope="col">Key</th>
+                                        <th scope="col">Value</th>
+                                        <th scope="col">Action</th>
+                                    </tr>
+                                </thead>
+
+                                <tbody id="headers-list"></tbody>
+                            </table>
+                        </div>
+
+                    </div>
+
+                    <!-- Authorization -->
+
+                    <div class="api-tab-panel" id="auth-panel" role="tabpanel" aria-labelledby="auth-tab" hidden>
+
+                        <div class="api-field-group">
+                            <label for="auth-type">Authentication type</label>
+
+                            <select id="auth-type">
+                                <option value="none">No Authentication</option>
+                                <option value="bearer">Bearer Token</option>
+                                <option value="basic">Basic Authentication</option>
+                                <option value="api-key">API Key</option>
+                            </select>
+                        </div>
+
+                        <div id="auth-fields"></div>
+
+                    </div>
+
+                    <!-- Request body -->
+
+                    <div class="api-tab-panel" id="body-panel" role="tabpanel" aria-labelledby="body-tab" hidden>
+
+                        <div class="api-field-group">
+                            <label for="body-type">Body type</label>
+
+                            <select id="body-type">
+                                <option value="none">None</option>
+                                <option value="json">JSON</option>
+                                <option value="text">Raw Text</option>
+                                <option value="form">Form Data</option>
+                                <option value="urlencoded">URL Encoded</option>
+                            </select>
+                        </div>
+
+                        <div id="body-json-panel" class="api-body-editor">
+                            <label for="request-body">Request body</label>
+                            <textarea
+                                id="request-body"
+                                rows="10"
+                                placeholder='{
+    "name": "Example"
+}'
+                                spellcheck="false"
+                            ></textarea>
+                        </div>
+
+                        <div id="body-form-panel" class="api-body-editor" hidden>
+
+                            <div class="api-section-heading">
+                                <div>
+                                    <h3>Form Data</h3>
+                                    <p>Use text fields or upload files.</p>
+                                </div>
+
+                                <button type="button" class="btn-secondary" id="add-form-field-btn">
+                                    + Add
+                                </button>
+                            </div>
+
+                            <div class="api-table-wrapper">
+                                <table class="api-edit-table">
+                                    <thead>
+                                        <tr>
+                                            <th scope="col">Enabled</th>
+                                            <th scope="col">Key</th>
+                                            <th scope="col">Type</th>
+                                            <th scope="col">Value / File</th>
+                                            <th scope="col">Action</th>
+                                        </tr>
+                                    </thead>
+
+                                    <tbody id="form-fields-list"></tbody>
+                                </table>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </section>
+
+                <!-- Response viewer -->
+
+                <section class="api-panel api-response-panel">
+
+                    <div class="api-response-heading">
+                        <h2>Response</h2>
+
+                        <div class="api-response-actions">
+                            <button type="button" id="copy-response-btn" class="btn-secondary" disabled>
+                                Copy
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="api-response-meta" id="response-meta" aria-live="polite">
+                        <span>No response yet</span>
+                    </div>
+
+                    <div class="api-tabs" role="tablist" aria-label="Response display">
+
+                        <button
+                            type="button"
+                            class="api-tab active"
+                            id="response-body-tab"
+                            role="tab"
+                            aria-selected="true"
+                            aria-controls="response-body-panel"
+                            data-response-tab="body"
+                        >
+                            Body
+                        </button>
+
+                        <button
+                            type="button"
+                            class="api-tab"
+                            id="response-headers-tab"
+                            role="tab"
+                            aria-selected="false"
+                            aria-controls="response-headers-panel"
+                            data-response-tab="headers"
+                            tabindex="-1"
+                        >
+                            Headers
+                        </button>
+
+                    </div>
+
+                    <div
+                        class="api-response-content"
+                        id="response-body-panel"
+                        role="tabpanel"
+                        aria-labelledby="response-body-tab"
+                    >
+                        <pre id="response-body"><code>Send a request to see the response.</code></pre>
+                    </div>
+
+                    <div
+                        class="api-response-content"
+                        id="response-headers-panel"
+                        role="tabpanel"
+                        aria-labelledby="response-headers-tab"
+                        hidden
+                    >
+                        <pre id="response-headers"><code>No response headers yet.</code></pre>
+                    </div>
+
+                </section>
+
+            </div>
+
+        </div>
+
+        <section class="api-tool-info">
+            <h2>About API Tester</h2>
+            <p>
+                Use this tool to test HTTP API endpoints, inspect responses
+                and troubleshoot requests directly from your browser.
+            </p>
+            <p>
+                <strong>Note:</strong> Requests to external APIs may be
+                restricted by browser CORS policies. This tool cannot bypass
+                those restrictions.
+            </p>
+        </section>
+
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <p>&copy; <span id="current-year"></span> TODO: Brand Name. All rights reserved.</p>
+        </div>
+    </footer>
+
+</body>
+</html>
