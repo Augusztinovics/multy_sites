@@ -74,72 +74,70 @@
             </div>
         </section>
 
-        <section class="calculator-section">
-            <div class="container">
+        <section class="calculator-section container">
+            
 
-                <div class="calculator-card">
+            <div class="calculator-card">
 
-                    <h2>Timestamp to Date</h2>
+                <h2>Timestamp to Date</h2>
 
-                    <form id="timestamp-to-date-form">
+                <form id="timestamp-to-date-form" class="calculator-form">
 
-                        <div class="form-group">
-                            <label for="unix-timestamp">Unix Timestamp</label>
+                    <div class="form-group">
+                        <label for="unix-timestamp">Unix Timestamp</label>
 
-                            <input
-                                type="number"
-                                id="unix-timestamp"
-                                placeholder="Example: 1764672000"
-                                step="1"
-                                required>
-                        </div>
-
-                        <button type="submit" class="btn btn-primary">
-                            Convert to Date
-                        </button>
-
-                    </form>
-
-                    <div
-                        id="timestamp-result"
-                        class="calculator-result"
-                        aria-live="polite">
+                        <input
+                            type="number"
+                            id="unix-timestamp"
+                            placeholder="Example: 1764672000"
+                            step="1"
+                            required>
                     </div>
 
-                    <hr>
+                    <button type="submit">
+                        Convert to Date
+                    </button>
 
-                    <h2>Date to Timestamp</h2>
+                </form>
 
-                    <form id="date-to-timestamp-form">
+                <div
+                    id="timestamp-result"
+                    class="calculator-result"
+                    aria-live="polite">
+                </div>
 
-                        <div class="form-group">
-                            <label for="date-input">Date</label>
-                            <input type="date" id="date-input" required>
-                        </div>
+                <hr>
 
-                        <div class="form-group">
-                            <label for="time-input">Time</label>
-                            <input type="time" id="time-input" value="12:00" required>
-                        </div>
+                <h2>Date to Timestamp</h2>
 
-                        <button type="submit" class="btn btn-primary">
-                            Convert to Timestamp
-                        </button>
+                <form id="date-to-timestamp-form" class="calculator-form">
 
-                    </form>
-
-                    <div
-                        id="date-result"
-                        class="calculator-result"
-                        aria-live="polite">
+                    <div class="form-group">
+                        <label for="date-input">Date</label>
+                        <input type="date" id="date-input" required>
                     </div>
 
+                    <div class="form-group">
+                        <label for="time-input">Time</label>
+                        <input type="time" id="time-input" value="12:00" required>
+                    </div>
+
+                    <button type="submit">
+                        Convert to Timestamp
+                    </button>
+
+                </form>
+
+                <div
+                    id="date-result"
+                    class="calculator-result"
+                    aria-live="polite">
                 </div>
 
             </div>
         </section>
 
-        <section class="content-section">
+        <section class="tool-explanation">
             <div class="container">
 
                 <h2>What Is a Unix Timestamp?</h2>

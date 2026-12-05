@@ -74,55 +74,53 @@
             </div>
         </section>
 
-        <section class="calculator-section">
-            <div class="container">
+        <section class="calculator-section container">
+            
 
-                <div class="calculator-card">
+            <div class="calculator-card">
 
-                    <form id="working-days-form">
+                <form id="working-days-form" class="calculator-form">
 
-                        <div class="form-group">
-                            <label for="start-date">Start Date</label>
-                            <input type="date" id="start-date" required>
-                        </div>
-
-                        <div class="form-group">
-                            <label for="end-date">End Date</label>
-                            <input type="date" id="end-date" required>
-                        </div>
-
-                        <div class="form-group">
-                            <label for="holidays">Public Holidays (Optional)</label>
-
-                            <textarea
-                                id="holidays"
-                                rows="4"
-                                placeholder="Enter one holiday date per line (YYYY-MM-DD)&#10;Example:&#10;2026-01-01&#10;2026-12-25"></textarea>
-
-                            <small>
-                                Enter dates in YYYY-MM-DD format. Holidays falling
-                                on weekends are not counted twice.
-                            </small>
-                        </div>
-
-                        <button type="submit" class="btn btn-primary">
-                            Calculate Working Days
-                        </button>
-
-                    </form>
-
-                    <div
-                        id="working-days-result"
-                        class="calculator-result"
-                        aria-live="polite">
+                    <div class="form-group">
+                        <label for="start-date">Start Date</label>
+                        <input type="date" id="start-date" required>
                     </div>
 
+                    <div class="form-group">
+                        <label for="end-date">End Date</label>
+                        <input type="date" id="end-date" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="holidays">Public Holidays (Optional)</label>
+
+                        <textarea
+                            id="holidays"
+                            rows="4"
+                            placeholder="Enter one holiday date per line (YYYY-MM-DD)&#10;Example:&#10;2026-01-01&#10;2026-12-25"></textarea>
+
+                        <small>
+                            Enter dates in YYYY-MM-DD format. Holidays falling
+                            on weekends are not counted twice.
+                        </small>
+                    </div>
+
+                    <button type="submit">
+                        Calculate Working Days
+                    </button>
+
+                </form>
+
+                <div
+                    id="working-days-result"
+                    class="calculator-result"
+                    aria-live="polite">
                 </div>
 
             </div>
         </section>
 
-        <section class="content-section">
+        <section class="tool-explanation">
             <div class="container">
 
                 <h2>How to Calculate Working Days</h2>

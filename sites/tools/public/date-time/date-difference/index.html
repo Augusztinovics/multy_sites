@@ -78,58 +78,51 @@
             </div>
         </section>
 
-        <section class="calculator-section">
-            <div class="container">
+        <section class="calculator-section container">
 
-                <div class="calculator-card">
+            <div class="calculator-card">
 
-                    <form id="date-difference-form">
+                <form id="date-difference-form" class="calculator-form">
 
-                        <div class="calculator-fields">
+                    <div class="form-group">
+                        <label for="start-date">Start Date</label>
 
-                            <div class="form-group">
-                                <label for="start-date">Start Date</label>
+                        <input
+                            type="date"
+                            id="start-date"
+                            name="startDate"
+                            required
+                        >
+                    </div>
 
-                                <input
-                                    type="date"
-                                    id="start-date"
-                                    name="startDate"
-                                    required
-                                >
-                            </div>
+                    <div class="form-group">
+                        <label for="end-date">End Date</label>
 
-                            <div class="form-group">
-                                <label for="end-date">End Date</label>
+                        <input
+                            type="date"
+                            id="end-date"
+                            name="endDate"
+                            required
+                        >
+                    </div>
 
-                                <input
-                                    type="date"
-                                    id="end-date"
-                                    name="endDate"
-                                    required
-                                >
-                            </div>
+                    <button type="submit" class="button">
+                        Calculate Difference
+                    </button>
 
-                        </div>
+                </form>
 
-                        <button type="submit" class="btn btn-primary">
-                            Calculate Difference
-                        </button>
-
-                    </form>
-
-                    <div
-                        id="date-difference-result"
-                        class="calculator-result"
-                        aria-live="polite"
-                        aria-atomic="true"
-                    ></div>
-
-                </div>
+                <div
+                    id="date-difference-result"
+                    class="calculator-result"
+                    aria-live="polite"
+                    aria-atomic="true"
+                ></div>
 
             </div>
         </section>
 
-        <section class="tool-info-section">
+        <section class="tool-explanation">
             <div class="container">
 
                 <h2>How to Calculate the Difference Between Two Dates</h2>

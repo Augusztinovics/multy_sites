@@ -11,11 +11,13 @@
 
     --color-background: #ffffff;
     --color-surface: #f4f6f9;
+    --color-card-background: #edeff1;
 
     --color-text: #202631;
     --color-text-muted: #5d6878;
 
     --color-border: #dce1e8;
+    --color-card-border: #8e96a1;
 
     --color-focus: #e09b28;
 
@@ -43,9 +45,9 @@
 
     /* Box Shadows */
     /* Shadows */
-    --shadow-sm: 0 2px 6px rgba(20, 30, 50, 0.06);
-    --shadow-md: 0 4px 14px rgba(20, 30, 50, 0.09);
-    --shadow-lg: 0 8px 24px rgba(20, 30, 50, 0.10);
+    --shadow-sm: 0 2px 6px rgba(11, 14, 19, 0.8);
+    --shadow-md: 0 4px 14px rgba(11, 14, 19, 0.8);
+    --shadow-lg: 0 8px 24px rgba(11, 14, 19, 0.8);
 
 }
 

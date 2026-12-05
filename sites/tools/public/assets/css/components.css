@@ -21,7 +21,6 @@
     transform: translateY(0);
 }
 
-
 /* =========================
    NAVIGATION
 ========================= */
@@ -40,7 +39,6 @@
     color: var(--color-text);
     font-weight: 700;
 }
-
 
 /* =========================
    BUTTONS
@@ -72,6 +70,15 @@ button:focus-visible {
     outline-offset: 4px;
 }
 
+button.btn-secondary {
+    color: var(--color-primary);
+    background-color: #ffffff;
+    border: 1px solid var(--color-primary);
+}
+
+button.btn-secondary:hover {
+    background-color: #d8dee9;
+}
 
 /* =========================
    SEARCH INPUT
@@ -83,7 +90,7 @@ button:focus-visible {
     color: var(--color-text);
     background-color: var(--color-background);
 
-    border: 1px solid var(--color-border);
+    border: 1px solid var(--color-card-border);
     border-radius: var(--border-radius);
 
     outline: none;
@@ -110,27 +117,29 @@ button:focus-visible {
     font-weight: 600;
 }
 
-
 /* =========================
    TOOL CARDS
 ========================= */
 
-.tool-card {
+.tool-card,
+.category-card,
+.calculator-card {
     padding: var(--spacing-lg);
-
-    background-color: var(--color-background);
-
-    border: 1px solid var(--color-border);
+    background: var(--color-card-background);
+    border: 1px solid var(--color-card-border);
     border-radius: var(--border-radius);
-
     box-shadow: var(--shadow-sm);
+}
 
+.tool-card,
+.category-card {
     transition:
         box-shadow 0.2s ease,
         transform 0.2s ease;
 }
 
-.tool-card h3 {
+.tool-card h3,
+.category-card h3 {
     margin-bottom: var(--spacing-sm);
 }
 
@@ -138,34 +147,15 @@ button:focus-visible {
     margin-bottom: var(--spacing-sm);
 }
 
-.tool-card:hover {
+.tool-card:hover,
+.category-card:hover {
     box-shadow: var(--shadow-md);
     transform: translateY(-2px);
 }
 
-
 /* =========================
    CATEGORY CARDS
 ========================= */
-
-.category-card {
-    padding: var(--spacing-lg);
-
-    background-color: var(--color-background);
-
-    border: 1px solid var(--color-border);
-    border-radius: var(--border-radius);
-
-    box-shadow: var(--shadow-sm);
-
-    transition:
-        box-shadow 0.2s ease,
-        transform 0.2s ease;
-}
-
-.category-card h3 {
-    margin-bottom: var(--spacing-sm);
-}
 
 .category-card p {
     margin-bottom: var(--spacing-md);
@@ -184,12 +174,6 @@ button:focus-visible {
     font-size: var(--font-size-small);
 }
 
-.category-card:hover {
-    box-shadow: var(--shadow-md);
-    transform: translateY(-2px);
-}
-
-
 /* =========================
    ACCESSIBILITY
 ========================= */
@@ -199,7 +183,6 @@ button:focus-visible {
     outline: 3px solid var(--color-focus);
     outline-offset: 4px;
 }
-
 
 /* =========================
    MAIN NAVIGATION
@@ -223,7 +206,6 @@ button:focus-visible {
 .nav-dropdown summary:hover {
     color: var(--color-primary);
 }
-
 
 /* =========================
    CATEGORY DROPDOWN
@@ -282,7 +264,6 @@ button:focus-visible {
     background: var(--color-surface);
 }
 
-
 /* =========================
    NAVIGATION RESPONSIVE
 ========================= */
@@ -333,7 +314,6 @@ button:focus-visible {
     font-weight: 600;
 }
 
-
 /* =========================
    TOOL PAGE INTRO
 ========================= */
@@ -350,7 +330,6 @@ button:focus-visible {
     max-width: 750px;
 }
 
-
 /* =========================
    CALCULATOR GRID
 ========================= */
@@ -365,19 +344,10 @@ button:focus-visible {
     gap: var(--spacing-lg);
 }
 
-
 /* =========================
    CALCULATOR CARDS
 ========================= */
 
-.calculator-card {
-    padding: var(--spacing-lg);
-
-    background: var(--color-background);
-    border: 1px solid var(--color-border);
-    border-radius: var(--border-radius);
-    box-shadow: var(--shadow-sm);
-}
 
 .calculator-card h2 {
     font-size: 1.35rem;
@@ -387,7 +357,6 @@ button:focus-visible {
 .calculator-card > p {
     margin-bottom: var(--spacing-md);
 }
-
 
 /* =========================
    CALCULATOR FORMS
@@ -410,24 +379,24 @@ button:focus-visible {
     color: var(--color-text);
 }
 
-.form-group input,
-.form-group select {
+input,
+select {
     width: 100%;
     min-width: 0;
     padding: 12px;
     font: inherit;
     color: var(--color-text);
     background: var(--color-background);
-    border: 1px solid var(--color-border);
+    border: 1px solid var(--color-card-border);
     border-radius: var(--border-radius);
 }
 
-.form-group select {
+select {
     cursor: pointer;
 }
 
-.form-group input:focus,
-.form-group select:focus {
+input:focus,
+select:focus {
     outline: 2px solid var(--color-focus);
     outline-offset: 2px;
 }
@@ -436,7 +405,6 @@ button:focus-visible {
     width: 100%;
     margin-top: var(--spacing-xs);
 }
-
 
 /* =========================
    CALCULATOR RESULTS
@@ -449,6 +417,7 @@ button:focus-visible {
 
     color: var(--color-text);
     font-weight: 600;
+    white-space: pre-line;
 }
 
 .calculator-result:not(:empty) {
@@ -458,7 +427,6 @@ button:focus-visible {
     background: var(--color-surface);
     border-radius: var(--border-radius);
 }
-
 
 /* =========================
    TOOL EXPLANATION
@@ -480,9 +448,13 @@ button:focus-visible {
 
 .tool-explanation p {
     max-width: 800px;
-    margin-bottom: var(--spacing-sm);
+    margin-bottom: var(--spacing-xl);
 }
 
+.tool-explanation ul li,
+.tool-explanation ol li {
+    margin-bottom: var(--spacing-sm);
+}
 
 /* =========================
    CALCULATOR RESPONSIVE
@@ -563,11 +535,6 @@ button:focus-visible {
         gap: var(--spacing-md);
     }
 }
-
-.calculator-result {
-    white-space: pre-line;
-}
-
 
 /* =========================
    COUNTDOWN TIMER
@@ -672,7 +639,6 @@ button:focus-visible {
     gap: var(--spacing-sm);
 }
 
-
 /* =========================
    STOPWATCH
 ========================= */
@@ -733,10 +699,10 @@ button:focus-visible {
     }
 }
 
-
 /* Word Counter */
 
-.word-counter-actions {
+.word-counter-actions,
+.character-counter-actions {
     display: flex;
     flex-wrap: wrap;
     gap: var(--spacing-sm);
@@ -750,7 +716,8 @@ button:focus-visible {
     margin-top: var(--spacing-xl);
 }
 
-.word-counter-stat {
+.word-counter-stat,
+.character-counter-stat {
     display: flex;
     flex-direction: column;
     justify-content: center;
@@ -763,7 +730,8 @@ button:focus-visible {
     border-radius: var(--border-radius);
 }
 
-.word-counter-number {
+.word-counter-number,
+.character-counter-number {
     font-size: clamp(1.5rem, 3vw, 2rem);
     font-weight: 700;
     color: var(--color-primary);
@@ -771,7 +739,8 @@ button:focus-visible {
     overflow-wrap: anywhere;
 }
 
-.word-counter-label {
+.word-counter-label,
+.character-counter-label {
     margin-top: var(--spacing-xs);
     color: var(--color-text-muted);
     font-size: var(--font-size-small);
@@ -793,48 +762,13 @@ button:focus-visible {
     }
 }
 
-
 /* Character Counter */
-
-.character-counter-actions {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--spacing-sm);
-    margin-top: var(--spacing-md);
-}
 
 .character-counter-results {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: var(--spacing-sm);
     margin-top: var(--spacing-xl);
-}
-
-.character-counter-stat {
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    min-width: 0;
-    padding: var(--spacing-md) var(--spacing-sm);
-    text-align: center;
-    background: var(--color-surface);
-    border: 1px solid var(--color-border);
-    border-radius: var(--border-radius);
-}
-
-.character-counter-number {
-    font-size: clamp(1.5rem, 3vw, 2rem);
-    font-weight: 700;
-    color: var(--color-primary);
-    font-variant-numeric: tabular-nums;
-    overflow-wrap: anywhere;
-}
-
-.character-counter-label {
-    margin-top: var(--spacing-xs);
-    color: var(--color-text-muted);
-    font-size: var(--font-size-small);
 }
 
 @media (max-width: 900px) {
@@ -855,7 +789,8 @@ button:focus-visible {
 
 /* Text Cleaner */
 
-.text-cleaner-options {
+.text-cleaner-options,
+.duplicate-line-options {
     display: flex;
     flex-direction: column;
     gap: var(--spacing-sm);
@@ -866,7 +801,8 @@ button:focus-visible {
     border-radius: var(--border-radius);
 }
 
-.text-cleaner-options label {
+.text-cleaner-options label,
+.duplicate-line-options label {
     display: flex;
     align-items: flex-start;
     gap: var(--spacing-sm);
@@ -875,7 +811,8 @@ button:focus-visible {
     line-height: 1.5;
 }
 
-.text-cleaner-options input[type="checkbox"] {
+.text-cleaner-options input[type="checkbox"],
+.duplicate-line-options input[type="checkbox"] {
     flex-shrink: 0;
     width: 18px;
     height: 18px;
@@ -884,14 +821,16 @@ button:focus-visible {
     cursor: pointer;
 }
 
-.text-cleaner-actions {
+.text-cleaner-actions,
+.duplicate-line-actions {
     display: flex;
     flex-wrap: wrap;
     gap: var(--spacing-sm);
     margin: var(--spacing-lg) 0;
 }
 
-.text-cleaner-actions button {
+.text-cleaner-actions button,
+.duplicate-line-actions button {
     min-width: 130px;
 }
 
@@ -911,48 +850,7 @@ button:focus-visible {
     }
 }
 
-
 /* Duplicate Line Remover */
-
-.duplicate-line-options {
-    display: flex;
-    flex-direction: column;
-    gap: var(--spacing-sm);
-    margin-top: var(--spacing-lg);
-    padding: var(--spacing-md);
-    background: var(--color-surface);
-    border: 1px solid var(--color-border);
-    border-radius: var(--border-radius);
-}
-
-.duplicate-line-options label {
-    display: flex;
-    align-items: flex-start;
-    gap: var(--spacing-sm);
-    color: var(--color-text);
-    cursor: pointer;
-    line-height: 1.5;
-}
-
-.duplicate-line-options input[type="checkbox"] {
-    flex-shrink: 0;
-    width: 18px;
-    height: 18px;
-    margin-top: 3px;
-    accent-color: var(--color-primary);
-    cursor: pointer;
-}
-
-.duplicate-line-actions {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--spacing-sm);
-    margin: var(--spacing-lg) 0;
-}
-
-.duplicate-line-actions button {
-    min-width: 130px;
-}
 
 .duplicate-line-stats {
     display: grid;
@@ -990,7 +888,6 @@ button:focus-visible {
         width: 100%;
     }
 }
-
 
 /* Text Reverser */
 
@@ -1047,7 +944,6 @@ button:focus-visible {
         max-width: none;
     }
 }
-
 
 /* Lorem Ipsum Generator */
 
@@ -1110,21 +1006,31 @@ button:focus-visible {
     }
 }
 
-
 /* JSON Formatter */
 
-.json-formatter-actions {
+.json-formatter-actions,
+.base64-actions,
+.url-actions,
+.html-entities-actions,
+.random-number-actions {
     display: flex;
     flex-wrap: wrap;
     gap: var(--spacing-sm);
     margin: var(--spacing-lg) 0;
 }
 
-.json-formatter-actions button {
+.json-formatter-actions button,
+.base64-actions button,
+.url-actions button,
+.html-entities-actions button {
     min-width: 130px;
 }
 
-.json-message {
+.json-message,
+.base64-message,
+.url-message,
+.html-entities-message,
+.random-message {
     margin: var(--spacing-sm) 0 var(--spacing-lg);
     padding: var(--spacing-sm) var(--spacing-md);
     background: var(--color-surface);
@@ -1133,17 +1039,29 @@ button:focus-visible {
     font-size: var(--font-size-small);
 }
 
-.json-message:empty {
+.json-message:empty,
+.base64-message:empty,
+.url-message:empty,
+.html-entities-message:empty,
+.random-message:empty {
     display: none;
 }
 
-.json-message.success {
+.json-message.success,
+.base64-message.success,
+.url-message.success,
+.html-entities-message.success,
+.random-message.success {
     color: #176b3a;
     border-color: #a8d5b8;
     background: #edf8f0;
 }
 
-.json-message.error {
+.json-message.error,
+.base64-message.error,
+.url-message.error,
+.html-entities-message.error,
+.random-message.error {
     color: #a12626;
     border-color: #e5b1b1;
     background: #fff0f0;
@@ -1167,43 +1085,7 @@ button:focus-visible {
     }
 }
 
-
 /* Base64 Encoder / Decoder */
-.base64-actions {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--spacing-sm);
-    margin: var(--spacing-lg) 0;
-}
-
-.base64-actions button {
-    min-width: 130px;
-}
-
-.base64-message {
-    margin: var(--spacing-sm) 0 var(--spacing-lg);
-    padding: var(--spacing-sm) var(--spacing-md);
-    background: var(--color-surface);
-    border: 1px solid var(--color-border);
-    border-radius: var(--border-radius);
-    font-size: var(--font-size-small);
-}
-
-.base64-message:empty {
-    display: none;
-}
-
-.base64-message.success {
-    color: #176b3a;
-    border-color: #a8d5b8;
-    background: #edf8f0;
-}
-
-.base64-message.error {
-    color: #a12626;
-    border-color: #e5b1b1;
-    background: #fff0f0;
-}
 
 #base64-input,
 #base64-output {
@@ -1223,43 +1105,7 @@ button:focus-visible {
     }
 }
 
-
 /* URL Encoder / Decoder */
-.url-actions {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--spacing-sm);
-    margin: var(--spacing-lg) 0;
-}
-
-.url-actions button {
-    min-width: 130px;
-}
-
-.url-message {
-    margin: var(--spacing-sm) 0 var(--spacing-lg);
-    padding: var(--spacing-sm) var(--spacing-md);
-    background: var(--color-surface);
-    border: 1px solid var(--color-border);
-    border-radius: var(--border-radius);
-    font-size: var(--font-size-small);
-}
-
-.url-message:empty {
-    display: none;
-}
-
-.url-message.success {
-    color: #176b3a;
-    border-color: #a8d5b8;
-    background: #edf8f0;
-}
-
-.url-message.error {
-    color: #a12626;
-    border-color: #e5b1b1;
-    background: #fff0f0;
-}
 
 #url-input,
 #url-output {
@@ -1279,43 +1125,7 @@ button:focus-visible {
     }
 }
 
-
 /* HTML Entity Encoder / Decoder */
-.html-entities-actions {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--spacing-sm);
-    margin: var(--spacing-lg) 0;
-}
-
-.html-entities-actions button {
-    min-width: 130px;
-}
-
-.html-entities-message {
-    margin: var(--spacing-sm) 0 var(--spacing-lg);
-    padding: var(--spacing-sm) var(--spacing-md);
-    background: var(--color-surface);
-    border: 1px solid var(--color-border);
-    border-radius: var(--border-radius);
-    font-size: var(--font-size-small);
-}
-
-.html-entities-message:empty {
-    display: none;
-}
-
-.html-entities-message.success {
-    color: #176b3a;
-    border-color: #a8d5b8;
-    background: #edf8f0;
-}
-
-.html-entities-message.error {
-    color: #a12626;
-    border-color: #e5b1b1;
-    background: #fff0f0;
-}
 
 #html-input,
 #html-output {
@@ -1335,7 +1145,6 @@ button:focus-visible {
     }
 }
 
-
 /* Random Number Generator */
 .random-number-options {
     margin: var(--spacing-md) 0;
@@ -1353,40 +1162,8 @@ button:focus-visible {
     accent-color: var(--color-primary);
 }
 
-.random-number-actions {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--spacing-sm);
-    margin: var(--spacing-lg) 0;
-}
-
 .random-number-actions button {
     min-width: 150px;
-}
-
-.random-message {
-    margin: var(--spacing-sm) 0 var(--spacing-lg);
-    padding: var(--spacing-sm) var(--spacing-md);
-    background: var(--color-surface);
-    border: 1px solid var(--color-border);
-    border-radius: var(--border-radius);
-    font-size: var(--font-size-small);
-}
-
-.random-message:empty {
-    display: none;
-}
-
-.random-message.success {
-    color: #176b3a;
-    border-color: #a8d5b8;
-    background: #edf8f0;
-}
-
-.random-message.error {
-    color: #a12626;
-    border-color: #e5b1b1;
-    background: #fff0f0;
 }
 
 .random-number-results {
@@ -1636,31 +1413,6 @@ button:focus-visible {
 
 /* QR Code Generator */
 
-.qr-options {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: var(--spacing-md);
-    margin-top: var(--spacing-lg);
-}
-
-.qr-options .calculator-field {
-    min-width: 0;
-}
-
-.qr-options select,
-.qr-options input[type="color"] {
-    width: 100%;
-    min-height: 44px;
-}
-
-.qr-options input[type="color"] {
-    padding: 4px;
-    background: var(--color-surface);
-    border: 1px solid var(--color-border);
-    border-radius: var(--border-radius);
-    cursor: pointer;
-}
-
 .qr-actions {
     display: flex;
     flex-wrap: wrap;
@@ -1708,24 +1460,10 @@ button:focus-visible {
     height: auto;
 }
 
-#download-qr:disabled {
-    opacity: 0.5;
-    cursor: not-allowed;
-}
-
+#download-qr:disabled,
 #download-qr-svg:disabled {
     opacity: 0.5;
     cursor: not-allowed;
-}
-
-@media (max-width: 700px) {
-    .qr-options {
-        grid-template-columns: 1fr;
-    }
-
-    .qr-preview {
-        min-height: 220px;
-    }
 }
 
 /* QR Code Generator - Advanced Options */
@@ -1794,11 +1532,14 @@ button:focus-visible {
     overflow: hidden;
 }
 
-.qr-preview canvas,
-.qr-preview img {
-    display: block;
-    max-width: 100%;
-    height: auto;
+@media (max-width: 700px) {
+    .qr-options {
+        grid-template-columns: 1fr;
+    }
+
+    .qr-preview {
+        min-height: 220px;
+    }
 }
 
 @media (max-width: 700px) {
@@ -1813,4 +1554,3 @@ button:focus-visible {
     gap: var(--spacing-sm);
     margin-top: var(--spacing-md);
 }
-
