@@ -7,8 +7,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <!-- TODO: Replace placeholder brand name when brand identity is finalized -->
-    <title>Free Online Tools & Calculators | TODO: Brand Name</title>
+    <title>Free Online Tools & Calculators | AJNET</title>
 
     <meta
         name="description"
@@ -17,11 +16,29 @@
 
     <meta name="robots" content="index, follow">
 
-    <!-- TODO: Add canonical URL after production domain is registered -->
-    <!-- <link rel="canonical" href="https://example.com/"> -->
+    <link rel="canonical" href="https://tools.myrealdomain.com/">
+    <link rel="icon" type="image/svg+xml" href="/assets/img/ajnet-icon.svg">
 
-    <!-- TODO: Add favicon when brand identity is finalized -->
-    <!-- <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml"> -->
+    <meta name="author" content="Janos Avgustinovic">
+    <!-- Browser theme -->
+    <meta name="theme-color" content="#2457a6">
+
+    <!-- Open Graph: Facebook, LinkedIn, etc. -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Free Online Tools & Calculators | AJNET">
+    <meta property="og:description" content="Free online calculators, converters, text utilities and developer tools. Simple, fast and easy-to-use tools directly in your browser.">
+    <meta property="og:url" content="https://tools.myrealdomain.com/">
+    <meta property="og:site_name" content="AJNET">
+    <meta property="og:image" content="https://tools.myrealdomain.com/assets/img/og-image.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="AJNET Online Tools">
+
+    <!-- Twitter / X -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Free Online Tools & Calculators | AJNET">
+    <meta name="twitter:description" content="Free online calculators, converters, text utilities and developer tools. Simple, fast and easy-to-use tools directly in your browser.">
+    <meta name="twitter:image" content="https://tools.myrealdomain.com/assets/img/og-image.png">
 
     <link rel="stylesheet" href="/assets/css/reset.css">
     <link rel="stylesheet" href="/assets/css/base.css">
@@ -45,8 +62,12 @@
 
         <div class="container">
 
-            <a class="site-brand" href="/" aria-label="TODO: Brand Name - Home">
-                TODO: Brand Name
+           <a href="/" class="brand-link" aria-label="AJNET homepage">
+                <img
+                    src="/assets/img/ajnet-logo.svg"
+                    alt="AJNET"
+                    class="brand-logo"
+                >
             </a>
 
             <nav class="main-navigation" aria-label="Main navigation">
@@ -168,8 +189,6 @@
 
 
                 <div class="tool-grid" id="popular-tools-grid">
-
-                    <!-- TODO: Add actual tool links when tool pages are created -->
 
                     <article class="tool-card" data-searchable>
                         <h3>Percentage Calculator</h3>
@@ -296,11 +315,22 @@
 
         <div class="container">
 
-            <p>
-                &copy; 2026 TODO: Brand Name. All rights reserved.
+            <p class="footer-brand">
+                &copy; <span id="current-year"></span>
+                <a href="/" class="brand-link footer-brand" aria-label="AJNET homepage">
+                    <img
+                        src="/assets/img/ajnet-logo.svg"
+                        alt="AJNET"
+                        class="brand-logo"
+                    >
+                </a> All rights reserved.
             </p>
 
-            <!-- TODO: Add Contact, Privacy Policy and Terms pages before public launch -->
+            <nav aria-label="Legal navigation" class="footer-nav">
+                <a href="https://myrealdomain.com/privacy-policy/">Privacy Policy</a>
+                <a href="https://myrealdomain.com/terms/" aria-current="page">Terms of Use</a>
+            </nav>
+
             <!-- TODO: Add affiliate disclosure if affiliate links are introduced -->
 
         </div>

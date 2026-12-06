@@ -1,2 +1,85 @@
-<h1>404 - Tools page not found</h1>
-<a href="/">Return home</a>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Not Found</title>
+
+    <meta name="robots" content="noindex, follow">
+    <link rel="icon" type="image/svg+xml" href="/assets/img/ajnet-icon.svg">
+
+    <link rel="stylesheet" href="assets/css/reset.css">
+    <link rel="stylesheet" href="assets/css/base.css">
+    <link rel="stylesheet" href="assets/css/layout.css">
+    <link rel="stylesheet" href="assets/css/components.css">
+</head>
+<body class="not-found-body">
+    <header class="site-header">
+
+        <div class="container">
+
+            <a href="/" class="brand-link" aria-label="AJNET homepage">
+                <img
+                    src="/assets/img/ajnet-logo.svg"
+                    alt="AJNET"
+                    class="brand-logo"
+                >
+            </a>
+
+            <nav class="main-navigation" aria-label="Main navigation">
+
+                <ul>
+                    <li>
+                        <a href="/">Home</a>
+                    </li>
+                </ul>
+
+            </nav>
+
+        </div>
+
+    </header>
+
+    <main id="main-content">
+        <div class="container">
+            <section class="hero">
+                <h1 class="not-found">🛠 404 🤷‍♂️</h1>
+                <p>Looks like the tool you looking for is not here!</p>
+                <a href="/">Return home</a>
+            </section>
+         </div>
+    </main>
+
+    <footer class="site-footer">
+
+        <div class="container">
+
+            <p class="footer-brand">
+                &copy; <span id="current-year"></span>
+                <a href="/" class="brand-link footer-brand" aria-label="AJNET homepage">
+                    <img
+                        src="/assets/img/ajnet-logo.svg"
+                        alt="AJNET"
+                        class="brand-logo"
+                    >
+                </a> All rights reserved.
+            </p>
+
+            <nav aria-label="Legal navigation" class="footer-nav">
+                <a href="https://myrealdomain.com/privacy-policy/">Privacy Policy</a>
+                <a href="https://myrealdomain.com/terms/" aria-current="page">Terms of Use</a>
+            </nav>
+
+        </div>
+
+    </footer>
+
+    <script>
+        const currentYear = document.querySelector('#current-year')
+
+        if (currentYear) {
+            currentYear.textContent = new Date().getFullYear()
+        }
+    </script>
+</body>
+</html>

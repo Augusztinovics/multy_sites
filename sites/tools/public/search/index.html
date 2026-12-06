@@ -6,15 +6,16 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Search Tools | TODO: Brand Name</title>
+    <title>Search Tools | AJNET</title>
 
     <meta
         name="description"
         content="Search our collection of free online tools and calculators."
     >
 
-    <!-- TODO: Add canonical URL before public launch. -->
-    <!-- TODO: Add favicon when brand identity is finalized. -->
+    <meta name="robots" content="noindex, follow">
+
+    <link rel="icon" type="image/svg+xml" href="/assets/img/ajnet-icon.svg">
 
     <link rel="stylesheet" href="/assets/css/reset.css">
     <link rel="stylesheet" href="/assets/css/base.css">
@@ -31,8 +32,12 @@
     <header class="site-header">
         <div class="container">
 
-            <a href="/" class="site-logo">
-                TODO: Brand Name
+           <a href="/" class="brand-link" aria-label="AJNET homepage">
+                <img
+                    src="/assets/img/ajnet-logo.svg"
+                    alt="AJNET"
+                    class="brand-logo"
+                >
             </a>
 
             <nav class="main-nav" aria-label="Main navigation">
@@ -124,13 +129,21 @@
     <footer class="site-footer">
         <div class="container">
 
-            <p>
+            <p class="footer-brand">
                 &copy; <span id="current-year"></span>
-                TODO: Brand Name.
-                All rights reserved.
+                <a href="/" class="brand-link footer-brand" aria-label="AJNET homepage">
+                    <img
+                        src="/assets/img/ajnet-logo.svg"
+                        alt="AJNET"
+                        class="brand-logo"
+                    >
+                </a> All rights reserved.
             </p>
 
-            <!-- TODO: Add Privacy Policy, Contact and Affiliate Disclosure links. -->
+            <nav aria-label="Legal navigation" class="footer-nav">
+                <a href="https://myrealdomain.com/privacy-policy/">Privacy Policy</a>
+                <a href="https://myrealdomain.com/terms/" aria-current="page">Terms of Use</a>
+            </nav>
 
         </div>
     </footer>
