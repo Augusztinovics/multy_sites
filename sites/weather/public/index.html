@@ -1,1 +1,663 @@
-<h1>Welcome to Weater App</h1>
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description" content="Check current weather, hourly forecasts, daily forecasts and weather alerts for locations around the world.">
+
+    <meta name="theme-color" content="#f4f7fb">
+
+    <title>Weather | AJNET</title>
+
+    <link rel="icon" href="/assets/img/ajnet-icon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="/assets/css/reset.css">
+    <link rel="stylesheet" href="/assets/css/base.css">
+    <link rel="stylesheet" href="/assets/css/components.css">
+
+    <script src="/assets/js/app.js" defer></script>
+</head>
+
+<body>
+
+    <div class="app-container">
+
+        <!-- =========================
+             HEADER
+        ========================== -->
+
+        <header class="app-header">
+
+            <a href="/" class="app-logo" aria-label="Weather home">
+                <span class="logo-icon" aria-hidden="true">☀</span>
+                <span class="logo-text">Weather</span>
+            </a>
+
+            <div class="header-search">
+
+                <form id="search-form" class="search-form" autocomplete="off">
+
+                    <label for="city-search" class="visually-hidden">
+                        Search for a city
+                    </label>
+
+                    <span class="search-icon" aria-hidden="true">⌕</span>
+
+                    <input
+                        type="search"
+                        id="city-search"
+                        name="city"
+                        placeholder="Search for a city..."
+                        autocomplete="off"
+                        minlength="2"
+                    >
+
+                    <button
+                        type="button"
+                        id="clear-search"
+                        class="clear-search"
+                        aria-label="Clear search"
+                        hidden
+                    >
+                        &times;
+                    </button>
+
+                </form>
+
+                <div
+                    id="search-results"
+                    class="search-results"
+                    role="listbox"
+                    aria-label="City search results"
+                    hidden
+                ></div>
+
+            </div>
+
+            <div class="header-actions">
+
+                <button
+                    type="button"
+                    id="location-button"
+                    class="icon-button"
+                    aria-label="Use my current location"
+                    title="Use my current location"
+                >
+                    <span aria-hidden="true">◎</span>
+                </button>
+
+                <button
+                    type="button"
+                    id="settings-button"
+                    class="icon-button"
+                    aria-label="Open settings"
+                    title="Settings"
+                >
+                    <span aria-hidden="true">⚙</span>
+                </button>
+
+            </div>
+
+        </header>
+
+
+        <!-- =========================
+             MAIN CONTENT
+        ========================== -->
+
+        <main class="dashboard">
+
+            <!-- Loading / Error Messages -->
+
+            <div
+                id="app-message"
+                class="app-message"
+                role="status"
+                aria-live="polite"
+                hidden
+            ></div>
+
+
+            <!-- =========================
+                 LOCATION HEADING
+            ========================== -->
+
+            <section class="location-heading">
+
+                <div>
+                    <h1 id="location-name">Loading location...</h1>
+
+                    <p id="location-date" class="location-date">
+                        --
+                    </p>
+                </div>
+
+                <div class="location-meta">
+                    <span id="location-country">--</span>
+                </div>
+
+            </section>
+
+
+            <!-- =========================
+                 WEATHER ALERTS
+            ========================== -->
+
+            <section
+                id="alerts-section"
+                class="alerts-section"
+                aria-label="Weather alerts"
+                hidden
+            >
+
+                <div class="alert-card" id="alert-card">
+
+                    <div class="alert-icon" aria-hidden="true">
+                        ⚠
+                    </div>
+
+                    <div class="alert-content">
+
+                        <div class="alert-header">
+
+                            <span class="alert-label">
+                                Weather alert
+                            </span>
+
+                            <span
+                                id="alert-severity"
+                                class="alert-severity"
+                            >
+                                --
+                            </span>
+
+                        </div>
+
+                        <h2 id="alert-title">--</h2>
+
+                        <p id="alert-description">--</p>
+
+                        <button
+                            type="button"
+                            id="alert-details-button"
+                            class="text-button"
+                            aria-expanded="false"
+                            aria-controls="alert-details"
+                        >
+                            View details
+                        </button>
+
+                        <div
+                            id="alert-details"
+                            class="alert-details"
+                            hidden
+                        >
+
+                            <p>
+                                <strong>Area:</strong>
+                                <span id="alert-area">--</span>
+                            </p>
+
+                            <p>
+                                <strong>Effective:</strong>
+                                <span id="alert-effective">--</span>
+                            </p>
+
+                            <p>
+                                <strong>Expires:</strong>
+                                <span id="alert-expires">--</span>
+                            </p>
+
+                            <p>
+                                <strong>Instructions:</strong>
+                            </p>
+
+                            <p id="alert-instructions">--</p>
+
+                        </div>
+
+                    </div>
+
+                    <div class="alert-navigation">
+
+                        <button
+                            type="button"
+                            id="alert-prev"
+                            class="icon-button alert-nav-button"
+                            aria-label="Previous alert"
+                            disabled
+                        >
+                            &#8249;
+                        </button>
+
+                        <span
+                            id="alert-counter"
+                            class="alert-counter"
+                        >
+                            0 / 0
+                        </span>
+
+                        <button
+                            type="button"
+                            id="alert-next"
+                            class="icon-button alert-nav-button"
+                            aria-label="Next alert"
+                            disabled
+                        >
+                            &#8250;
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- =========================
+                 CURRENT WEATHER
+            ========================== -->
+
+            <section class="current-weather-section">
+
+                <div class="current-weather-card">
+
+                    <div class="current-weather-main">
+
+                        <div class="current-weather-info">
+
+                            <p class="section-label">
+                                Current weather
+                            </p>
+
+                            <div class="current-temperature">
+                                <span id="current-temperature">--</span>
+                                <span class="temperature-unit">°C</span>
+                            </div>
+
+                            <h2 id="current-condition">Loading...</h2>
+
+                            <p class="feels-like">
+                                Feels like
+                                <strong id="feels-like">--°</strong>
+                            </p>
+
+                        </div>
+
+                        <div class="current-weather-icon">
+
+                            <img
+                                id="current-weather-image"
+                                src=""
+                                alt=""
+                                hidden
+                            >
+
+                            <span
+                                id="current-weather-placeholder"
+                                aria-hidden="true"
+                            >
+                                ☀
+                            </span>
+
+                        </div>
+
+                    </div>
+
+                    <div class="current-weather-footer">
+
+                        <div>
+                            <span class="weather-meta-label">
+                                Today's high
+                            </span>
+
+                            <strong id="today-high">--°</strong>
+                        </div>
+
+                        <div>
+                            <span class="weather-meta-label">
+                                Today's low
+                            </span>
+
+                            <strong id="today-low">--°</strong>
+                        </div>
+
+                        <div>
+                            <span class="weather-meta-label">
+                                Last updated
+                            </span>
+
+                            <strong id="last-updated">--</strong>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- =========================
+                 HOURLY FORECAST
+            ========================== -->
+
+            <section class="weather-section hourly-section">
+
+                <div class="section-heading">
+
+                    <div>
+                        <h2>Hourly forecast</h2>
+                        <p>Weather throughout the day</p>
+                    </div>
+
+                </div>
+
+                <div class="hourly-card">
+
+                    <div
+                        id="hourly-forecast"
+                        class="hourly-forecast"
+                    >
+
+                        <!-- Hourly forecast items will be generated by JavaScript -->
+
+                        <div class="hourly-placeholder">
+                            <span>--:--</span>
+                            <span>☀</span>
+                            <strong>--°</strong>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- =========================
+                 THREE-DAY FORECAST
+            ========================== -->
+
+            <section class="weather-section daily-section">
+
+                <div class="section-heading">
+
+                    <div>
+                        <h2>3-day forecast</h2>
+                        <p>Weather for the next few days</p>
+                    </div>
+
+                    <div class="forecast-navigation">
+
+                        <button
+                            type="button"
+                            id="daily-prev"
+                            class="icon-button"
+                            aria-label="Previous forecast days"
+                        >
+                            &#8249;
+                        </button>
+
+                        <button
+                            type="button"
+                            id="daily-next"
+                            class="icon-button"
+                            aria-label="Next forecast days"
+                        >
+                            &#8250;
+                        </button>
+
+                    </div>
+
+                </div>
+
+                <div class="daily-forecast-wrapper">
+
+                    <div
+                        id="daily-forecast"
+                        class="daily-forecast"
+                    >
+
+                        <!-- Daily forecast cards will be generated by JavaScript -->
+
+                        <article class="daily-placeholder">
+                            <span>--</span>
+                            <span>☀</span>
+                            <strong>--° / --°</strong>
+                        </article>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- =========================
+                 WEATHER DETAILS
+            ========================== -->
+
+            <section class="weather-section details-section">
+
+                <div class="section-heading">
+
+                    <div>
+                        <h2>Weather details</h2>
+                        <p>More information about current conditions</p>
+                    </div>
+
+                </div>
+
+                <div class="weather-details-grid">
+
+                    <article class="detail-card">
+
+                        <div class="detail-header">
+                            <span class="detail-icon" aria-hidden="true">💨</span>
+                            <h3>Wind</h3>
+                        </div>
+
+                        <strong id="detail-wind">--</strong>
+
+                        <span id="detail-wind-direction" class="detail-description">
+                            --
+                        </span>
+
+                    </article>
+
+
+                    <article class="detail-card">
+
+                        <div class="detail-header">
+                            <span class="detail-icon" aria-hidden="true">💧</span>
+                            <h3>Humidity</h3>
+                        </div>
+
+                        <strong id="detail-humidity">--%</strong>
+
+                        <span class="detail-description">
+                            Relative humidity
+                        </span>
+
+                    </article>
+
+
+                    <article class="detail-card">
+
+                        <div class="detail-header">
+                            <span class="detail-icon" aria-hidden="true">🌡</span>
+                            <h3>Pressure</h3>
+                        </div>
+
+                        <strong id="detail-pressure">--</strong>
+
+                        <span class="detail-description">
+                            Atmospheric pressure
+                        </span>
+
+                    </article>
+
+
+                    <article class="detail-card">
+
+                        <div class="detail-header">
+                            <span class="detail-icon" aria-hidden="true">👁</span>
+                            <h3>Visibility</h3>
+                        </div>
+
+                        <strong id="detail-visibility">--</strong>
+
+                        <span class="detail-description">
+                            Visibility distance
+                        </span>
+
+                    </article>
+
+
+                    <article class="detail-card">
+
+                        <div class="detail-header">
+                            <span class="detail-icon" aria-hidden="true">☀</span>
+                            <h3>UV index</h3>
+                        </div>
+
+                        <strong id="detail-uv">--</strong>
+
+                        <span id="detail-uv-description" class="detail-description">
+                            --
+                        </span>
+
+                    </article>
+
+
+                    <article class="detail-card">
+
+                        <div class="detail-header">
+                            <span class="detail-icon" aria-hidden="true">🌧</span>
+                            <h3>Precipitation</h3>
+                        </div>
+
+                        <strong id="detail-precipitation">--</strong>
+
+                        <span class="detail-description">
+                            Precipitation amount
+                        </span>
+
+                    </article>
+
+                </div>
+
+            </section>
+
+        </main>
+
+
+        <!-- =========================
+             FOOTER
+        ========================== -->
+
+        <footer class="app-footer">
+
+            <p>
+                Weather data provided by
+                <a
+                    href="https://www.weatherapi.com/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                >
+                    WeatherAPI.com
+                </a>
+            </p>
+
+            <p>
+                &copy; <span id="current-year"></span> AJNET
+            </p>
+
+        </footer>
+
+    </div>
+
+
+    <!-- =========================
+         SETTINGS DIALOG
+    ========================== -->
+
+    <dialog id="settings-dialog" class="settings-dialog">
+
+        <div class="settings-header">
+
+            <h2>Settings</h2>
+
+            <button
+                type="button"
+                id="close-settings"
+                class="icon-button"
+                aria-label="Close settings"
+            >
+                &times;
+            </button>
+
+        </div>
+
+        <div class="settings-content">
+
+            <div class="setting-group">
+
+                <label for="temperature-unit-select">
+                    Temperature unit
+                </label>
+
+                <select id="temperature-unit-select">
+                    <option value="c">Celsius (°C)</option>
+                    <option value="f">Fahrenheit (°F)</option>
+                </select>
+
+            </div>
+
+            <div class="setting-group">
+
+                <label for="wind-unit-select">
+                    Wind speed unit
+                </label>
+
+                <select id="wind-unit-select">
+                    <option value="kph">Kilometres per hour (km/h)</option>
+                    <option value="mph">Miles per hour (mph)</option>
+                </select>
+
+            </div>
+
+            <div class="setting-group">
+
+                <label for="theme-select">
+                    Theme
+                </label>
+
+                <select id="theme-select">
+                    <option value="light">Light</option>
+                    <option value="dark">Dark</option>
+                    <option value="system">System default</option>
+                </select>
+
+            </div>
+
+            <div class="setting-group">
+
+                <label for="language-select">
+                    Language
+                </label>
+
+                <select id="language-select">
+                    <option value="en">English</option>
+                </select>
+
+            </div>
+
+        </div>
+
+    </dialog>
+
+</body>
+</html>
