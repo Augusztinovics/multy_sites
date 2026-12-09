@@ -1,5 +1,6 @@
 const express = require('express')
 const router = express.Router()
+const net = require('node:net')
 
 const WEATHER_API_URL = 'https://api.weatherapi.com/v1';
 
@@ -222,10 +223,90 @@ router.get('/weather/search', async (req, res) => {
 });
 
 // GET /api/weather/detect
-router.get('/weather/detect', (req, res) => {
+router.get('/weather/detect', async (req, res) => {
 
-    res.json([]);
+    const apiKey = process.env.WEATHER_API_KEY
 
-});
+    if (!apiKey) {
+        return res.status(500).json({
+            error: 'Weather API key is not configured'
+        })
+    }
+
+    // Get the visitor's IP address.
+    let clientIp = req.ip
+
+    // Normalize IPv4-mapped IPv6 addresses.
+    if (clientIp?.startsWith('::ffff:')) {
+        clientIp = clientIp.substring(7)
+    }
+
+    // Validate IP address.
+    if (!clientIp || !net.isIP(clientIp)) {
+        return res.status(400).json({
+            error: 'Unable to detect visitor IP address'
+        })
+    }
+
+    // Local and private IPv4 addresses cannot identify a public location.
+    const privateIPv4 =
+        /^(10\.|127\.|192\.168\.|169\.254\.|0\.)/.test(clientIp) ||
+        /^172\.(1[6-9]|2[0-9]|3[01])\./.test(clientIp) ||
+        /^100\.(6[4-9]|[7-9][0-9]|1[01][0-9]|12[0-7])\./.test(clientIp)
+
+    // Reject local/private IPv6 addresses.
+    const privateIPv6 =
+        clientIp === '::1' ||
+        clientIp === '::' ||
+        /^(fc|fd|fe[89ab])/i.test(clientIp)
+
+    if (privateIPv4 || privateIPv6) {
+        return res.status(422).json({
+            error: 'IP-based location is unavailable for this address'
+        })
+    }
+
+    try {
+
+        const params = new URLSearchParams({
+            key: apiKey,
+            q: clientIp,
+            aqi: 'no'
+        })
+
+        const response = await fetch(
+            `${WEATHER_API_URL}/current.json?${params}`
+        )
+
+        const data = await response.json()
+
+        if (!response.ok) {
+            return res.status(response.status).json({
+                error: data.error?.message || 'IP location detection failed',
+                code: data.error?.code || null
+            })
+        }
+
+        res.json({
+            location: {
+                name: data.location.name,
+                region: data.location.region,
+                country: data.location.country,
+                lat: data.location.lat,
+                lon: data.location.lon
+            }
+        })
+
+    } catch (error) {
+
+        console.error('Weather location detection error:', error)
+
+        res.status(502).json({
+            error: 'Unable to detect location'
+        })
+
+    }
+
+})
 
 module.exports = router

@@ -1,11 +1,11 @@
-
 // =========================
 // CONFIGURATION
 // =========================
 
 const DEFAULT_LOCATION = 'Subotica'
+
 let weatherData = null
-let selectedDayIndex = null
+let selectedDayIndex = 0
 
 
 // =========================
@@ -38,7 +38,19 @@ const elements = {
     uvDescription: document.getElementById('detail-uv-description'),
     precipitation: document.getElementById('detail-precipitation'),
 
-    currentYear: document.getElementById('current-year')
+    currentYear: document.getElementById('current-year'),
+
+    hourlyForecast: document.getElementById('hourly-forecast'),
+    dailyForecast: document.getElementById('daily-forecast'),
+    dailyPrevious: document.getElementById('daily-prev'),
+    dailyNext: document.getElementById('daily-next'),
+
+    searchForm: document.getElementById('search-form'),
+    citySearch: document.getElementById('city-search'),
+    clearSearch: document.getElementById('clear-search'),
+    searchResults: document.getElementById('search-results'),
+
+    locationButton: document.getElementById('location-button'),
 }
 
 
@@ -58,8 +70,9 @@ function hideMessage() {
 }
 
 
-function formatDate(dateString) {
-    const date = new Date(dateString.replace(' ', 'T'))
+function formatLocalDate(dateTimeString) {
+    const datePart = String(dateTimeString).split(' ')[0]
+    const date = new Date(`${datePart}T12:00:00`)
 
     return date.toLocaleDateString(undefined, {
         weekday: 'long',
@@ -70,8 +83,46 @@ function formatDate(dateString) {
 }
 
 
-function getUvDescription(value) {
+function formatLocalDateTime(dateTimeString) {
+    const date = new Date(String(dateTimeString).replace(' ', 'T'))
 
+    return date.toLocaleString(undefined, {
+        dateStyle: 'short',
+        timeStyle: 'short'
+    })
+}
+
+
+function formatHour(dateTimeString) {
+    const timePart = String(dateTimeString).split(' ')[1] || ''
+    const [hours, minutes] = timePart.split(':').map(Number)
+
+    if (!Number.isFinite(hours) || !Number.isFinite(minutes)) {
+        return timePart
+    }
+
+    const date = new Date(2000, 0, 1, hours, minutes)
+
+    return date.toLocaleTimeString(undefined, {
+        hour: '2-digit',
+        minute: '2-digit'
+    })
+}
+
+
+function formatForecastDay(dateString, index) {
+    if (index === 0) return 'Today'
+    if (index === 1) return 'Tomorrow'
+
+    const date = new Date(`${dateString}T12:00:00`)
+
+    return date.toLocaleDateString(undefined, {
+        weekday: 'long'
+    })
+}
+
+
+function getUvDescription(value) {
     if (value <= 2) return 'Low'
     if (value <= 5) return 'Moderate'
     if (value <= 7) return 'High'
@@ -81,44 +132,32 @@ function getUvDescription(value) {
 }
 
 
-function formatHour(dateString) {
-
-    const date = new Date(dateString.replace(' ', 'T'))
-
-    return date.toLocaleTimeString(undefined, {
-        hour: '2-digit',
-        minute: '2-digit'
-    })
-
+function escapeHtml(value) {
+    return String(value ?? '').replace(/[&<>"']/g, character => ({
+        '&': '&amp;',
+        '<': '&lt;',
+        '>': '&gt;',
+        '"': '&quot;',
+        "'": '&#039;'
+    })[character])
 }
 
 
-function formatForecastDay(dateString, index) {
-
-    if (index === 0) return 'Today'
-    if (index === 1) return 'Tomorrow'
-
-    const date = new Date(`${dateString}T12:00:00`)
-
-    return date.toLocaleDateString(undefined, {
-        weekday: 'long'
-    })
-
+function setText(element, value) {
+    if (element) {
+        element.textContent = value ?? '--'
+    }
 }
-
-
 
 
 // =========================
 // LOAD WEATHER DATA
 // =========================
 
-async function loadWeather(location = DEFAULT_LOCATION) {
-
+async function loadWeather(location = DEFAULT_LOCATION, saveSelection = false) {
     showMessage('Loading weather data...')
 
     try {
-
         const response = await fetch(
             `/api/weather/forecast?q=${encodeURIComponent(location)}`
         )
@@ -129,20 +168,28 @@ async function loadWeather(location = DEFAULT_LOCATION) {
             throw new Error(data.error || 'Unable to load weather data')
         }
 
-        updateDashboard(data)
+        if (
+            !data.location ||
+            !data.current ||
+            !Array.isArray(data.forecast?.forecastday) ||
+            data.forecast.forecastday.length === 0
+        ) {
+            throw new Error('The weather response is incomplete.')
+        }
 
+        updateDashboard(data)
+        if (saveSelection) {
+            localStorage.setItem('weatherLocation', location)
+        }
         hideMessage()
 
     } catch (error) {
-
         console.error('Weather loading error:', error)
 
         showMessage(
             error.message || 'Something went wrong while loading weather data.'
         )
-
     }
-
 }
 
 
@@ -151,166 +198,64 @@ async function loadWeather(location = DEFAULT_LOCATION) {
 // =========================
 
 function updateDashboard(data) {
-
     weatherData = data
-    selectedDayIndex = null
+    selectedDayIndex = 0
 
     const location = data.location
     const current = data.current
     const today = data.forecast.forecastday[0].day
 
-    // Location
+    // Location heading always represents the actual local date.
 
-    elements.locationName.textContent = location.name
-    elements.locationCountry.textContent =
-        `${location.region}, ${location.country}`
+    setText(elements.locationName, location.name)
 
-    elements.locationDate.textContent = formatDate(location.localtime)
+    setText(
+        elements.locationCountry,
+        [location.region, location.country].filter(Boolean).join(', ')
+    )
 
-    // Current weather
+    setText(elements.locationDate, formatLocalDate(location.localtime))
 
-    elements.currentTemperature.textContent =
-        `${Math.round(current.temp_c)}°C`
+    // Current weather card always represents live current conditions.
+    // The °C unit is already present in the HTML.
 
-    elements.currentCondition.textContent =
-        current.condition.text
+    setText(elements.currentTemperature, Math.round(current.temp_c))
+    setText(elements.currentCondition, current.condition.text)
+    setText(elements.feelsLike, `${Math.round(current.feelslike_c)}°`)
 
-    elements.feelsLike.textContent =
-        `Feels like ${Math.round(current.feelslike_c)}°C`
-
-    // Weather icon
-
-    elements.currentWeatherImage.src =
-        `https:${current.condition.icon}`
-
-    elements.currentWeatherImage.alt =
-        current.condition.text
-
+    elements.currentWeatherImage.src = `https:${current.condition.icon}`
+    elements.currentWeatherImage.alt = current.condition.text
     elements.currentWeatherImage.hidden = false
     elements.currentWeatherPlaceholder.hidden = true
 
-    // Today's forecast
+    setText(elements.todayHigh, `${Math.round(today.maxtemp_c)}°`)
+    setText(elements.todayLow, `${Math.round(today.mintemp_c)}°`)
+    setText(elements.lastUpdated, formatLocalDateTime(current.last_updated))
 
-    elements.todayHigh.textContent =
-        `${Math.round(today.maxtemp_c)}°`
-
-    elements.todayLow.textContent =
-        `${Math.round(today.mintemp_c)}°`
-
-    elements.lastUpdated.textContent =
-        current.last_updated
-
-    // Weather details
-
-    elements.wind.textContent =
-        `${current.wind_kph} km/h`
-
-    elements.windDirection.textContent =
-        current.wind_dir
-
-    elements.humidity.textContent =
-        `${current.humidity}%`
-
-    elements.pressure.textContent =
-        `${current.pressure_mb} mb`
-
-    elements.visibility.textContent =
-        `${current.vis_km} km`
-
-    elements.uv.textContent =
-        current.uv
-
-    elements.uvDescription.textContent =
-        getUvDescription(current.uv)
-
-    elements.precipitation.textContent =
-        `${current.precip_mm} mm`
-
-    updateHourlyForecast(data.forecast.forecastday)
     updateDailyForecast(data.forecast.forecastday)
 
-    document.getElementById('return-current-weather').hidden = true
+    // Today is selected by default.
+    // Only hourly forecast and details change when selecting another day.
 
-    updateDailyCardSelection()
+    updateSelectedDayForecast()
+
+    updateDailyNavigation()
+    // Display weather alerts, if available.
+    window.updateWeatherAlerts(data.alerts?.alert || [])
 }
 
 
-
-function updateHourlyForecast(forecastDays, selectedIndex = null) {
-
-    const hourlyContainer = document.getElementById('hourly-forecast')
-    const now = new Date()
-
-    let hourlyData
-
-    if (selectedIndex === null) {
-
-        hourlyData = forecastDays
-            .flatMap(day => day.hour)
-            .filter(hour =>
-                new Date(hour.time.replace(' ', 'T')) >= now
-            )
-            .slice(0, 24)
-
-    } else {
-
-        hourlyData = forecastDays[selectedIndex].hour
-
-        if (selectedIndex === 0) {
-            hourlyData = hourlyData.filter(hour =>
-                new Date(hour.time.replace(' ', 'T')) >= now
-            )
-        }
-
-    }
-
-    hourlyContainer.innerHTML = ''
-
-    hourlyData.forEach(hour => {
-
-        const card = document.createElement('article')
-        card.className = 'hourly-item'
-
-        card.innerHTML = `
-            <span class="hourly-time">
-                ${formatHour(hour.time)}
-            </span>
-
-            <img
-                class="hourly-icon"
-                src="https:${hour.condition.icon}"
-                alt="${hour.condition.text}"
-            >
-
-            <span class="hourly-temperature">
-                ${Math.round(hour.temp_c)}°
-            </span>
-
-            <span class="hourly-rain">
-                ${hour.chance_of_rain}%
-            </span>
-        `
-
-        hourlyContainer.appendChild(card)
-
-    })
-
-}
-
-
-
+// =========================
+// THREE-DAY FORECAST
+// =========================
 
 function updateDailyForecast(forecastDays) {
-
-    const dailyContainer = document.getElementById('daily-forecast')
-
-    dailyContainer.innerHTML = ''
+    elements.dailyForecast.innerHTML = ''
 
     forecastDays.forEach((forecast, index) => {
-
         const day = forecast.day
-
         const card = document.createElement('article')
+
         card.className = 'daily-card'
         card.dataset.index = index
         card.tabIndex = 0
@@ -319,17 +264,17 @@ function updateDailyForecast(forecastDays) {
 
         card.innerHTML = `
             <h3 class="daily-day">
-                ${formatForecastDay(forecast.date, index)}
+                ${escapeHtml(formatForecastDay(forecast.date, index))}
             </h3>
 
             <img
                 class="daily-icon"
-                src="https:${day.condition.icon}"
-                alt="${day.condition.text}"
+                src="https:${escapeHtml(day.condition.icon)}"
+                alt="${escapeHtml(day.condition.text)}"
             >
 
             <p class="daily-condition">
-                ${day.condition.text}
+                ${escapeHtml(day.condition.text)}
             </p>
 
             <div class="daily-temperatures">
@@ -352,253 +297,450 @@ function updateDailyForecast(forecastDays) {
         `
 
         card.addEventListener('click', () => {
-            showSelectedDay(index)
+            selectForecastDay(index)
         })
 
         card.addEventListener('keydown', event => {
-
             if (event.key === 'Enter' || event.key === ' ') {
                 event.preventDefault()
-                showSelectedDay(index)
+                selectForecastDay(index)
             }
-
         })
 
-        dailyContainer.appendChild(card)
-
+        elements.dailyForecast.appendChild(card)
     })
 
-    updateDailyNavigation()
-
+    updateDailyCardSelection()
 }
 
 
-
 function updateDailyCardSelection() {
-
-    const activeIndex = selectedDayIndex === null
-        ? 0
-        : selectedDayIndex
-
     document.querySelectorAll('.daily-card').forEach(card => {
-
         const index = Number(card.dataset.index)
         const selected = index === selectedDayIndex
 
         card.classList.toggle('is-selected', selected)
-        card.classList.toggle('is-active', index === activeIndex)
-
+        card.classList.toggle('is-active', selected)
         card.setAttribute('aria-pressed', String(selected))
-
     })
-
 }
 
-function updateDailyNavigation() {
 
-    const container = document.getElementById('daily-forecast')
-    const previousButton = document.getElementById('daily-prev')
-    const nextButton = document.getElementById('daily-next')
+function selectForecastDay(index) {
+    if (!weatherData) return
 
-    const isMobile = window.matchMedia('(max-width: 600px)').matches
+    const forecastDays = weatherData.forecast.forecastday
 
-    const cards = container.querySelectorAll('.daily-card')
+    if (index < 0 || index >= forecastDays.length) return
 
-    if (cards.length <= 1) {
-        previousButton.hidden = true
-        nextButton.hidden = true
+    selectedDayIndex = index
+
+    updateSelectedDayForecast()
+    updateDailyCardSelection()
+}
+
+
+// =========================
+// SELECTED DAY: HOURLY + DETAILS
+// =========================
+
+function updateSelectedDayForecast() {
+    if (!weatherData) return
+
+    const forecastDays = weatherData.forecast.forecastday
+    const forecast = forecastDays[selectedDayIndex]
+
+    if (!forecast) return
+
+    updateHourlyForecast(forecast, selectedDayIndex)
+    updateWeatherDetails(forecast.day)
+
+    const selectedDate = formatLocalDate(forecast.date)
+
+    const hourlyDescription = document.querySelector(
+        '.hourly-section .section-heading p'
+    )
+
+    const detailsDescription = document.querySelector(
+        '.details-section .section-heading p'
+    )
+
+    setText(hourlyDescription, `Hourly forecast for ${selectedDate}`)
+    setText(detailsDescription, `Weather details for ${selectedDate}`)
+}
+
+
+function updateHourlyForecast(forecast, dayIndex) {
+    const hourlyContainer = elements.hourlyForecast
+    const locationLocalTime = weatherData.location.localtime || ''
+
+    let hourlyData = forecast.hour || []
+
+    // For today, show remaining hours from the current local time.
+    // For future days, show the full day.
+
+    if (dayIndex === 0 && locationLocalTime) {
+        hourlyData = hourlyData.filter(hour => hour.time >= locationLocalTime)
+    }
+
+    hourlyContainer.innerHTML = ''
+
+    if (hourlyData.length === 0) {
+        const emptyMessage = document.createElement('p')
+        emptyMessage.className = 'hourly-empty'
+        emptyMessage.textContent = 'No hourly forecast is available.'
+
+        hourlyContainer.appendChild(emptyMessage)
         return
     }
 
-    // On mobile, arrows navigate between individual cards.
-    // On desktop, show them only if all cards do not fit.
+    hourlyData.forEach(hour => {
+        const row = document.createElement('article')
+        row.className = 'hourly-row'
 
-    const needsNavigation =
-        isMobile || container.scrollWidth > container.clientWidth + 2
+        row.innerHTML = `
+            <span class="hourly-time">
+                ${escapeHtml(formatHour(hour.time))}
+            </span>
 
-    previousButton.hidden = !needsNavigation
-    nextButton.hidden = !needsNavigation
+            <div class="hourly-condition">
+                <img
+                    class="hourly-icon"
+                    src="https:${escapeHtml(hour.condition.icon)}"
+                    alt=""
+                >
+                <span>${escapeHtml(hour.condition.text)}</span>
+            </div>
 
-    if (!needsNavigation) return
+            <strong class="hourly-temperature">
+                ${Math.round(hour.temp_c)}°
+            </strong>
 
-    if (isMobile) {
+            <span class="hourly-rain">
+                💧 ${hour.chance_of_rain}%
+            </span>
+        `
 
-        updateDailyCardSelection()
+        hourlyContainer.appendChild(row)
+    })
+}
 
+
+function updateWeatherDetails(day) {
+    // Daily forecast provides summary values, not live measurements.
+
+    setText(elements.wind, `${Math.round(day.maxwind_kph)} km/h`)
+    setText(elements.windDirection, 'Maximum wind')
+    setText(elements.humidity, `${Math.round(day.avghumidity)}%`)
+    setText(elements.pressure, '—')
+    setText(elements.visibility, '—')
+    setText(elements.uv, day.uv)
+    setText(elements.uvDescription, getUvDescription(day.uv))
+    setText(elements.precipitation, `${day.totalprecip_mm} mm`)
+}
+
+
+// =========================
+// DAILY FORECAST NAVIGATION
+// =========================
+
+function updateDailyNavigation() {
+    const cards = elements.dailyForecast.querySelectorAll('.daily-card')
+
+    if (cards.length <= 1) {
+        elements.dailyPrevious.hidden = true
+        elements.dailyNext.hidden = true
+        return
     }
 
+    const isMobile = window.matchMedia('(max-width: 600px)').matches
+
+    // Mobile: navigation is always needed because only one card is shown.
+    // Desktop: arrows appear only if cards overflow.
+
+    const needsNavigation = isMobile ||
+        elements.dailyForecast.scrollWidth > elements.dailyForecast.clientWidth + 2
+
+    elements.dailyPrevious.hidden = !needsNavigation
+    elements.dailyNext.hidden = !needsNavigation
+
+    updateDailyCardSelection()
 }
 
 
 function navigateDailyForecast(direction) {
+    if (!weatherData) return
 
-    const cards = document.querySelectorAll('.daily-card')
+    const cards = elements.dailyForecast.querySelectorAll('.daily-card')
 
     if (!cards.length) return
 
     const isMobile = window.matchMedia('(max-width: 600px)').matches
 
     if (isMobile) {
+        const nextIndex =
+            (selectedDayIndex + direction + cards.length) % cards.length
 
-        let currentIndex = selectedDayIndex === null
-        ? 0
-        : selectedDayIndex
-
-        let nextIndex = currentIndex + direction
-
-        if (nextIndex < 0) nextIndex = cards.length - 1
-        if (nextIndex >= cards.length) nextIndex = 0
-
-        showSelectedDay(nextIndex)
-
-    } else {
-
-        const container = document.getElementById('daily-forecast')
-
-        const cardWidth = cards[0].getBoundingClientRect().width
-        const gap = parseFloat(getComputedStyle(container).columnGap) || 0
-
-        container.scrollBy({
-            left: direction * (cardWidth + gap),
-            behavior: 'smooth'
-        })
-
+        selectForecastDay(nextIndex)
+        return
     }
 
+    // Desktop fallback: scroll the forecast strip if it does not fit.
+
+    const cardWidth = cards[0].getBoundingClientRect().width
+
+    const gap =
+        parseFloat(getComputedStyle(elements.dailyForecast).columnGap) || 0
+
+    elements.dailyForecast.scrollBy({
+        left: direction * (cardWidth + gap),
+        behavior: 'smooth'
+    })
+}
+
+// =========================
+// CITY SEARCH
+// =========================
+
+let searchTimeout = null
+
+
+async function searchCities(query) {
+    try {
+        const response = await fetch(
+            `/api/weather/search?q=${encodeURIComponent(query)}`
+        )
+
+        const cities = await response.json()
+
+        if (!response.ok) {
+            throw new Error(cities.error || 'City search failed.')
+        }
+
+        displaySearchResults(cities)
+
+    } catch (error) {
+        console.error('City search error:', error)
+
+        elements.searchResults.innerHTML = ''
+        elements.searchResults.hidden = true
+    }
 }
 
 
-function showSelectedDay(index) {
+function displaySearchResults(cities) {
+    const container = elements.searchResults
 
-    const forecastDays = weatherData.forecast.forecastday
-    const forecast = forecastDays[index]
-    const day = forecast.day
+    container.innerHTML = ''
 
-    selectedDayIndex = index
+    if (!Array.isArray(cities) || cities.length === 0) {
+        container.hidden = true
+        return
+    }
 
-    // Selected date
+    cities.forEach(city => {
+        const button = document.createElement('button')
 
-    const selectedDate = new Date(`${forecast.date}T12:00:00`)
+        button.type = 'button'
+        button.className = 'search-result'
 
-    elements.locationDate.textContent =
-        selectedDate.toLocaleDateString(undefined, {
-            weekday: 'long',
-            day: 'numeric',
-            month: 'long',
-            year: 'numeric'
+        button.innerHTML = `
+            <span class="search-result-name">
+                ${escapeHtml(city.name)}
+            </span>
+
+            <span class="search-result-location">
+                ${escapeHtml(
+                    [city.region, city.country].filter(Boolean).join(', ')
+                )}
+            </span>
+        `
+
+        button.addEventListener('click', () => {
+            selectSearchResult(city)
         })
 
-    // Main weather panel
+        container.appendChild(button)
+    })
 
-    elements.currentTemperature.textContent =
-        `${Math.round(day.avgtemp_c)}°C`
-
-    elements.currentCondition.textContent =
-        day.condition.text
-
-    elements.feelsLike.textContent =
-        `High ${Math.round(day.maxtemp_c)}° · Low ${Math.round(day.mintemp_c)}°`
-
-    elements.currentWeatherImage.src =
-        `https:${day.condition.icon}`
-
-    elements.currentWeatherImage.alt =
-        day.condition.text
-
-    elements.currentWeatherImage.hidden = false
-    elements.currentWeatherPlaceholder.hidden = true
-
-    elements.todayHigh.textContent =
-        `${Math.round(day.maxtemp_c)}°`
-
-    elements.todayLow.textContent =
-        `${Math.round(day.mintemp_c)}°`
-
-    elements.lastUpdated.textContent = 'Daily forecast'
-
-    // Daily weather details
-
-    elements.wind.textContent =
-        `${day.maxwind_kph} km/h`
-
-    elements.windDirection.textContent = '—'
-
-    elements.humidity.textContent =
-        `${Math.round(day.avghumidity)}%`
-
-    elements.pressure.textContent = '—'
-    elements.visibility.textContent = '—'
-
-    elements.uv.textContent = day.uv
-    elements.uvDescription.textContent =
-        getUvDescription(day.uv)
-
-    elements.precipitation.textContent =
-        `${day.totalprecip_mm} mm`
-
-    // Selected day's hourly forecast
-
-    updateHourlyForecast(forecastDays, index)
-
-    // Highlight selected card
-
-    updateDailyCardSelection()
-
-    // Show return button
-
-    document.getElementById('return-current-weather').hidden = false
-
+    container.hidden = false
 }
 
 
-function showCurrentWeather() {
+function selectSearchResult(city) {
+    const location = `${city.lat},${city.lon}`
 
-    if (!weatherData) return
+    elements.citySearch.value = ''
+    elements.searchResults.innerHTML = ''
+    elements.searchResults.hidden = true
 
-    selectedDayIndex = null
-
-    // Restore the original current conditions
-
-    updateDashboard(weatherData)
-
-    document.getElementById('return-current-weather').hidden = true
-
-    updateDailyCardSelection()
-
+    loadWeather(location, true)
 }
+
+
+function handleSearchInput() {
+    const query = elements.citySearch.value.trim()
+
+    clearTimeout(searchTimeout)
+
+    if (query.length < 2) {
+        elements.searchResults.innerHTML = ''
+        elements.searchResults.hidden = true
+        return
+    }
+
+    searchTimeout = setTimeout(() => {
+        searchCities(query)
+    }, 350)
+}
+
+
+function clearCitySearch() {
+    elements.citySearch.value = ''
+    elements.searchResults.innerHTML = ''
+    elements.searchResults.hidden = true
+
+    elements.citySearch.focus()
+}
+
+
+function initCitySearch() {
+    elements.searchForm.addEventListener('submit', event => {
+        event.preventDefault()
+
+        const firstResult = elements.searchResults.querySelector(
+            '.search-result'
+        )
+
+        if (firstResult) {
+            firstResult.click()
+        }
+    })
+
+    elements.citySearch.addEventListener('input', handleSearchInput)
+
+    elements.citySearch.addEventListener('keydown', event => {
+        if (event.key === 'Escape') {
+            clearCitySearch()
+        }
+    })
+
+    elements.clearSearch.addEventListener('click', clearCitySearch)
+
+    document.addEventListener('click', event => {
+        if (
+            !elements.searchForm.contains(event.target)
+        ) {
+            elements.searchResults.hidden = true
+        }
+    })
+}
+
+// =========================
+// LOCATION DETECTION
+// =========================
+
+async function detectLocationByIP() {
+    const response = await fetch('/api/weather/detect')
+
+    if (!response.ok) {
+        throw new Error('IP location detection failed')
+    }
+
+    const data = await response.json()
+
+    if (!data.location?.lat || !data.location?.lon) {
+        throw new Error('Invalid IP location response')
+    }
+
+    return `${data.location.lat},${data.location.lon}`
+}
+
+
+function detectLocationByBrowser() {
+    return new Promise((resolve, reject) => {
+
+        if (!navigator.geolocation) {
+            reject(new Error('Browser geolocation is unavailable'))
+            return
+        }
+
+        navigator.geolocation.getCurrentPosition(
+            position => {
+                const { latitude, longitude } = position.coords
+                resolve(`${latitude},${longitude}`)
+            },
+            error => reject(error),
+            {
+                enableHighAccuracy: false,
+                timeout: 10000,
+                maximumAge: 300000
+            }
+        )
+
+    })
+}
+
+
+async function detectUserLocation() {
+    showMessage('Detecting your location...')
+
+    try {
+        let location
+
+        try {
+            location = await detectLocationByIP()
+        } catch (error) {
+            console.warn('IP detection failed:', error.message)
+
+            location = await detectLocationByBrowser()
+        }
+
+        await loadWeather(location, false)
+
+    } catch (error) {
+        console.warn('Location detection failed:', error.message)
+
+        showMessage('Unable to detect your location. Loading default location...')
+
+        await loadWeather(DEFAULT_LOCATION, false)
+    }
+}
+
 
 // =========================
 // INITIALIZATION
 // =========================
 
 function init() {
+    setText(elements.currentYear, new Date().getFullYear())
 
-    elements.currentYear.textContent = new Date().getFullYear()
+    elements.dailyPrevious.addEventListener('click', () => {
+        navigateDailyForecast(-1)
+    })
 
-    loadWeather()
+    elements.dailyNext.addEventListener('click', () => {
+        navigateDailyForecast(1)
+    })
 
+    window.addEventListener('resize', updateDailyNavigation)
+
+    initCitySearch()
+
+    const savedLocation = localStorage.getItem('weatherLocation')
+
+    if (savedLocation) {
+        loadWeather(savedLocation)
+    } else {
+        detectUserLocation()
+    }
+
+    elements.locationButton.addEventListener('click', () => {
+        // Explicitly requesting current location overrides the saved city.
+        localStorage.removeItem('weatherLocation')
+        detectUserLocation()
+    })
 }
 
-document.getElementById('daily-prev').addEventListener('click', () => {
-    navigateDailyForecast(-1)
-})
-
-document.getElementById('daily-next').addEventListener('click', () => {
-    navigateDailyForecast(1)
-})
-
-window.addEventListener('resize', updateDailyNavigation)
-
-const returnButton = document.createElement('button')
-
-returnButton.id = 'return-current-weather'
-returnButton.className = 'return-current-weather'
-returnButton.textContent = '← Back to current weather'
-returnButton.hidden = true
-
-returnButton.addEventListener('click', showCurrentWeather)
-
-document.querySelector('.current-weather-section')
-    .prepend(returnButton)
 
 init()
