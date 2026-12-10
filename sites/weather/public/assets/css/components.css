@@ -1342,3 +1342,47 @@
     color: var(--alert-color);
     font-weight: 700;
 }
+
+
+/* =========================
+   DARK THEME COMPONENT FIXES
+========================= */
+
+/* Logo */
+:root[data-theme="dark"] .logo-icon {
+    background: #263b58;
+    color: #8ab4f8;
+}
+
+/* Weather alerts */
+:root[data-theme="dark"] .alert-card[data-severity="moderate"] {
+    --alert-color: #e0ad52;
+    --alert-background: #392f1e;
+    color: #f4dfb5;
+}
+
+:root[data-theme="dark"] .alert-card[data-severity="severe"] {
+    --alert-color: #e58b58;
+    --alert-background: #3d291f;
+    color: #f5d0bd;
+}
+
+:root[data-theme="dark"] .alert-card[data-severity="extreme"] {
+    --alert-color: #e47777;
+    --alert-background: #3d2228;
+    color: #f5caca;
+}
+
+:root[data-theme="dark"] .alert-card[data-severity="minor"] {
+    --alert-color: #78b5e8;
+    --alert-background: #203247;
+    color: #c9e2f8;
+}
+
+:root[data-theme="dark"] .alert-details {
+    border-top-color: var(--border-color);
+}
+
+:root[data-theme="dark"] .alert-card #alert-severity {
+    color: var(--alert-color);
+}

@@ -7,6 +7,15 @@ const DEFAULT_LOCATION = 'Subotica'
 let weatherData = null
 let selectedDayIndex = 0
 
+const DEFAULT_SETTINGS = {
+    temperatureUnit: 'c',
+    windUnit: 'kph',
+    theme: 'light',
+    language: 'en'
+}
+
+let settings = { ...DEFAULT_SETTINGS }
+
 
 // =========================
 // DOM ELEMENTS
@@ -51,6 +60,14 @@ const elements = {
     searchResults: document.getElementById('search-results'),
 
     locationButton: document.getElementById('location-button'),
+
+    settingsButton: document.getElementById('settings-button'),
+    settingsDialog: document.getElementById('settings-dialog'),
+    closeSettings: document.getElementById('close-settings'),
+    temperatureUnit: document.getElementById('temperature-unit-select'),
+    windUnit: document.getElementById('wind-unit-select'),
+    theme: document.getElementById('theme-select'),
+    language: document.getElementById('language-select'),
 }
 
 
@@ -149,6 +166,25 @@ function setText(element, value) {
     }
 }
 
+function formatTemperature(tempC, tempF) {
+    const value = settings.temperatureUnit === 'f'
+        ? tempF
+        : tempC
+
+    const unit = settings.temperatureUnit === 'f' ? ' °F' : ' °C'
+
+    return `${Math.round(value)}${unit}`
+}
+
+
+function formatWindSpeed(windKph, windMph) {
+    if (settings.windUnit === 'mph') {
+        return `${Math.round(windMph)} mph`
+    }
+
+    return `${Math.round(windKph)} km/h`
+}
+
 
 // =========================
 // LOAD WEATHER DATA
@@ -219,17 +255,32 @@ function updateDashboard(data) {
     // Current weather card always represents live current conditions.
     // The °C unit is already present in the HTML.
 
-    setText(elements.currentTemperature, Math.round(current.temp_c))
+    setText(
+        elements.currentTemperature,
+        formatTemperature(current.temp_c, current.temp_f)
+    )
+
     setText(elements.currentCondition, current.condition.text)
-    setText(elements.feelsLike, `${Math.round(current.feelslike_c)}°`)
+
+    setText(
+        elements.feelsLike,
+        formatTemperature(current.feelslike_c, current.feelslike_f)
+    )
 
     elements.currentWeatherImage.src = `https:${current.condition.icon}`
     elements.currentWeatherImage.alt = current.condition.text
     elements.currentWeatherImage.hidden = false
     elements.currentWeatherPlaceholder.hidden = true
 
-    setText(elements.todayHigh, `${Math.round(today.maxtemp_c)}°`)
-    setText(elements.todayLow, `${Math.round(today.mintemp_c)}°`)
+    setText(
+        elements.todayHigh,
+        formatTemperature(today.maxtemp_c, today.maxtemp_f)
+    )
+
+    setText(
+        elements.todayLow,
+        formatTemperature(today.mintemp_c, today.mintemp_f)
+    )
     setText(elements.lastUpdated, formatLocalDateTime(current.last_updated))
 
     updateDailyForecast(data.forecast.forecastday)
@@ -279,16 +330,16 @@ function updateDailyForecast(forecastDays) {
 
             <div class="daily-temperatures">
                 <span class="daily-max">
-                    ${Math.round(day.maxtemp_c)}°
+                    ${formatTemperature(day.maxtemp_c, day.maxtemp_f)}
                 </span>
 
                 <span class="daily-min">
-                    ${Math.round(day.mintemp_c)}°
+                    ${formatTemperature(day.mintemp_c, day.mintemp_f)}
                 </span>
             </div>
 
             <p class="daily-average">
-                Average: ${Math.round(day.avgtemp_c)}°
+                Average: ${formatTemperature(day.avgtemp_c, day.avgtemp_f)}
             </p>
 
             <p class="daily-rain">
@@ -413,7 +464,7 @@ function updateHourlyForecast(forecast, dayIndex) {
             </div>
 
             <strong class="hourly-temperature">
-                ${Math.round(hour.temp_c)}°
+                ${formatTemperature(hour.temp_c, hour.temp_f)}
             </strong>
 
             <span class="hourly-rain">
@@ -429,7 +480,10 @@ function updateHourlyForecast(forecast, dayIndex) {
 function updateWeatherDetails(day) {
     // Daily forecast provides summary values, not live measurements.
 
-    setText(elements.wind, `${Math.round(day.maxwind_kph)} km/h`)
+    setText(
+        elements.wind,
+        formatWindSpeed(day.maxwind_kph, day.maxwind_mph)
+    )
     setText(elements.windDirection, 'Maximum wind')
     setText(elements.humidity, `${Math.round(day.avghumidity)}%`)
     setText(elements.pressure, '—')
@@ -707,12 +761,125 @@ async function detectUserLocation() {
     }
 }
 
+// =========================
+// SETTINGS
+// =========================
+
+function loadSettings() {
+    try {
+        const savedSettings = JSON.parse(
+            localStorage.getItem('weatherSettings') || '{}'
+        )
+
+        settings = {
+            temperatureUnit: ['c', 'f'].includes(savedSettings.temperatureUnit)
+                ? savedSettings.temperatureUnit
+                : DEFAULT_SETTINGS.temperatureUnit,
+
+            windUnit: ['kph', 'mph'].includes(savedSettings.windUnit)
+                ? savedSettings.windUnit
+                : DEFAULT_SETTINGS.windUnit,
+
+            theme: ['light', 'dark', 'system'].includes(savedSettings.theme)
+                ? savedSettings.theme
+                : DEFAULT_SETTINGS.theme,
+
+            language: ['en', 'sr', 'hu'].includes(savedSettings.language)
+                ? savedSettings.language
+                : DEFAULT_SETTINGS.language
+        }
+
+    } catch (error) {
+        console.warn('Unable to load settings:', error)
+        settings = { ...DEFAULT_SETTINGS }
+    }
+
+    elements.temperatureUnit.value = settings.temperatureUnit
+    elements.windUnit.value = settings.windUnit
+    elements.theme.value = settings.theme
+
+    console.log(settings.language);
+    elements.language.value = settings.language
+}
+
+
+function saveSettings() {
+    settings = {
+        temperatureUnit: elements.temperatureUnit.value,
+        windUnit: elements.windUnit.value,
+        theme: elements.theme.value,
+        language: elements.language.value
+    }
+
+    localStorage.setItem('weatherSettings', JSON.stringify(settings))
+    applyTheme()
+    if (weatherData) {
+        const previousDayIndex = selectedDayIndex
+
+        updateDashboard(weatherData)
+        selectForecastDay(previousDayIndex)
+    }
+}
+
+
+function applyTheme() {
+
+    let theme = settings.theme
+
+    if (theme === 'system') {
+        theme = window.matchMedia('(prefers-color-scheme: dark)').matches
+            ? 'dark'
+            : 'light'
+    }
+
+    document.documentElement.dataset.theme = theme
+}
+
+
+
+
+function initSettings() {
+
+    loadSettings()
+    applyTheme()
+
+    // Follow operating system theme changes
+    const systemTheme = window.matchMedia('(prefers-color-scheme: dark)')
+
+    systemTheme.addEventListener('change', () => {
+        if (settings.theme === 'system') {
+            applyTheme()
+        }
+    })
+
+    elements.settingsButton.addEventListener('click', () => {
+        elements.settingsDialog.showModal()
+    })
+
+    elements.closeSettings.addEventListener('click', () => {
+        elements.settingsDialog.close()
+    })
+
+    elements.settingsDialog.addEventListener('click', event => {
+        if (event.target === elements.settingsDialog) {
+            elements.settingsDialog.close()
+        }
+    })
+
+    elements.temperatureUnit.addEventListener('change', saveSettings)
+    elements.windUnit.addEventListener('change', saveSettings)
+    elements.theme.addEventListener('change', saveSettings)
+    elements.language.addEventListener('change', saveSettings)
+}
+
+
 
 // =========================
 // INITIALIZATION
 // =========================
 
 function init() {
+    initSettings()
     setText(elements.currentYear, new Date().getFullYear())
 
     elements.dailyPrevious.addEventListener('click', () => {

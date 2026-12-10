@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 
@@ -17,6 +16,10 @@
     <link rel="stylesheet" href="/assets/css/base.css">
     <link rel="stylesheet" href="/assets/css/components.css">
 
+    <script src="/assets/js/languages/en.js" defer></script>
+    <script src="/assets/js/languages/sr.js" defer></script>
+    <script src="/assets/js/languages/hu.js" defer></script>
+    <script src="/assets/js/i18n.js" defer></script>
     <script src="/assets/js/alerts.js" defer></script>
     <script src="/assets/js/app.js" defer></script>
 </head>
@@ -31,16 +34,16 @@
 
         <header class="app-header">
 
-            <a href="/" class="app-logo" aria-label="Weather home">
+            <a href="/" class="app-logo" aria-label="Weather home" data-i18n-aria-label="appName">
                 <span class="logo-icon" aria-hidden="true">☀</span>
-                <span class="logo-text">Weather</span>
+                <span class="logo-text" data-i18n="appName">Weather</span>
             </a>
 
             <div class="header-search">
 
                 <form id="search-form" class="search-form" autocomplete="off">
 
-                    <label for="city-search" class="visually-hidden">
+                    <label for="city-search" class="visually-hidden" data-i18n="searchCityLabel">
                         Search for a city
                     </label>
 
@@ -51,6 +54,7 @@
                         id="city-search"
                         name="city"
                         placeholder="Search for a city..."
+                        data-i18n-placeholder="searchPlaceholder"
                         autocomplete="off"
                         minlength="2"
                     >
@@ -59,7 +63,7 @@
                         type="button"
                         id="clear-search"
                         class="clear-search"
-                        aria-label="Clear search"
+                        aria-label="Clear search" data-i18n-aria-label="clearSearch"
                         hidden
                     >
                         &times;
@@ -71,7 +75,7 @@
                     id="search-results"
                     class="search-results"
                     role="listbox"
-                    aria-label="City search results"
+                    aria-label="City search results" data-i18n-aria-label="searchResults"
                     hidden
                 ></div>
 
@@ -83,8 +87,8 @@
                     type="button"
                     id="location-button"
                     class="icon-button"
-                    aria-label="Use my current location"
-                    title="Use my current location"
+                    aria-label="Use my current location" data-i18n-aria-label="locationButton"
+                    title="Use my current location" data-i18n-title="locationButton"
                 >
                     <span aria-hidden="true">◎</span>
                 </button>
@@ -93,8 +97,8 @@
                     type="button"
                     id="settings-button"
                     class="icon-button"
-                    aria-label="Open settings"
-                    title="Settings"
+                    aria-label="Open settings" data-i18n-aria-label="settings"
+                    title="Settings" data-i18n-title="settings"
                 >
                     <span aria-hidden="true">⚙</span>
                 </button>
@@ -149,7 +153,7 @@
             <section
                 id="alerts-section"
                 class="alerts-section"
-                aria-label="Weather alerts"
+                aria-label="Weather alerts" data-i18n-aria-label="weatherAlert"
                 hidden
             >
 
@@ -163,7 +167,7 @@
 
                         <div class="alert-header">
 
-                            <span class="alert-label">
+                            <span class="alert-label" data-i18n="weatherAlert">
                                 Weather alert
                             </span>
 
@@ -187,7 +191,7 @@
                             aria-expanded="false"
                             aria-controls="alert-details"
                         >
-                            View details
+                            <span data-i18n="viewDetails">View details</span>
                         </button>
 
                         <div
@@ -197,22 +201,22 @@
                         >
 
                             <p>
-                                <strong>Area:</strong>
+                                <strong data-i18n="area">Area:</strong>
                                 <span id="alert-area">--</span>
                             </p>
 
                             <p>
-                                <strong>Effective:</strong>
+                                <strong data-i18n="effective">Effective:</strong>
                                 <span id="alert-effective">--</span>
                             </p>
 
                             <p>
-                                <strong>Expires:</strong>
+                                <strong data-i18n="expires">Expires:</strong>
                                 <span id="alert-expires">--</span>
                             </p>
 
                             <p>
-                                <strong>Instructions:</strong>
+                                <strong data-i18n="instructions">Instructions:</strong>
                             </p>
 
                             <p id="alert-instructions">--</p>
@@ -227,7 +231,7 @@
                             type="button"
                             id="alert-prev"
                             class="icon-button alert-nav-button"
-                            aria-label="Previous alert"
+                            aria-label="Previous alert" data-i18n-aria-label="previousAlert"
                             disabled
                         >
                             &#8249;
@@ -244,7 +248,7 @@
                             type="button"
                             id="alert-next"
                             class="icon-button alert-nav-button"
-                            aria-label="Next alert"
+                            aria-label="Next alert" data-i18n-aria-label="nextAlert"
                             disabled
                         >
                             &#8250;
@@ -270,18 +274,17 @@
                         <div class="current-weather-info">
 
                             <p class="section-label">
-                                Current weather
+                                <span data-i18n="currentWeather">Current weather</span>
                             </p>
 
                             <div class="current-temperature">
                                 <span id="current-temperature">--</span>
-                                <span class="temperature-unit">°C</span>
                             </div>
 
                             <h2 id="current-condition">Loading...</h2>
 
                             <p class="feels-like">
-                                Feels like
+                                <span data-i18n="feelsLike">Feels like</span>
                                 <strong id="feels-like">--°</strong>
                             </p>
 
@@ -311,7 +314,7 @@
 
                         <div>
                             <span class="weather-meta-label">
-                                Today's high
+                                <span data-i18n="todaysHigh">Today's high</span>
                             </span>
 
                             <strong id="today-high">--°</strong>
@@ -319,7 +322,7 @@
 
                         <div>
                             <span class="weather-meta-label">
-                                Today's low
+                                <span data-i18n="todaysLow">Today's low</span>
                             </span>
 
                             <strong id="today-low">--°</strong>
@@ -327,7 +330,7 @@
 
                         <div>
                             <span class="weather-meta-label">
-                                Last updated
+                                <span data-i18n="lastUpdated">Last updated</span>
                             </span>
 
                             <strong id="last-updated">--</strong>
@@ -349,8 +352,8 @@
                 <div class="section-heading">
 
                     <div>
-                        <h2>3-day forecast</h2>
-                        <p>Select a day to view its hourly forecast and details</p>
+                        <h2 data-i18n="threeDayForecast">3-day forecast</h2>
+                        <p data-i18n="selectDayDescription">Select a day to view its hourly forecast and details</p>
                     </div>
 
                     <div class="forecast-navigation">
@@ -359,7 +362,7 @@
                             type="button"
                             id="daily-prev"
                             class="icon-button"
-                            aria-label="Previous forecast days"
+                            aria-label="Previous forecast days" data-i18n-aria-label="previousDay"
                         >
                             &#8249;
                         </button>
@@ -368,7 +371,7 @@
                             type="button"
                             id="daily-next"
                             class="icon-button"
-                            aria-label="Next forecast days"
+                            aria-label="Next forecast days" data-i18n-aria-label="nextDay"
                         >
                             &#8250;
                         </button>
@@ -409,8 +412,8 @@
                 <div class="section-heading">
 
                     <div>
-                        <h2>Hourly forecast</h2>
-                        <p>Hourly weather for the selected day</p>
+                        <h2 data-i18n="hourlyForecast">Hourly forecast</h2>
+                        <p data-i18n="hourlyForecastDescription">Hourly weather for the selected day</p>
                     </div>
 
                 </div>
@@ -446,8 +449,8 @@
                 <div class="section-heading">
 
                     <div>
-                        <h2>Weather details</h2>
-                        <p>Weather details for the selected forecast day</p>
+                        <h2 data-i18n="weatherDetails">Weather details</h2>
+                        <p data-i18n="weatherDetailsDescription">Weather details for the selected forecast day</p>
                     </div>
 
                 </div>
@@ -458,7 +461,7 @@
 
                         <div class="detail-header">
                             <span class="detail-icon" aria-hidden="true">💨</span>
-                            <h3>Wind</h3>
+                            <h3 data-i18n="wind">Wind</h3>
                         </div>
 
                         <strong id="detail-wind">--</strong>
@@ -474,13 +477,13 @@
 
                         <div class="detail-header">
                             <span class="detail-icon" aria-hidden="true">💧</span>
-                            <h3>Humidity</h3>
+                            <h3 data-i18n="humidity">Humidity</h3>
                         </div>
 
                         <strong id="detail-humidity">--%</strong>
 
                         <span class="detail-description">
-                            Relative humidity
+                            <span data-i18n="relativeHumidity">Relative humidity</span>
                         </span>
 
                     </article>
@@ -490,13 +493,13 @@
 
                         <div class="detail-header">
                             <span class="detail-icon" aria-hidden="true">🌡</span>
-                            <h3>Pressure</h3>
+                            <h3 data-i18n="pressure">Pressure</h3>
                         </div>
 
                         <strong id="detail-pressure">--</strong>
 
                         <span class="detail-description">
-                            Atmospheric pressure
+                            <span data-i18n="atmosphericPressure">Atmospheric pressure</span>
                         </span>
 
                     </article>
@@ -506,13 +509,13 @@
 
                         <div class="detail-header">
                             <span class="detail-icon" aria-hidden="true">👁</span>
-                            <h3>Visibility</h3>
+                            <h3 data-i18n="visibility">Visibility</h3>
                         </div>
 
                         <strong id="detail-visibility">--</strong>
 
                         <span class="detail-description">
-                            Visibility distance
+                            <span data-i18n="visibilityDistance">Visibility distance</span>
                         </span>
 
                     </article>
@@ -522,7 +525,7 @@
 
                         <div class="detail-header">
                             <span class="detail-icon" aria-hidden="true">☀</span>
-                            <h3>UV index</h3>
+                            <h3 data-i18n="uvIndex">UV index</h3>
                         </div>
 
                         <strong id="detail-uv">--</strong>
@@ -538,13 +541,13 @@
 
                         <div class="detail-header">
                             <span class="detail-icon" aria-hidden="true">🌧</span>
-                            <h3>Precipitation</h3>
+                            <h3 data-i18n="precipitation">Precipitation</h3>
                         </div>
 
                         <strong id="detail-precipitation">--</strong>
 
                         <span class="detail-description">
-                            Precipitation amount
+                            <span data-i18n="precipitationAmount">Precipitation amount</span>
                         </span>
 
                     </article>
@@ -563,7 +566,7 @@
         <footer class="app-footer">
 
             <p>
-                Weather data provided by
+                <span data-i18n="weatherDataProvidedBy">Weather data provided by</span>
                 <a
                     href="https://www.weatherapi.com/"
                     target="_blank"
@@ -590,13 +593,13 @@
 
         <div class="settings-header">
 
-            <h2>Settings</h2>
+            <h2 data-i18n="settings">Settings</h2>
 
             <button
                 type="button"
                 id="close-settings"
                 class="icon-button"
-                aria-label="Close settings"
+                aria-label="Close settings" data-i18n-aria-label="closeSettings"
             >
                 &times;
             </button>
@@ -608,12 +611,12 @@
             <div class="setting-group">
 
                 <label for="temperature-unit-select">
-                    Temperature unit
+                    <span data-i18n="temperatureUnit">Temperature unit</span>
                 </label>
 
                 <select id="temperature-unit-select">
-                    <option value="c">Celsius (°C)</option>
-                    <option value="f">Fahrenheit (°F)</option>
+                    <option value="c" data-i18n="celsius">Celsius (°C)</option>
+                    <option value="f" data-i18n="fahrenheit">Fahrenheit (°F)</option>
                 </select>
 
             </div>
@@ -621,12 +624,12 @@
             <div class="setting-group">
 
                 <label for="wind-unit-select">
-                    Wind speed unit
+                    <span data-i18n="windSpeedUnit">Wind speed unit</span>
                 </label>
 
                 <select id="wind-unit-select">
-                    <option value="kph">Kilometres per hour (km/h)</option>
-                    <option value="mph">Miles per hour (mph)</option>
+                    <option value="kph" data-i18n="kilometersPerHour">Kilometres per hour (km/h)</option>
+                    <option value="mph" data-i18n="milesPerHour">Miles per hour (mph)</option>
                 </select>
 
             </div>
@@ -634,13 +637,13 @@
             <div class="setting-group">
 
                 <label for="theme-select">
-                    Theme
+                    <span data-i18n="theme">Theme</span>
                 </label>
 
                 <select id="theme-select">
-                    <option value="light">Light</option>
-                    <option value="dark">Dark</option>
-                    <option value="system">System default</option>
+                    <option value="light" data-i18n="lightTheme">Light</option>
+                    <option value="dark" data-i18n="darkTheme">Dark</option>
+                    <option value="system" data-i18n="systemTheme">System default</option>
                 </select>
 
             </div>
@@ -648,11 +651,13 @@
             <div class="setting-group">
 
                 <label for="language-select">
-                    Language
+                    <span data-i18n="language">Language</span>
                 </label>
 
                 <select id="language-select">
-                    <option value="en">English</option>
+                    <option value="en" data-i18n="languageEnglish">English</option>
+                    <option value="sr" data-i18n="languageSerbian">Srpski</option>
+                    <option value="hu" data-i18n="languageHungarian">Magyar</option>
                 </select>
 
             </div>

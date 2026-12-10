@@ -199,3 +199,29 @@ hr {
 .settings-header h2 {
     font-size: 1.3rem;
 }
+
+
+/* =========================
+   DARK THEME
+========================= */
+
+:root[data-theme="dark"] {
+
+    --color-primary: #8ab4f8;
+    --color-primary-hover: #aecbfa;
+
+    --color-background: #111827;
+    --color-surface: #1b2535;
+    --color-card-background: #243247;
+
+    --color-text: #e5eaf2;
+    --color-text-muted: #a8b3c4;
+
+    --color-border: #344256;
+    --color-card-border: #536277;
+    --color-focus: #f6c453;
+
+    --shadow-sm: 0 2px 6px rgba(0, 0, 0, 0.25);
+    --shadow-md: 0 4px 14px rgba(0, 0, 0, 0.3);
+    --shadow-lg: 0 8px 24px rgba(0, 0, 0, 0.4);
+}
