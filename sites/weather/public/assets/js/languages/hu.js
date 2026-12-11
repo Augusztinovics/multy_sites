@@ -97,5 +97,15 @@ window.weatherLanguages.hu = {
     relativeHumidity: 'Relatív páratartalom',
     atmosphericPressure: 'Légköri nyomás',
     visibilityDistance: 'Látótávolság',
-    precipitationAmount: 'Csapadék mennyisége'
+    precipitationAmount: 'Csapadék mennyisége',
+    loadingWeather: 'Időjárási adatok betöltése...',
+    weatherLoadError: 'Az időjárási adatok betöltése nem sikerült. Próbáld újra.',
+    weatherResponseIncomplete: 'Az időjárási válasz hiányos.',
+    hourlyForecastForDate: 'Óránkénti előrejelzés – {date}',
+    weatherDetailsForDate: 'Időjárási adatok erre a napra: {date}',
+    citySearchFailed: 'A városkeresés nem sikerült.',
+    browserGeolocationUnavailable: 'A böngésző helymeghatározása nem érhető el.',
+    ipLocationFailed: 'Az IP-alapú helymeghatározás nem sikerült.',
+    invalidIpLocation: 'Érvénytelen IP-helymeghatározási válasz.',
+    locationFallback: 'Nem sikerült meghatározni a tartózkodási helyedet. Az alapértelmezett hely betöltése...'
 };

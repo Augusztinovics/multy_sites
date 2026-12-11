@@ -97,5 +97,15 @@ window.weatherLanguages.sr = {
     relativeHumidity: 'Relativna vlažnost vazduha',
     atmosphericPressure: 'Atmosferski pritisak',
     visibilityDistance: 'Udaljenost vidljivosti',
-    precipitationAmount: 'Količina padavina'
+    precipitationAmount: 'Količina padavina',
+    loadingWeather: 'Učitavanje vremenske prognoze...',
+    weatherLoadError: 'Nije moguće učitati vremenske podatke. Pokušajte ponovo.',
+    weatherResponseIncomplete: 'Podaci o vremenu nisu potpuni.',
+    hourlyForecastForDate: 'Prognoza po satima za {date}',
+    weatherDetailsForDate: 'Vremenski detalji za {date}',
+    citySearchFailed: 'Pretraga gradova nije uspela.',
+    browserGeolocationUnavailable: 'Geolokacija u pregledaču nije dostupna.',
+    ipLocationFailed: 'Detekcija lokacije putem IP adrese nije uspela.',
+    invalidIpLocation: 'Neispravan odgovor za IP lokaciju.',
+    locationFallback: 'Nije moguće otkriti vašu lokaciju. Učitava se podrazumevana lokacija...'
 };

@@ -77,12 +77,19 @@ router.get('/weather/forecast', async (req, res) => {
 
     try {
 
+        const requestedLanguage = String(req.query.lang || 'en').toLowerCase()
+
+        const language = ['en', 'sr', 'hu'].includes(requestedLanguage)
+            ? requestedLanguage
+            : 'en'
+
         const params = new URLSearchParams({
             key: apiKey,
             q: location,
             days: '3',
             aqi: 'no',
-            alerts: 'yes'
+            alerts: 'yes',
+            lang: language
         })
 
         const response = await fetch(
@@ -173,7 +180,7 @@ router.get('/weather/alerts', async (req, res) => {
 // GET /api/weather/search
 router.get('/weather/search', async (req, res) => {
 
-     const apiKey = process.env.WEATHER_API_KEY
+    const apiKey = process.env.WEATHER_API_KEY
     const query = String(req.query.q || '').trim()
 
     if (!apiKey) {

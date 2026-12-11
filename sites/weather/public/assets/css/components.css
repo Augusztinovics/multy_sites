@@ -1386,3 +1386,94 @@
 :root[data-theme="dark"] .alert-card #alert-severity {
     color: var(--alert-color);
 }
+
+
+/* =========================
+   SECTION NAVIGATION
+========================= */
+
+.section-navigation {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+
+    width: 100%;
+    background: var(--color-background);
+    border-bottom: 1px solid var(--color-border);
+
+    box-shadow: 0 2px 6px rgba(11, 14, 19, 0.06);
+}
+
+.section-navigation-inner {
+    max-width: var(--container-width);
+    margin: 0 auto;
+    padding: 0 var(--spacing-sm);
+
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+
+    overflow-x: auto;
+    scrollbar-width: none;
+}
+
+.section-navigation-inner::-webkit-scrollbar {
+    display: none;
+}
+
+.section-nav-link {
+    flex: 0 0 auto;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    min-height: 46px;
+    padding: 0.65rem 1rem;
+
+    color: var(--color-text-muted);
+    text-decoration: none;
+    font-size: var(--font-size-small);
+    font-weight: 600;
+
+    border-bottom: 3px solid transparent;
+
+    transition:
+        color 0.2s ease,
+        border-color 0.2s ease,
+        background-color 0.2s ease;
+}
+
+.section-nav-link:hover {
+    color: var(--color-primary);
+}
+
+.section-nav-link.active {
+    color: var(--color-primary);
+    border-bottom-color: var(--color-primary);
+}
+
+/* Keep section headings visible after navigation. */
+
+#current-section,
+#forecast-section,
+#hourly-section,
+#details-section {
+    scroll-margin-top: 65px;
+}
+
+/* Keyboard accessibility */
+
+.section-nav-link:focus-visible {
+    outline: 2px solid var(--color-focus);
+    outline-offset: -3px;
+    border-radius: 4px;
+}
+
+/* Respect reduced-motion preferences. */
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+}

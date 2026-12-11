@@ -107,6 +107,33 @@
 
         </header>
 
+        <!-- =========================
+            SECTION NAVIGATION
+        ========================== -->
+
+        <nav class="section-navigation" aria-label="Weather sections">
+
+            <div class="section-navigation-inner">
+
+                <a href="#current-section" class="section-nav-link active" data-section="current-section" data-i18n="currentWeather">
+                    Current
+                </a>
+
+                <a href="#forecast-section" class="section-nav-link" data-section="forecast-section" data-i18n="threeDayForecast">
+                    Forecast
+                </a>
+
+                <a href="#hourly-section" class="section-nav-link" data-section="hourly-section" data-i18n="hourlyForecast">
+                    Hourly
+                </a>
+
+                <a href="#details-section" class="section-nav-link" data-section="details-section" data-i18n="weatherDetails">
+                    Details
+                </a>
+
+            </div>
+
+        </nav>
 
         <!-- =========================
              MAIN CONTENT
@@ -265,7 +292,7 @@
                  CURRENT WEATHER
             ========================== -->
 
-            <section class="current-weather-section">
+            <section id="current-section" class="current-weather-section">
 
                 <div class="current-weather-card">
 
@@ -347,7 +374,7 @@
                  THREE-DAY FORECAST
             ========================== -->
 
-            <section class="weather-section daily-section">
+            <section id="forecast-section" class="weather-section daily-section">
 
                 <div class="section-heading">
 
@@ -407,7 +434,7 @@
                  HOURLY FORECAST
             ========================== -->
 
-            <section class="weather-section hourly-section">
+            <section id="hourly-section" class="weather-section hourly-section">
 
                 <div class="section-heading">
 
@@ -444,7 +471,7 @@
                  WEATHER DETAILS
             ========================== -->
 
-            <section class="weather-section details-section">
+            <section id="details-section" class="weather-section details-section">
 
                 <div class="section-heading">
 

@@ -16,7 +16,6 @@ const DEFAULT_SETTINGS = {
 
 let settings = { ...DEFAULT_SETTINGS }
 
-
 // =========================
 // DOM ELEMENTS
 // =========================
@@ -70,7 +69,6 @@ const elements = {
     language: document.getElementById('language-select'),
 }
 
-
 // =========================
 // HELPERS
 // =========================
@@ -80,18 +78,16 @@ function showMessage(message) {
     elements.appMessage.hidden = false
 }
 
-
 function hideMessage() {
     elements.appMessage.textContent = ''
     elements.appMessage.hidden = true
 }
 
-
 function formatLocalDate(dateTimeString) {
     const datePart = String(dateTimeString).split(' ')[0]
     const date = new Date(`${datePart}T12:00:00`)
 
-    return date.toLocaleDateString(undefined, {
+    return date.toLocaleDateString(window.getWeatherLocale(), {
         weekday: 'long',
         day: 'numeric',
         month: 'long',
@@ -99,16 +95,14 @@ function formatLocalDate(dateTimeString) {
     })
 }
 
-
 function formatLocalDateTime(dateTimeString) {
     const date = new Date(String(dateTimeString).replace(' ', 'T'))
 
-    return date.toLocaleString(undefined, {
+    return date.toLocaleString(window.getWeatherLocale(), {
         dateStyle: 'short',
         timeStyle: 'short'
     })
 }
-
 
 function formatHour(dateTimeString) {
     const timePart = String(dateTimeString).split(' ')[1] || ''
@@ -120,34 +114,31 @@ function formatHour(dateTimeString) {
 
     const date = new Date(2000, 0, 1, hours, minutes)
 
-    return date.toLocaleTimeString(undefined, {
+    return date.toLocaleTimeString(window.getWeatherLocale(), {
         hour: '2-digit',
         minute: '2-digit'
     })
 }
 
-
 function formatForecastDay(dateString, index) {
-    if (index === 0) return 'Today'
-    if (index === 1) return 'Tomorrow'
+    if (index === 0) return window.t('today')
+    if (index === 1) return window.t('tomorrow')
 
     const date = new Date(`${dateString}T12:00:00`)
 
-    return date.toLocaleDateString(undefined, {
+    return date.toLocaleDateString(window.getWeatherLocale(), {
         weekday: 'long'
     })
 }
 
-
 function getUvDescription(value) {
-    if (value <= 2) return 'Low'
-    if (value <= 5) return 'Moderate'
-    if (value <= 7) return 'High'
-    if (value <= 10) return 'Very high'
+    if (value <= 2) return window.t('uvLow')
+    if (value <= 5) return window.t('uvModerate')
+    if (value <= 7) return window.t('uvHigh')
+    if (value <= 10) return window.t('uvVeryHigh')
 
-    return 'Extreme'
+    return window.t('uvExtreme')
 }
-
 
 function escapeHtml(value) {
     return String(value ?? '').replace(/[&<>"']/g, character => ({
@@ -185,23 +176,147 @@ function formatWindSpeed(windKph, windMph) {
     return `${Math.round(windKph)} km/h`
 }
 
+function toSerbianLatin(text) {
+    const cyrillic = {
+        'А': 'A', 'Б': 'B', 'В': 'V', 'Г': 'G', 'Д': 'D',
+        'Ђ': 'Đ', 'Е': 'E', 'Ж': 'Ž', 'З': 'Z', 'И': 'I',
+        'Ј': 'J', 'К': 'K', 'Л': 'L', 'Љ': 'Lj', 'М': 'M',
+        'Н': 'N', 'Њ': 'Nj', 'О': 'O', 'П': 'P', 'Р': 'R',
+        'С': 'S', 'Т': 'T', 'Ћ': 'Ć', 'У': 'U', 'Ф': 'F',
+        'Х': 'H', 'Ц': 'C', 'Ч': 'Č', 'Џ': 'Dž', 'Ш': 'Š',
+
+        'а': 'a', 'б': 'b', 'в': 'v', 'г': 'g', 'д': 'd',
+        'ђ': 'đ', 'е': 'e', 'ж': 'ž', 'з': 'z', 'и': 'i',
+        'ј': 'j', 'к': 'k', 'л': 'l', 'љ': 'lj', 'м': 'm',
+        'н': 'n', 'њ': 'nj', 'о': 'o', 'п': 'p', 'р': 'r',
+        'с': 's', 'т': 't', 'ћ': 'ć', 'у': 'u', 'ф': 'f',
+        'х': 'h', 'ц': 'c', 'ч': 'č', 'џ': 'dž', 'ш': 'š'
+    };
+
+    return String(text).replace(/[А-Яа-яЂђЈјЉљЊњЋћЏџ]/g, char => {
+        return cyrillic[char] || char;
+    });
+}
+
+function formatCondition(text) {
+    return settings.language === 'sr'
+        ? toSerbianLatin(text)
+        : text;
+}
+
+
+const WEATHER_CACHE_TTL = 15 * 60 * 1000; // 15 minutes
+const WEATHER_CACHE_MAX_AGE = 24 * 60 * 60 * 1000; // 24 hours
+const WEATHER_CACHE_PREFIX = 'weatherCache:'
+const WEATHER_CACHE_LIMIT = 12
+
+
+function getWeatherCacheKey(location) {
+    return WEATHER_CACHE_PREFIX +
+        settings.language + ':' +
+        encodeURIComponent(String(location).trim().toLowerCase())
+}
+
+
+function getCachedWeather(location) {
+    const key = getWeatherCacheKey(location)
+
+    try {
+        const cached = JSON.parse(localStorage.getItem(key))
+
+        if (!cached || !cached.data || !cached.timestamp) {
+            return null
+        }
+
+        const age = Date.now() - cached.timestamp
+
+        if (age > WEATHER_CACHE_MAX_AGE) {
+            localStorage.removeItem(key)
+            return null
+        }
+
+        return {
+            data: cached.data,
+            age,
+            fresh: age < WEATHER_CACHE_TTL
+        }
+
+    } catch (error) {
+        return null
+    }
+}
+
+
+function saveWeatherCache(location, data) {
+    const key = getWeatherCacheKey(location)
+
+    try {
+        localStorage.setItem(key, JSON.stringify({
+            timestamp: Date.now(),
+            data
+        }))
+
+        // Keep the cache limited to the most recently used 12 entries.
+        const cacheKeys = Object.keys(localStorage)
+            .filter(key => key.startsWith(WEATHER_CACHE_PREFIX))
+            .map(key => ({
+                key,
+                timestamp: JSON.parse(localStorage.getItem(key))?.timestamp || 0
+            }))
+            .sort((a, b) => b.timestamp - a.timestamp)
+
+        cacheKeys.slice(WEATHER_CACHE_LIMIT).forEach(item => {
+            localStorage.removeItem(item.key)
+        })
+
+    } catch (error) {
+        console.warn('Unable to save weather cache:', error)
+    }
+}
+
 
 // =========================
 // LOAD WEATHER DATA
 // =========================
 
+
 async function loadWeather(location = DEFAULT_LOCATION, saveSelection = false) {
-    showMessage('Loading weather data...')
+
+    const cached = getCachedWeather(location)
+
+    // Display cached data immediately.
+    if (cached) {
+        updateDashboard(cached.data)
+
+        if (saveSelection) {
+            localStorage.setItem('weatherLocation', location)
+        }
+
+        hideMessage()
+
+        // Fresh cache: no API request needed.
+        if (cached.fresh) {
+            console.log('Weather loaded from fresh cache.')
+            return true
+        }
+
+        console.log('Weather cache expired. Updating data...')
+    } else {
+        showMessage(window.t('loadingWeather'))
+    }
 
     try {
-        const response = await fetch(
-            `/api/weather/forecast?q=${encodeURIComponent(location)}`
-        )
+        const params = new URLSearchParams({
+            q: location,
+            lang: settings.language
+        })
+
+        const response = await fetch(`/api/weather/forecast?${params}`)
 
         const data = await response.json()
 
         if (!response.ok) {
-            throw new Error(data.error || 'Unable to load weather data')
+            throw new Error(window.t('weatherLoadError'))
         }
 
         if (
@@ -210,21 +325,37 @@ async function loadWeather(location = DEFAULT_LOCATION, saveSelection = false) {
             !Array.isArray(data.forecast?.forecastday) ||
             data.forecast.forecastday.length === 0
         ) {
-            throw new Error('The weather response is incomplete.')
+            throw new Error(window.t('weatherResponseIncomplete'))
         }
 
+        // Save the fresh response.
+        saveWeatherCache(location, data)
+
         updateDashboard(data)
+
         if (saveSelection) {
             localStorage.setItem('weatherLocation', location)
         }
+
         hideMessage()
+        return true
 
     } catch (error) {
         console.error('Weather loading error:', error)
 
+        if (cached) {
+            // Keep displaying cached data if the request fails.
+            showMessage(window.t('weatherLoadError'))
+            return true
+        }
+
         showMessage(
-            error.message || 'Something went wrong while loading weather data.'
+            error.message === window.t('weatherResponseIncomplete')
+                ? error.message
+                : window.t('weatherLoadError')
         )
+
+        return false
     }
 }
 
@@ -253,14 +384,13 @@ function updateDashboard(data) {
     setText(elements.locationDate, formatLocalDate(location.localtime))
 
     // Current weather card always represents live current conditions.
-    // The °C unit is already present in the HTML.
 
     setText(
         elements.currentTemperature,
         formatTemperature(current.temp_c, current.temp_f)
     )
 
-    setText(elements.currentCondition, current.condition.text)
+    setText(elements.currentCondition, formatCondition( current.condition.text));
 
     setText(
         elements.feelsLike,
@@ -268,7 +398,7 @@ function updateDashboard(data) {
     )
 
     elements.currentWeatherImage.src = `https:${current.condition.icon}`
-    elements.currentWeatherImage.alt = current.condition.text
+    elements.currentWeatherImage.alt = formatCondition(current.condition.text)
     elements.currentWeatherImage.hidden = false
     elements.currentWeatherPlaceholder.hidden = true
 
@@ -281,6 +411,7 @@ function updateDashboard(data) {
         elements.todayLow,
         formatTemperature(today.mintemp_c, today.mintemp_f)
     )
+
     setText(elements.lastUpdated, formatLocalDateTime(current.last_updated))
 
     updateDailyForecast(data.forecast.forecastday)
@@ -291,10 +422,10 @@ function updateDashboard(data) {
     updateSelectedDayForecast()
 
     updateDailyNavigation()
+
     // Display weather alerts, if available.
     window.updateWeatherAlerts(data.alerts?.alert || [])
 }
-
 
 // =========================
 // THREE-DAY FORECAST
@@ -321,11 +452,11 @@ function updateDailyForecast(forecastDays) {
             <img
                 class="daily-icon"
                 src="https:${escapeHtml(day.condition.icon)}"
-                alt="${escapeHtml(day.condition.text)}"
+                alt="${escapeHtml(formatCondition(day.condition.text))}"
             >
 
             <p class="daily-condition">
-                ${escapeHtml(day.condition.text)}
+                ${escapeHtml(formatCondition(day.condition.text))}
             </p>
 
             <div class="daily-temperatures">
@@ -339,7 +470,7 @@ function updateDailyForecast(forecastDays) {
             </div>
 
             <p class="daily-average">
-                Average: ${formatTemperature(day.avgtemp_c, day.avgtemp_f)}
+                ${window.t('average')}: ${formatTemperature(day.avgtemp_c, day.avgtemp_f)}
             </p>
 
             <p class="daily-rain">
@@ -364,7 +495,6 @@ function updateDailyForecast(forecastDays) {
     updateDailyCardSelection()
 }
 
-
 function updateDailyCardSelection() {
     document.querySelectorAll('.daily-card').forEach(card => {
         const index = Number(card.dataset.index)
@@ -375,7 +505,6 @@ function updateDailyCardSelection() {
         card.setAttribute('aria-pressed', String(selected))
     })
 }
-
 
 function selectForecastDay(index) {
     if (!weatherData) return
@@ -389,7 +518,6 @@ function selectForecastDay(index) {
     updateSelectedDayForecast()
     updateDailyCardSelection()
 }
-
 
 // =========================
 // SELECTED DAY: HOURLY + DETAILS
@@ -416,10 +544,16 @@ function updateSelectedDayForecast() {
         '.details-section .section-heading p'
     )
 
-    setText(hourlyDescription, `Hourly forecast for ${selectedDate}`)
-    setText(detailsDescription, `Weather details for ${selectedDate}`)
-}
+    setText(
+        hourlyDescription,
+        window.t('hourlyForecastForDate', { date: selectedDate })
+    )
 
+    setText(
+        detailsDescription,
+        window.t('weatherDetailsForDate', { date: selectedDate })
+    )
+}
 
 function updateHourlyForecast(forecast, dayIndex) {
     const hourlyContainer = elements.hourlyForecast
@@ -439,7 +573,7 @@ function updateHourlyForecast(forecast, dayIndex) {
     if (hourlyData.length === 0) {
         const emptyMessage = document.createElement('p')
         emptyMessage.className = 'hourly-empty'
-        emptyMessage.textContent = 'No hourly forecast is available.'
+        emptyMessage.textContent = window.t('noHourlyData')
 
         hourlyContainer.appendChild(emptyMessage)
         return
@@ -460,7 +594,7 @@ function updateHourlyForecast(forecast, dayIndex) {
                     src="https:${escapeHtml(hour.condition.icon)}"
                     alt=""
                 >
-                <span>${escapeHtml(hour.condition.text)}</span>
+                <span>${escapeHtml(formatCondition(hour.condition.text))}</span>
             </div>
 
             <strong class="hourly-temperature">
@@ -476,7 +610,6 @@ function updateHourlyForecast(forecast, dayIndex) {
     })
 }
 
-
 function updateWeatherDetails(day) {
     // Daily forecast provides summary values, not live measurements.
 
@@ -484,7 +617,8 @@ function updateWeatherDetails(day) {
         elements.wind,
         formatWindSpeed(day.maxwind_kph, day.maxwind_mph)
     )
-    setText(elements.windDirection, 'Maximum wind')
+
+    setText(elements.windDirection, window.t('maximumWind'))
     setText(elements.humidity, `${Math.round(day.avghumidity)}%`)
     setText(elements.pressure, '—')
     setText(elements.visibility, '—')
@@ -492,7 +626,6 @@ function updateWeatherDetails(day) {
     setText(elements.uvDescription, getUvDescription(day.uv))
     setText(elements.precipitation, `${day.totalprecip_mm} mm`)
 }
-
 
 // =========================
 // DAILY FORECAST NAVIGATION
@@ -520,7 +653,6 @@ function updateDailyNavigation() {
 
     updateDailyCardSelection()
 }
-
 
 function navigateDailyForecast(direction) {
     if (!weatherData) return
@@ -552,14 +684,129 @@ function navigateDailyForecast(direction) {
     })
 }
 
-// =========================
-// CITY SEARCH
-// =========================
+
+
+ // =========================
+ // CITY SEARCH
+ // =========================
 
 let searchTimeout = null
+let citySearchRequestId = 0
+
+const SAVED_CITIES_KEY = 'weatherSavedCities'
+const SAVED_CITIES_LIMIT = 20
 
 
-async function searchCities(query) {
+// =========================
+// SAVED CITIES
+// =========================
+
+function getSavedCities() {
+    try {
+        const cities = JSON.parse(
+            localStorage.getItem(SAVED_CITIES_KEY)
+        )
+
+        return Array.isArray(cities) ? cities : []
+
+    } catch (error) {
+        return []
+    }
+}
+
+
+function saveSelectedCity(city) {
+    if (
+        !city ||
+        !city.name ||
+        !Number.isFinite(Number(city.lat)) ||
+        !Number.isFinite(Number(city.lon))
+    ) {
+        return
+    }
+
+    const savedCities = getSavedCities()
+
+    // Remove an existing entry for the same location.
+    const filteredCities = savedCities.filter(saved => {
+        return !(
+            Number(saved.lat) === Number(city.lat) &&
+            Number(saved.lon) === Number(city.lon)
+        )
+    })
+
+    // Add the newly selected city at the beginning.
+    filteredCities.unshift(city)
+
+    // Keep only the 20 most recently selected cities.
+    const updatedCities = filteredCities.slice(0, SAVED_CITIES_LIMIT)
+
+    try {
+        localStorage.setItem(
+            SAVED_CITIES_KEY,
+            JSON.stringify(updatedCities)
+        )
+    } catch (error) {
+        console.warn('Unable to save selected city:', error)
+    }
+}
+
+
+// =========================
+// SEARCH SAVED CITIES
+// =========================
+
+function findSavedCities(query) {
+    const normalizedQuery = query
+        .trim()
+        .toLowerCase()
+
+    const savedCities = getSavedCities()
+
+    const cityMatches = []
+    const locationMatches = []
+
+    savedCities.forEach(city => {
+        const name = String(city.name || '').toLowerCase()
+        const region = String(city.region || '').toLowerCase()
+        const country = String(city.country || '').toLowerCase()
+
+        // Give city-name matches priority.
+        if (name.startsWith(normalizedQuery)) {
+            cityMatches.push(city)
+        } else if (
+            region.startsWith(normalizedQuery) ||
+            country.startsWith(normalizedQuery)
+        ) {
+            locationMatches.push(city)
+        }
+    })
+
+    return [...cityMatches, ...locationMatches]
+}
+
+
+function showRecentCities() {
+    const savedCities = getSavedCities()
+
+    // Show the five most recently selected cities.
+    const recentCities = savedCities.slice(0, 5)
+
+    if (recentCities.length > 0) {
+        displaySearchResults(recentCities)
+    } else {
+        elements.searchResults.innerHTML = ''
+        elements.searchResults.hidden = true
+    }
+}
+
+
+
+// =========================
+// SEARCH API
+// =========================
+
+async function searchCities(query, requestId) {
     try {
         const response = await fetch(
             `/api/weather/search?q=${encodeURIComponent(query)}`
@@ -568,7 +815,16 @@ async function searchCities(query) {
         const cities = await response.json()
 
         if (!response.ok) {
-            throw new Error(cities.error || 'City search failed.')
+            throw new Error(cities.error || window.t('citySearchFailed'))
+        }
+
+        if (!Array.isArray(cities)) {
+            throw new Error(window.t('citySearchFailed'))
+        }
+
+        // Ignore results from an older search.
+        if (requestId !== citySearchRequestId) {
+            return
         }
 
         displaySearchResults(cities)
@@ -576,11 +832,17 @@ async function searchCities(query) {
     } catch (error) {
         console.error('City search error:', error)
 
-        elements.searchResults.innerHTML = ''
-        elements.searchResults.hidden = true
+        if (requestId === citySearchRequestId) {
+            elements.searchResults.innerHTML = ''
+            elements.searchResults.hidden = true
+        }
     }
 }
 
+
+// =========================
+// DISPLAY SEARCH RESULTS
+// =========================
 
 function displaySearchResults(cities) {
     const container = elements.searchResults
@@ -621,7 +883,17 @@ function displaySearchResults(cities) {
 }
 
 
+// =========================
+// SELECT CITY
+// =========================
+
 function selectSearchResult(city) {
+    clearTimeout(searchTimeout)
+    citySearchRequestId++
+
+    // Remember every city selected by the user.
+    saveSelectedCity(city)
+
     const location = `${city.lat},${city.lon}`
 
     elements.citySearch.value = ''
@@ -632,10 +904,16 @@ function selectSearchResult(city) {
 }
 
 
+// =========================
+// SEARCH INPUT
+// =========================
+
 function handleSearchInput() {
     const query = elements.citySearch.value.trim()
 
     clearTimeout(searchTimeout)
+
+    const requestId = ++citySearchRequestId
 
     if (query.length < 2) {
         elements.searchResults.innerHTML = ''
@@ -643,13 +921,32 @@ function handleSearchInput() {
         return
     }
 
+    // First, search previously selected cities.
+    const savedMatches = findSavedCities(query)
+
+    if (savedMatches.length > 0) {
+        displaySearchResults(savedMatches)
+        return
+    }
+
+    // No saved matches: search WeatherAPI.
+    elements.searchResults.innerHTML = ''
+    elements.searchResults.hidden = true
+
     searchTimeout = setTimeout(() => {
-        searchCities(query)
+        searchCities(query, requestId)
     }, 350)
 }
 
 
+// =========================
+// CLEAR SEARCH
+// =========================
+
 function clearCitySearch() {
+    clearTimeout(searchTimeout)
+    citySearchRequestId++
+
     elements.citySearch.value = ''
     elements.searchResults.innerHTML = ''
     elements.searchResults.hidden = true
@@ -657,6 +954,9 @@ function clearCitySearch() {
     elements.citySearch.focus()
 }
 
+// =========================
+// INITIALIZE SEARCH
+// =========================
 
 function initCitySearch() {
     elements.searchForm.addEventListener('submit', event => {
@@ -671,6 +971,12 @@ function initCitySearch() {
         }
     })
 
+    elements.citySearch.addEventListener('focus', () => {
+        if (!elements.citySearch.value.trim()) {
+            showRecentCities()
+        }
+    })
+
     elements.citySearch.addEventListener('input', handleSearchInput)
 
     elements.citySearch.addEventListener('keydown', event => {
@@ -682,9 +988,7 @@ function initCitySearch() {
     elements.clearSearch.addEventListener('click', clearCitySearch)
 
     document.addEventListener('click', event => {
-        if (
-            !elements.searchForm.contains(event.target)
-        ) {
+        if (!elements.searchForm.contains(event.target)) {
             elements.searchResults.hidden = true
         }
     })
@@ -698,24 +1002,23 @@ async function detectLocationByIP() {
     const response = await fetch('/api/weather/detect')
 
     if (!response.ok) {
-        throw new Error('IP location detection failed')
+        throw new Error(window.t('ipLocationFailed'))
     }
 
     const data = await response.json()
 
     if (!data.location?.lat || !data.location?.lon) {
-        throw new Error('Invalid IP location response')
+        throw new Error(window.t('invalidIpLocation'))
     }
 
     return `${data.location.lat},${data.location.lon}`
 }
 
-
 function detectLocationByBrowser() {
     return new Promise((resolve, reject) => {
 
         if (!navigator.geolocation) {
-            reject(new Error('Browser geolocation is unavailable'))
+            reject(new Error(window.t('browserGeolocationUnavailable')))
             return
         }
 
@@ -735,9 +1038,8 @@ function detectLocationByBrowser() {
     })
 }
 
-
 async function detectUserLocation() {
-    showMessage('Detecting your location...')
+    showMessage(window.t('locationDetecting'))
 
     try {
         let location
@@ -755,7 +1057,7 @@ async function detectUserLocation() {
     } catch (error) {
         console.warn('Location detection failed:', error.message)
 
-        showMessage('Unable to detect your location. Loading default location...')
+        showMessage(window.t('locationFallback'))
 
         await loadWeather(DEFAULT_LOCATION, false)
     }
@@ -797,13 +1099,13 @@ function loadSettings() {
     elements.temperatureUnit.value = settings.temperatureUnit
     elements.windUnit.value = settings.windUnit
     elements.theme.value = settings.theme
-
-    console.log(settings.language);
     elements.language.value = settings.language
 }
 
+async function saveSettings() {
+    const previousLanguage = settings.language
+    const previousDayIndex = selectedDayIndex
 
-function saveSettings() {
     settings = {
         temperatureUnit: elements.temperatureUnit.value,
         windUnit: elements.windUnit.value,
@@ -813,17 +1115,38 @@ function saveSettings() {
 
     localStorage.setItem('weatherSettings', JSON.stringify(settings))
     applyTheme()
-    if (weatherData) {
-        const previousDayIndex = selectedDayIndex
 
-        updateDashboard(weatherData)
-        selectForecastDay(previousDayIndex)
+    document.documentElement.lang = window.getWeatherLocale()
+    window.applyTranslations()
+
+    if (!weatherData) return
+
+    if (previousLanguage !== settings.language) {
+        // Refresh the same coordinates so WeatherAPI returns translated
+        // condition descriptions without changing the selected location.
+        const location = `${weatherData.location.lat},${weatherData.location.lon}`
+        const loaded = await loadWeather(location, false)
+
+        if (loaded) {
+            selectForecastDay(Math.min(
+                previousDayIndex,
+                weatherData.forecast.forecastday.length - 1
+            ))
+        }
+
+        return
     }
+
+    // Unit or theme changes do not require another API request.
+    updateDashboard(weatherData)
+
+    selectForecastDay(Math.min(
+        previousDayIndex,
+        weatherData.forecast.forecastday.length - 1
+    ))
 }
 
-
 function applyTheme() {
-
     let theme = settings.theme
 
     if (theme === 'system') {
@@ -835,15 +1158,14 @@ function applyTheme() {
     document.documentElement.dataset.theme = theme
 }
 
-
-
-
 function initSettings() {
-
     loadSettings()
     applyTheme()
 
-    // Follow operating system theme changes
+    document.documentElement.lang = window.getWeatherLocale()
+    window.applyTranslations()
+
+    // Follow operating system theme changes.
     const systemTheme = window.matchMedia('(prefers-color-scheme: dark)')
 
     systemTheme.addEventListener('change', () => {
@@ -873,6 +1195,74 @@ function initSettings() {
 }
 
 
+// =========================
+// SECTION NAVIGATION
+// =========================
+
+function initSectionNavigation() {
+    const links = document.querySelectorAll('.section-nav-link')
+
+    const sections = Array.from(links)
+        .map(link => document.getElementById(link.dataset.section))
+        .filter(Boolean)
+
+    if (!links.length || !sections.length) {
+        return
+    }
+
+    // Smooth scrolling when clicking navigation links.
+    links.forEach(link => {
+        link.addEventListener('click', event => {
+            event.preventDefault()
+
+            const target = document.getElementById(
+                link.dataset.section
+            )
+
+            if (!target) {
+                return
+            }
+
+            target.scrollIntoView({
+                behavior: window.matchMedia(
+                    '(prefers-reduced-motion: reduce)'
+                ).matches ? 'auto' : 'smooth',
+                block: 'start'
+            })
+        })
+    })
+
+    // Highlight the section currently visible on screen.
+    const observer = new IntersectionObserver(entries => {
+        const visibleSections = entries
+            .filter(entry => entry.isIntersecting)
+            .sort((a, b) => b.intersectionRatio - a.intersectionRatio)
+
+        if (visibleSections.length === 0) {
+            return
+        }
+
+        const activeId = visibleSections[0].target.id
+
+        links.forEach(link => {
+            const isActive = link.dataset.section === activeId
+
+            link.classList.toggle('active', isActive)
+
+            if (isActive) {
+                link.setAttribute('aria-current', 'location')
+            } else {
+                link.removeAttribute('aria-current')
+            }
+        })
+    }, {
+        rootMargin: '-15% 0px -70% 0px',
+        threshold: [0, 0.1, 0.25, 0.5]
+    })
+
+    sections.forEach(section => observer.observe(section))
+}
+
 
 // =========================
 // INITIALIZATION
@@ -880,6 +1270,7 @@ function initSettings() {
 
 function init() {
     initSettings()
+    initSectionNavigation()
     setText(elements.currentYear, new Date().getFullYear())
 
     elements.dailyPrevious.addEventListener('click', () => {
@@ -908,6 +1299,5 @@ function init() {
         detectUserLocation()
     })
 }
-
 
 init()

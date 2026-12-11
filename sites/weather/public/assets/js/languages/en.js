@@ -97,5 +97,15 @@ window.weatherLanguages.en = {
     relativeHumidity: 'Relative humidity',
     atmosphericPressure: 'Atmospheric pressure',
     visibilityDistance: 'Visibility distance',
-    precipitationAmount: 'Precipitation amount'
+    precipitationAmount: 'Precipitation amount',
+    loadingWeather: 'Loading weather data...',
+    weatherLoadError: 'Unable to load weather data. Please try again.',
+    weatherResponseIncomplete: 'The weather response is incomplete.',
+    hourlyForecastForDate: 'Hourly forecast for {date}',
+    weatherDetailsForDate: 'Weather details for {date}',
+    citySearchFailed: 'City search failed.',
+    browserGeolocationUnavailable: 'Browser geolocation is unavailable.',
+    ipLocationFailed: 'IP location detection failed.',
+    invalidIpLocation: 'Invalid IP location response.',
+    locationFallback: 'Unable to detect your location. Loading the default location...'
 };
