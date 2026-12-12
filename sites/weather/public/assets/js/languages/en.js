@@ -80,9 +80,6 @@ window.weatherLanguages.en = {
     darkTheme: 'Dark',
     systemTheme: 'System default',
     language: 'Language',
-    languageEnglish: 'English',
-    languageSerbian: 'Serbian',
-    languageHungarian: 'Hungarian',
 
     // Footer
     weatherDataProvidedBy: 'Weather data provided by',
@@ -107,5 +104,18 @@ window.weatherLanguages.en = {
     browserGeolocationUnavailable: 'Browser geolocation is unavailable.',
     ipLocationFailed: 'IP location detection failed.',
     invalidIpLocation: 'Invalid IP location response.',
-    locationFallback: 'Unable to detect your location. Loading the default location...'
+    locationFallback: 'Unable to detect your location. Loading the default location...',
+    map: 'Map',
+    mapDescription: 'Explore weather around your selected location',
+    mapLayer: 'Weather layer',
+    mapLayerNone: 'None',
+    mapLayerPrecipitation: 'Precipitation',
+    mapLayerTemperature: 'Temperature',
+    mapLayerPressure: 'Pressure',
+    mapLayerWind: 'Wind speed',
+    weatherDisclaimer: 'Weather information is provided for general informational purposes only. Forecasts and conditions may not always be accurate. Do not rely on this information for safety-critical decisions or emergencies. Always consult official meteorological services and relevant authorities.',
+    navCurrent: 'Current',
+    navForecast: 'Forecast',
+    navHourly: 'Hourly',
+    navDetails: 'Details',
 };

@@ -17,6 +17,19 @@ const DEFAULT_SETTINGS = {
 let settings = { ...DEFAULT_SETTINGS }
 
 // =========================
+// WEATHER MAP
+// =========================
+
+let weatherMap = null
+let weatherMapMarker = null
+let weatherMapOverlay = null
+
+let weatherMapTime = null
+let weatherMapStartTime = null
+let weatherMapEndTime = null
+let weatherMapPlayInterval = null
+
+// =========================
 // DOM ELEMENTS
 // =========================
 
@@ -213,7 +226,7 @@ const WEATHER_CACHE_LIMIT = 12
 
 function getWeatherCacheKey(location) {
     return WEATHER_CACHE_PREFIX +
-        settings.language + ':' +
+        window.getWeatherLanguage() + ':' +
         encodeURIComponent(String(location).trim().toLowerCase())
 }
 
@@ -308,7 +321,7 @@ async function loadWeather(location = DEFAULT_LOCATION, saveSelection = false) {
     try {
         const params = new URLSearchParams({
             q: location,
-            lang: settings.language
+            lang: window.getWeatherLanguage()
         })
 
         const response = await fetch(`/api/weather/forecast?${params}`)
@@ -319,6 +332,7 @@ async function loadWeather(location = DEFAULT_LOCATION, saveSelection = false) {
             throw new Error(window.t('weatherLoadError'))
         }
 
+        console.log(data);
         if (
             !data.location ||
             !data.current ||
@@ -361,12 +375,319 @@ async function loadWeather(location = DEFAULT_LOCATION, saveSelection = false) {
 
 
 // =========================
+// WEATHER MAP
+// =========================
+
+function initWeatherMap() {
+    const mapElement = document.getElementById('weather-map')
+
+    if (!mapElement || typeof L === 'undefined') {
+        console.warn('Leaflet or map container is unavailable.')
+        return
+    }
+
+    // Prevent initializing the map more than once.
+    if (weatherMap) {
+        return
+    }
+
+    // Create the map.
+    weatherMap = L.map('weather-map', {
+        zoomControl: true,
+        scrollWheelZoom: false
+    }).setView([46.1, 19.6667], 10)
+
+    // Add OpenStreetMap tiles.
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+        maxZoom: 19
+    }).addTo(weatherMap)
+
+    initWeatherMapTimeline()
+    const layerSelect = document.getElementById('weather-map-layer')
+
+    if (layerSelect) {
+        layerSelect.addEventListener('change', () => {
+            updateWeatherMapOverlay(layerSelect.value)
+        })
+
+        // Start with precipitation.
+        layerSelect.value = 'precip'
+        updateWeatherMapOverlay('precip')
+    }
+
+    setTimeout(() => {
+        weatherMap.invalidateSize()
+    }, 100)
+}
+
+
+// Update map position when the selected city changes.
+function updateWeatherMap(location) {
+    if (!weatherMap || !location) {
+        return
+    }
+
+    const latitude = Number(location.lat)
+    const longitude = Number(location.lon)
+
+    if (
+        !Number.isFinite(latitude) ||
+        !Number.isFinite(longitude)
+    ) {
+        return
+    }
+
+    const coordinates = [latitude, longitude]
+
+    // Move the map to the selected city.
+    weatherMap.setView(coordinates, 10)
+
+    // Update existing marker or create a new one.
+    if (weatherMapMarker) {
+        weatherMapMarker.setLatLng(coordinates)
+    } else {
+        weatherMapMarker = L.marker(coordinates).addTo(weatherMap)
+    }
+
+    weatherMapMarker.bindPopup(
+        `<strong>${escapeHtml(location.name)}</strong><br>${escapeHtml(
+            [location.region, location.country].filter(Boolean).join(', ')
+        )}`
+    )
+}
+
+function updateWeatherMapOverlay(layerType) {
+    if (!weatherMap) {
+        return
+    }
+
+    updateWeatherMapLegend(layerType)
+
+    // Remove the previous weather overlay.
+    if (weatherMapOverlay) {
+        weatherMap.removeLayer(weatherMapOverlay)
+        weatherMapOverlay = null
+    }
+
+    // "None" means the regular map without a weather overlay.
+    if (layerType === 'none') {
+        return
+    }
+
+    if (!weatherMapTime) return
+
+    const year = weatherMapTime.getUTCFullYear()
+    const month = String(weatherMapTime.getUTCMonth() + 1).padStart(2, '0')
+    const day = String(weatherMapTime.getUTCDate()).padStart(2, '0')
+    const hour = String(weatherMapTime.getUTCHours()).padStart(2, '0')
+
+    const dateHour = `${year}${month}${day}${hour}`
+
+    const tileUrl =
+        `https://weathermaps.weatherapi.com/${layerType}/tiles/${dateHour}/{z}/{x}/{y}.png`
+
+    weatherMapOverlay = L.tileLayer(tileUrl, {
+        opacity: 0.65,
+        minZoom: 0,
+        maxZoom: 19,
+        maxNativeZoom: 6,
+        attribution: 'Weather maps &copy; WeatherAPI.com'
+    })
+
+    weatherMapOverlay.addTo(weatherMap)
+}
+
+function updateWeatherMapLegend(layerType) {
+    const legend = document.getElementById('weather-map-legend')
+    const legendImage = document.getElementById('weather-map-legend-image')
+
+    if (!legend || !legendImage) {
+        return
+    }
+
+    const legends = {
+        tmp2m: {
+            src: 'https://weathermaps.weatherapi.com/img/legend_temp_gradient.png',
+            alt: 'Temperature legend in degrees Celsius'
+        },
+        precip: {
+            src: 'https://weathermaps.weatherapi.com/img/legend_precip_gradient.png',
+            alt: 'Precipitation legend in millimeters per hour'
+        },
+        pressure: {
+            src: 'https://weathermaps.weatherapi.com/img/legend_pressure_gradient.png',
+            alt: 'Atmospheric pressure legend in hectopascals'
+        },
+        wind: {
+            src: 'https://weathermaps.weatherapi.com/img/legend_wind_ms_gradient.png',
+            alt: 'Wind speed legend in meters per second'
+        }
+    }
+
+    const selectedLegend = legends[layerType]
+
+    if (!selectedLegend) {
+        legend.hidden = true
+        legendImage.removeAttribute('src')
+        return
+    }
+
+    legendImage.src = selectedLegend.src
+    legendImage.alt = selectedLegend.alt
+
+    legend.hidden = false
+}
+
+function initializeWeatherMapTime() {
+    weatherMapStartTime = new Date()
+    weatherMapStartTime.setUTCMinutes(0, 0, 0)
+
+    weatherMapTime = new Date(weatherMapStartTime)
+
+    weatherMapEndTime = new Date(weatherMapStartTime)
+    weatherMapEndTime.setUTCHours(
+        weatherMapEndTime.getUTCHours() + 72
+    )
+
+    updateWeatherMapTimeDisplay()
+}
+
+function updateWeatherMapTimeDisplay() {
+    const timeDisplay = document.getElementById('weather-map-time')
+    const previousButton = document.getElementById('weather-map-previous')
+    const nextButton = document.getElementById('weather-map-next')
+
+    if (!weatherMapTime) return
+
+    const timezone = weatherData?.location?.tz_id
+
+    const options = {
+        weekday: 'short',
+        day: 'numeric',
+        month: 'short',
+        hour: '2-digit',
+        minute: '2-digit',
+        timeZone: timezone || undefined
+    }
+
+    if (timeDisplay) {
+        timeDisplay.textContent = new Intl.DateTimeFormat(
+            undefined,
+            options
+        ).format(weatherMapTime)
+    }
+
+    if (previousButton) {
+        previousButton.disabled =
+            weatherMapTime <= weatherMapStartTime
+    }
+
+    if (nextButton) {
+        nextButton.disabled =
+            weatherMapTime >= weatherMapEndTime
+    }
+}
+
+function stopWeatherMapPlayback() {
+    if (weatherMapPlayInterval) {
+        clearInterval(weatherMapPlayInterval)
+        weatherMapPlayInterval = null
+    }
+
+    const playButton = document.getElementById('weather-map-play')
+
+    if (playButton) {
+        playButton.innerHTML = '&#9654;'
+        playButton.setAttribute('aria-label', 'Play')
+        playButton.title = 'Play'
+    }
+}
+
+function setWeatherMapTime(date) {
+    if (!date || !weatherMap) return
+
+    weatherMapTime = new Date(date)
+
+    updateWeatherMapTimeDisplay()
+
+    const layerSelect = document.getElementById('weather-map-layer')
+
+    if (layerSelect) {
+        updateWeatherMapOverlay(layerSelect.value)
+    }
+}
+
+function changeWeatherMapTime(hours) {
+    if (!weatherMapTime) return
+
+    const nextTime = new Date(weatherMapTime)
+    nextTime.setUTCHours(nextTime.getUTCHours() + hours)
+
+    if (nextTime < weatherMapStartTime ||
+        nextTime > weatherMapEndTime) {
+        return
+    }
+
+    setWeatherMapTime(nextTime)
+}
+
+function toggleWeatherMapPlayback() {
+    if (weatherMapPlayInterval) {
+        stopWeatherMapPlayback()
+        return
+    }
+
+    if (weatherMapTime >= weatherMapEndTime) {
+        setWeatherMapTime(weatherMapStartTime)
+    }
+
+    const playButton = document.getElementById('weather-map-play')
+
+    if (playButton) {
+        playButton.innerHTML = '&#10074;&#10074;'
+        playButton.setAttribute('aria-label', 'Pause')
+        playButton.title = 'Pause'
+    }
+
+    weatherMapPlayInterval = setInterval(() => {
+        if (weatherMapTime >= weatherMapEndTime) {
+            stopWeatherMapPlayback()
+            return
+        }
+
+        changeWeatherMapTime(1)
+    }, 500)
+}
+
+function initWeatherMapTimeline() {
+    initializeWeatherMapTime()
+
+    document.getElementById('weather-map-previous')
+        ?.addEventListener('click', () => {
+            stopWeatherMapPlayback()
+            changeWeatherMapTime(-1)
+        })
+
+    document.getElementById('weather-map-next')
+        ?.addEventListener('click', () => {
+            stopWeatherMapPlayback()
+            changeWeatherMapTime(1)
+        })
+
+    document.getElementById('weather-map-play')
+        ?.addEventListener('click', toggleWeatherMapPlayback)
+}
+
+// =========================
 // UPDATE DASHBOARD
 // =========================
 
 function updateDashboard(data) {
     weatherData = data
     selectedDayIndex = 0
+    updateWeatherMapTimeDisplay()
+    updateWeatherMap(data.location)
 
     const location = data.location
     const current = data.current
@@ -1086,7 +1407,7 @@ function loadSettings() {
                 ? savedSettings.theme
                 : DEFAULT_SETTINGS.theme,
 
-            language: ['en', 'sr', 'hu'].includes(savedSettings.language)
+            language: ['en', 'sr', 'hu', 'de', 'fr', 'it'].includes(savedSettings.language)
                 ? savedSettings.language
                 : DEFAULT_SETTINGS.language
         }
@@ -1103,8 +1424,8 @@ function loadSettings() {
 }
 
 async function saveSettings() {
+
     const previousLanguage = settings.language
-    const previousDayIndex = selectedDayIndex
 
     settings = {
         temperatureUnit: elements.temperatureUnit.value,
@@ -1114,34 +1435,34 @@ async function saveSettings() {
     }
 
     localStorage.setItem('weatherSettings', JSON.stringify(settings))
+
     applyTheme()
 
+    // Language changed: navigate to the corresponding URL
+    if (previousLanguage !== settings.language) {
+
+        const currentPath = window.location.pathname
+        const languagePath = currentPath.match(/^\/([a-z]{2})(\/.*)?$/)
+
+        const remainingPath = languagePath
+            ? (languagePath[2] || '/')
+            : '/'
+
+        window.location.href = `/${settings.language}${remainingPath}`
+
+        return
+    }
+
+    // Unit or theme changes only
     document.documentElement.lang = window.getWeatherLocale()
     window.applyTranslations()
 
     if (!weatherData) return
 
-    if (previousLanguage !== settings.language) {
-        // Refresh the same coordinates so WeatherAPI returns translated
-        // condition descriptions without changing the selected location.
-        const location = `${weatherData.location.lat},${weatherData.location.lon}`
-        const loaded = await loadWeather(location, false)
-
-        if (loaded) {
-            selectForecastDay(Math.min(
-                previousDayIndex,
-                weatherData.forecast.forecastday.length - 1
-            ))
-        }
-
-        return
-    }
-
-    // Unit or theme changes do not require another API request.
     updateDashboard(weatherData)
 
     selectForecastDay(Math.min(
-        previousDayIndex,
+        selectedDayIndex,
         weatherData.forecast.forecastday.length - 1
     ))
 }
@@ -1271,6 +1592,7 @@ function initSectionNavigation() {
 function init() {
     initSettings()
     initSectionNavigation()
+    initWeatherMap()
     setText(elements.currentYear, new Date().getFullYear())
 
     elements.dailyPrevious.addEventListener('click', () => {

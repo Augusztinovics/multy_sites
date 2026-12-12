@@ -2,23 +2,55 @@
 <html lang="en">
 
 <head>
+    <script>
+    (function () {
+
+        const supportedLanguages = ['en', 'sr', 'hu', 'de', 'it', 'fr']
+
+        // Only redirect from the root URL
+        if (window.location.pathname !== '/') {
+            return
+        }
+
+        let language = 'en'
+
+        try {
+            const savedSettings = JSON.parse(
+                localStorage.getItem('weatherSettings') || '{}'
+            )
+
+            if (supportedLanguages.includes(savedSettings.language)) {
+                language = savedSettings.language
+            }
+
+        } catch {
+            // Use English if saved settings are invalid
+        }
+
+        window.location.replace(`/${language}/`)
+
+    })()
+    </script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <meta name="description" content="Check current weather, hourly forecasts, daily forecasts and weather alerts for locations around the world.">
+    <!-- SEO_METADATA -->
 
     <meta name="theme-color" content="#f4f7fb">
-
-    <title>Weather | AJNET</title>
 
     <link rel="icon" href="/assets/img/ajnet-icon.svg" type="image/svg+xml">
     <link rel="stylesheet" href="/assets/css/reset.css">
     <link rel="stylesheet" href="/assets/css/base.css">
     <link rel="stylesheet" href="/assets/css/components.css">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 
-    <script src="/assets/js/languages/en.js" defer></script>
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" defer></script>
+    <script src="/assets/js/languages/en.js"></script>
     <script src="/assets/js/languages/sr.js" defer></script>
     <script src="/assets/js/languages/hu.js" defer></script>
+    <script src="/assets/js/languages/de.js" defer></script>
+    <script src="/assets/js/languages/it.js" defer></script>
+    <script src="/assets/js/languages/fr.js" defer></script>
     <script src="/assets/js/i18n.js" defer></script>
     <script src="/assets/js/alerts.js" defer></script>
     <script src="/assets/js/app.js" defer></script>
@@ -34,8 +66,12 @@
 
         <header class="app-header">
 
-            <a href="/" class="app-logo" aria-label="Weather home" data-i18n-aria-label="appName">
-                <span class="logo-icon" aria-hidden="true">☀</span>
+            <a href="/" class="brand-link app-logo" data-i18n-aria-label="appName">
+                <img
+                    src="/assets/img/ajnet-logo.svg"
+                    alt="AJNET"
+                    class="brand-logo"
+                >
                 <span class="logo-text" data-i18n="appName">Weather</span>
             </a>
 
@@ -115,20 +151,24 @@
 
             <div class="section-navigation-inner">
 
-                <a href="#current-section" class="section-nav-link active" data-section="current-section" data-i18n="currentWeather">
+                <a href="#current-section" class="section-nav-link active" data-section="current-section" data-i18n="navCurrent">
                     Current
                 </a>
 
-                <a href="#forecast-section" class="section-nav-link" data-section="forecast-section" data-i18n="threeDayForecast">
+                <a href="#forecast-section" class="section-nav-link" data-section="forecast-section" data-i18n="navForecast">
                     Forecast
                 </a>
 
-                <a href="#hourly-section" class="section-nav-link" data-section="hourly-section" data-i18n="hourlyForecast">
+                <a href="#hourly-section" class="section-nav-link" data-section="hourly-section" data-i18n="navHourly">
                     Hourly
                 </a>
 
-                <a href="#details-section" class="section-nav-link" data-section="details-section" data-i18n="weatherDetails">
+                <a href="#details-section" class="section-nav-link" data-section="details-section" data-i18n="navDetails">
                     Details
+                </a>
+
+                <a href="#map-section" class="section-nav-link" data-section="map-section" data-i18n="map">
+                    Map
                 </a>
 
             </div>
@@ -140,6 +180,8 @@
         ========================== -->
 
         <main class="dashboard">
+
+            <div class="marketing-spacer"></div>
 
             <!-- Loading / Error Messages -->
 
@@ -171,7 +213,6 @@
                 </div>
 
             </section>
-
 
             <!-- =========================
                  WEATHER ALERTS
@@ -428,7 +469,7 @@
 
             </section>
 
-
+            <div class="marketing-spacer"></div>
 
             <!-- =========================
                  HOURLY FORECAST
@@ -583,6 +624,101 @@
 
             </section>
 
+            <div class="marketing-spacer"></div>
+
+            <!-- =========================
+                WEATHER MAP
+            ========================== -->
+
+            <section id="map-section" class="weather-section map-section">
+
+                <div class="section-heading">
+
+                    <div>
+                        <h2 data-i18n="map">Weather map</h2>
+                        <p data-i18n="mapDescription">
+                            Explore weather around your selected location
+                        </p>
+                    </div>
+
+                </div>
+
+                <div class="weather-map-card">
+
+                    <div class="weather-map-controls">
+                        <label for="weather-map-layer" data-i18n="mapLayer">
+                            Weather layer
+                        </label>
+
+                        <select id="weather-map-layer">
+                            <option value="none" data-i18n="mapLayerNone">None</option>
+                            <option value="precip" data-i18n="mapLayerPrecipitation">
+                                Precipitation
+                            </option>
+                            <option value="tmp2m" data-i18n="mapLayerTemperature">
+                                Temperature
+                            </option>
+                            <option value="pressure" data-i18n="mapLayerPressure">
+                                Pressure
+                            </option>
+                            <option value="wind" data-i18n="mapLayerWind">
+                                Wind speed
+                            </option>
+                        </select>
+
+                        <div class="weather-map-timeline">
+                            <button
+                                id="weather-map-previous"
+                                type="button"
+                                aria-label="Previous hour"
+                                title="Previous hour"
+                            >
+                                &#9664;
+                            </button>
+
+                            <button
+                                id="weather-map-play"
+                                type="button"
+                                aria-label="Play"
+                                title="Play"
+                            >
+                                &#9654;
+                            </button>
+
+                            <button
+                                id="weather-map-next"
+                                type="button"
+                                aria-label="Next hour"
+                                title="Next hour"
+                            >
+                                &#9654;
+                            </button>
+
+                            <span id="weather-map-time" class="weather-map-time"></span>
+                        </div>
+                    </div>
+
+                    <div
+                        id="weather-map"
+                        class="weather-map"
+                        role="application"
+                        aria-label="Interactive weather map"
+                    ></div>
+
+                    <div id="weather-map-legend" class="weather-map-legend" hidden>
+                        <img
+                            id="weather-map-legend-image"
+                            src=""
+                            alt=""
+                        >
+                    </div>
+
+                </div>
+
+            </section>
+
+            <div class="marketing-spacer"></div>
+
         </main>
 
 
@@ -590,22 +726,42 @@
              FOOTER
         ========================== -->
 
-        <footer class="app-footer">
+        <footer>
+            <div class="app-footer">
+                <p class="footer-brand">
+                    &copy; <span id="current-year"></span>
+                    <a href="/" class="brand-link footer-brand" aria-label="AJNET homepage">
+                        <img
+                            src="/assets/img/ajnet-logo.svg"
+                            alt="AJNET"
+                            class="brand-logo"
+                        >
+                    </a> All rights reserved.
+                </p>
 
-            <p>
-                <span data-i18n="weatherDataProvidedBy">Weather data provided by</span>
-                <a
-                    href="https://www.weatherapi.com/"
+                <nav aria-label="Legal navigation" class="footer-nav">
+                    <a href="https://myrealdomain.com/privacy-policy/">Privacy Policy</a>
+                    <a href="https://myrealdomain.com/terms/" aria-current="page">Terms of Use</a>
+                </nav>
+            </div>
+            <div class="footer-weather-disclaimer">
+                <p data-i18n="weatherDisclaimer">
+                    Weather information is provided for general informational
+                    purposes only. Forecasts and conditions may not always be
+                    accurate. Do not rely on this information for safety-critical
+                    decisions or emergencies. Always consult official meteorological
+                    services and relevant authorities.
+                </p>
+
+                <p class="weather-attribution">
+                    <span data-i18n="weatherDataProvidedBy">Weather data provided by</span>
+                    <a href="https://www.weatherapi.com/"
                     target="_blank"
-                    rel="noopener noreferrer"
-                >
-                    WeatherAPI.com
-                </a>
-            </p>
-
-            <p>
-                &copy; <span id="current-year"></span> AJNET
-            </p>
+                    rel="noopener noreferrer">
+                        WeatherAPI.com
+                    </a>
+                </p>
+            </div>
 
         </footer>
 
@@ -682,9 +838,12 @@
                 </label>
 
                 <select id="language-select">
-                    <option value="en" data-i18n="languageEnglish">English</option>
-                    <option value="sr" data-i18n="languageSerbian">Srpski</option>
-                    <option value="hu" data-i18n="languageHungarian">Magyar</option>
+                    <option value="en">English</option>
+                    <option value="sr">Srpski</option>
+                    <option value="hu">Magyar</option>
+                    <option value="de">Deutsch</option>
+                    <option value="it">Italiano</option>
+                    <option value="fr">Français</option>
                 </select>
 
             </div>

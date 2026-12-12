@@ -1,4 +1,61 @@
+
 {
     "name": "Weather App",
-    "api": true
+    "api": true,
+    "url": "https://weather.myrealdomain.com",
+    "languages": {
+        "enabled": true,
+        "default": "en",
+        "supported": ["en", "sr", "hu", "de", "it", "fr"]
+    },
+    "seo": {
+        "enabled": true,
+        "locales": {
+            "en": {
+                "htmlLang": "en",
+                "title": "Weather Forecast & Weather Alerts | AJNET",
+                "description": "Check current weather, hourly and 3-day forecasts, weather maps and weather alerts for cities around the world."
+            },
+            "sr": {
+                "htmlLang": "sr-Latn",
+                "title": "Vremenska prognoza i upozorenja | AJNET",
+                "description": "Proverite trenutno vreme, prognozu po satima i za naredna tri dana, vremenske mape i upozorenja za gradove širom sveta."
+            },
+            "hu": {
+                "htmlLang": "hu",
+                "title": "Időjárás-előrejelzés és riasztások | AJNET",
+                "description": "Tekintse meg az aktuális időjárást, az óránkénti és háromnapos előrejelzést, az időjárási térképeket és riasztásokat."
+            },
+            "de": {
+                "htmlLang": "de",
+                "title": "Wettervorhersage und Wetterwarnungen | AJNET",
+                "description": "Aktuelles Wetter, stündliche und dreitägige Vorhersagen, Wetterkarten und Wetterwarnungen für Städte weltweit."
+            },
+            "it": {
+                "htmlLang": "it",
+                "title": "Previsioni meteo e allerte | AJNET",
+                "description": "Consulta il meteo attuale, le previsioni orarie e per tre giorni, le mappe meteorologiche e gli avvisi meteo."
+            },
+            "fr": {
+                "htmlLang": "fr",
+                "title": "Prévisions météo et alertes | AJNET",
+                "description": "Consultez la météo actuelle, les prévisions horaires et sur trois jours, les cartes météo et les alertes pour les villes du monde entier."
+            }
+        }
+    },
+    "structuredData": {
+        "enabled": true,
+        "type": "WebApplication",
+        "applicationCategory": "Weather",
+        "operatingSystem": "Any",
+        "features": [
+            "Current weather conditions",
+            "Hourly weather forecasts",
+            "Three-day weather forecasts",
+            "Weather alerts",
+            "Interactive weather maps",
+            "Multiple languages",
+            "Temperature and wind speed unit settings"
+        ]
+    }
 }

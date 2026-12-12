@@ -80,9 +80,6 @@ window.weatherLanguages.hu = {
     darkTheme: 'Sötét',
     systemTheme: 'Rendszerbeállítás',
     language: 'Nyelv',
-    languageEnglish: 'Angol',
-    languageSerbian: 'Szerb',
-    languageHungarian: 'Magyar',
 
     // Footer
     weatherDataProvidedBy: 'Időjárási adatokat szolgáltatja',
@@ -107,5 +104,18 @@ window.weatherLanguages.hu = {
     browserGeolocationUnavailable: 'A böngésző helymeghatározása nem érhető el.',
     ipLocationFailed: 'Az IP-alapú helymeghatározás nem sikerült.',
     invalidIpLocation: 'Érvénytelen IP-helymeghatározási válasz.',
-    locationFallback: 'Nem sikerült meghatározni a tartózkodási helyedet. Az alapértelmezett hely betöltése...'
+    locationFallback: 'Nem sikerült meghatározni a tartózkodási helyedet. Az alapértelmezett hely betöltése...',
+    map: 'Térkép',
+    mapDescription: 'Fedezd fel az időjárást a kiválasztott hely környékén',
+    mapLayer: 'Időjárási réteg',
+    mapLayerNone: 'Nincs',
+    mapLayerPrecipitation: 'Csapadék',
+    mapLayerTemperature: 'Hőmérséklet',
+    mapLayerPressure: 'Légnyomás',
+    mapLayerWind: 'Szélsebesség',
+    weatherDisclaimer: 'Az időjárási információk kizárólag általános tájékoztatási célokat szolgálnak. Az előrejelzések és az aktuális időjárási adatok nem mindig pontosak. Ne hagyatkozz ezekre az információkra biztonságkritikus döntések vagy vészhelyzetek esetén. Mindig tájékozódj a hivatalos meteorológiai szolgálatoknál és az illetékes hatóságoknál.',
+    navCurrent: 'Most',
+    navForecast: 'Előrejelzés',
+    navHourly: 'Óránként',
+    navDetails: 'Részletek',
 };

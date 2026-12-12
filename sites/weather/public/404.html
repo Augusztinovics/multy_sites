@@ -1,2 +1,240 @@
-<h1>404 - Site 1 page not found</h1>
-<a href="/">Return home</a>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="theme-color" content="#2457a6">
+    <meta name="robots" content="noindex, follow">
+
+    <title>Page Not Found | Weather App</title>
+
+    <style>
+        :root {
+            color-scheme: light dark;
+
+            --primary: #2457a6;
+            --primary-hover: #19447f;
+            --background: #f4f6f9;
+            --surface: #ffffff;
+            --text: #202631;
+            --muted: #5d6878;
+            --border: #dce1e8;
+        }
+
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --background: #151a22;
+                --surface: #202733;
+                --text: #f0f3f7;
+                --muted: #aab4c2;
+                --border: #394454;
+            }
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem 1rem;
+            background: var(--background);
+            color: var(--text);
+            font-family: Arial, sans-serif;
+        }
+
+        .error-card {
+            width: 100%;
+            max-width: 600px;
+            padding: 3rem 2rem;
+            text-align: center;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.07);
+        }
+
+        .brand {
+            margin-bottom: 2rem;
+            color: var(--primary);
+            font-size: 1.2rem;
+            font-weight: 700;
+            letter-spacing: 0.04em;
+        }
+
+        .weather-illustration {
+            position: relative;
+            width: 170px;
+            height: 135px;
+            margin: 0 auto 1.5rem;
+        }
+
+        .sun {
+            position: absolute;
+            top: 5px;
+            right: 22px;
+            width: 65px;
+            height: 65px;
+            border-radius: 50%;
+            background: #f5c451;
+        }
+
+        .cloud {
+            position: absolute;
+            bottom: 12px;
+            left: 8px;
+            width: 145px;
+            height: 55px;
+            border-radius: 40px;
+            background: #a9c6e8;
+            box-shadow: 0 9px 0 rgba(36, 87, 166, 0.08);
+        }
+
+        .cloud::before,
+        .cloud::after {
+            position: absolute;
+            content: "";
+            border-radius: 50%;
+            background: inherit;
+        }
+
+        .cloud::before {
+            top: -32px;
+            left: 28px;
+            width: 65px;
+            height: 65px;
+        }
+
+        .cloud::after {
+            top: -20px;
+            right: 15px;
+            width: 50px;
+            height: 50px;
+        }
+
+        .error-code {
+            margin: 2rem 0;
+            color: var(--primary);
+            font-size: clamp(4rem, 14vw, 6rem);
+            font-weight: 800;
+            line-height: 1;
+            letter-spacing: -0.06em;
+        }
+
+        h1 {
+            margin-bottom: 0.8rem;
+            font-size: clamp(1.4rem, 5vw, 1.8rem);
+        }
+
+        .description {
+            max-width: 390px;
+            margin: 0 auto 2rem;
+            color: var(--muted);
+            font-size: 1rem;
+            line-height: 1.7;
+        }
+
+        .home-button {
+            display: inline-block;
+            padding: 0.85rem 1.6rem;
+            border-radius: 9px;
+            background: var(--primary);
+            color: #ffffff;
+            font-size: 1rem;
+            font-weight: 600;
+            text-decoration: none;
+            transition: background 0.2s ease;
+        }
+
+        .home-button:hover {
+            background: var(--primary-hover);
+        }
+
+        .home-button:focus-visible,
+        .language-links a:focus-visible {
+            outline: 3px solid #e09b28;
+            outline-offset: 4px;
+        }
+
+        .language-links {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 0.6rem 1rem;
+            margin-top: 1.8rem;
+            font-size: 0.85rem;
+        }
+
+        .language-links a {
+            color: var(--muted);
+            text-decoration: none;
+        }
+
+        .language-links a:hover {
+            color: var(--primary);
+            text-decoration: underline;
+        }
+
+        .footer {
+            margin-top: 2rem;
+            padding-top: 1.2rem;
+            border-top: 1px solid var(--border);
+            color: var(--muted);
+            font-size: 0.8rem;
+        }
+
+        @media (max-width: 480px) {
+            .error-card {
+                padding: 2.5rem 1.25rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <main class="error-card">
+
+        <div class="brand">AJNET WEATHER</div>
+
+        <div class="weather-illustration" aria-hidden="true">
+            <div class="sun"></div>
+            <div class="cloud"></div>
+        </div>
+
+        <div class="error-code">404</div>
+
+        <h1>Looks like you've drifted off the forecast.</h1>
+
+        <p class="description">
+            The page you're looking for seems to have disappeared
+            into the clouds. It may have moved or no longer exists.
+        </p>
+
+        <a href="/en/" class="home-button">
+            Back to Weather
+        </a>
+
+        <nav class="language-links" aria-label="Choose language">
+            <a href="/en/">English</a>
+            <a href="/sr/">Srpski</a>
+            <a href="/hu/">Magyar</a>
+            <a href="/de/">Deutsch</a>
+            <a href="/it/">Italiano</a>
+            <a href="/fr/">Français</a>
+        </nav>
+
+        <div class="footer">
+            Weather App · AJNET
+        </div>
+
+    </main>
+
+</body>
+</html>

@@ -80,9 +80,6 @@ window.weatherLanguages.sr = {
     darkTheme: 'Tamna',
     systemTheme: 'Prema sistemskim podešavanjima',
     language: 'Jezik',
-    languageEnglish: 'Engleski',
-    languageSerbian: 'Srpski',
-    languageHungarian: 'Mađarski',
 
     // Footer
     weatherDataProvidedBy: 'Podatke o vremenu obezbeđuje',
@@ -107,5 +104,18 @@ window.weatherLanguages.sr = {
     browserGeolocationUnavailable: 'Geolokacija u pregledaču nije dostupna.',
     ipLocationFailed: 'Detekcija lokacije putem IP adrese nije uspela.',
     invalidIpLocation: 'Neispravan odgovor za IP lokaciju.',
-    locationFallback: 'Nije moguće otkriti vašu lokaciju. Učitava se podrazumevana lokacija...'
+    locationFallback: 'Nije moguće otkriti vašu lokaciju. Učitava se podrazumevana lokacija...',
+    map: 'Mapa',
+    mapDescription: 'Istražite vremenske prilike oko izabrane lokacije',
+    mapLayer: 'Vremenski sloj',
+    mapLayerNone: 'Bez sloja',
+    mapLayerPrecipitation: 'Padavine',
+    mapLayerTemperature: 'Temperatura',
+    mapLayerPressure: 'Vazdušni pritisak',
+    mapLayerWind: 'Brzina vetra',
+    weatherDisclaimer: 'Informacije o vremenu služe isključivo u informativne svrhe. Prognoze i vremenski uslovi ne moraju uvek biti tačni. Nemojte se oslanjati na ove informacije pri donošenju odluka važnih za bezbednost ili u hitnim situacijama. Uvek konsultujte zvanične meteorološke službe i nadležne organe.',
+    navCurrent: 'Trenutno',
+    navForecast: 'Prognoza',
+    navHourly: 'Po satima',
+    navDetails: 'Detalji',
 };

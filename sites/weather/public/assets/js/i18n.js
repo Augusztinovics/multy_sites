@@ -5,10 +5,22 @@
     const LOCALES = {
         en: 'en-GB',
         sr: 'sr-Latn-RS',
-        hu: 'hu-HU'
+        hu: 'hu-HU',
+        de: 'de-DE',
+        it: 'it-IT',
+        fr: 'fr-FR'
     };
 
     function getLanguage() {
+
+        // 1. Check language from URL
+        const pathMatch = window.location.pathname.match(/^\/([a-z]{2})(\/|$)/);
+
+        if (pathMatch && LOCALES[pathMatch[1]]) {
+            return pathMatch[1];
+        }
+
+        // 2. Check saved language setting
         const selectedLanguage = window.weatherSettings?.language
             || localStorage.getItem('weatherSettings');
 

@@ -79,7 +79,7 @@ router.get('/weather/forecast', async (req, res) => {
 
         const requestedLanguage = String(req.query.lang || 'en').toLowerCase()
 
-        const language = ['en', 'sr', 'hu'].includes(requestedLanguage)
+        const language = ['en', 'sr', 'hu', 'de', 'fr', 'it'].includes(requestedLanguage)
             ? requestedLanguage
             : 'en'
 
