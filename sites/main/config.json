@@ -1,4 +1,31 @@
+
 {
-    "name": "Main Website",
-    "api": false
+    "name": "AJNET",
+    "api": false,
+    "url": "https://myrealdomain.com",
+    "languages": {
+        "enabled": true,
+        "default": "en",
+        "supported": ["en", "sr", "hu"]
+    },
+    "seo": {
+        "enabled": true,
+        "locales": {
+            "en": {
+                "htmlLang": "en",
+                "title": "AJNET | Useful Websites, Online Tools and Resources",
+                "description": "Discover AJNET, a growing network of useful websites, practical online tools, technology guides and educational resources."
+            },
+            "sr": {
+                "htmlLang": "sr-Latn",
+                "title": "AJNET | Korisni sajtovi, onlajn alati i resursi",
+                "description": "Otkrijte AJNET, mrežu korisnih sajtova, praktičnih onlajn alata, tehnoloških vodiča i obrazovnih resursa."
+            },
+            "hu": {
+                "htmlLang": "hu",
+                "title": "AJNET | Hasznos weboldalak, online eszközök és források",
+                "description": "Ismerje meg az AJNET folyamatosan bővülő hálózatát, amely hasznos weboldalakat, online eszközöket, technológiai útmutatókat és oktatási anyagokat kínál."
+            }
+        }
+    }
 }
