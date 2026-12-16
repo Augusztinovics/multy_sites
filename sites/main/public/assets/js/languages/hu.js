@@ -167,5 +167,11 @@ window.ajnetLanguages.hu = {
 
     // Contact
     profileContactTitle: "Kapcsolatfelvétel",
-    profileContactDescription: "Érdekel az együttműködés? Keress bátran a LinkedInen, vagy nézd meg fejlesztői munkáimat a GitHubon."
+    profileContactDescription: "Érdekel az együttműködés? Keress bátran a LinkedInen, vagy nézd meg fejlesztői munkáimat a GitHubon.",
+    developerPromoTitle: "Ismerje meg a fejlesztőt",
+    developerPromoDescription: "Érdekli, ki áll az AJNET mögött? Tekintse meg szakmai tapasztalataimat, technikai készségeimet és önálló fejlesztési projektjeimet.",
+    developerPromoLink: "Fejlesztői profil megtekintése",
+
+    toolsCategory: "ESZKÖZÖK ÉS SEGÉDPROGRAMOK",
+    weatherCategory: "IDŐJÁRÁS ÉS ELŐREJELZÉS",
 };

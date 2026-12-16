@@ -236,3 +236,139 @@ h1.not-found {
     color: var(--color-text);
     background: var(--color-background);
 }
+
+/* =========================
+   DEVELOPER PROFILE PROMO
+========================= */
+
+.developer-promo {
+    padding-block: clamp(4rem, 8vw, 6rem);
+    background: #f4f6f9;
+    border-top: 1px solid #e1e5eb;
+}
+
+.developer-promo-content {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 30px;
+}
+
+.developer-promo-content h2 {
+    margin: 0 0 10px;
+    color: #202938;
+    font-size: 1.5rem;
+}
+
+.developer-promo-content p {
+    max-width: 650px;
+    margin: 0;
+    color: #596579;
+    line-height: 1.7;
+}
+
+.developer-promo-link {
+    display: inline-block;
+    flex-shrink: 0;
+    padding: 11px 20px;
+
+    color: #fff;
+    background: #2457a6;
+
+    border-radius: 6px;
+    text-decoration: none;
+    font-weight: 600;
+
+    transition: background-color 0.2s ease;
+}
+
+.developer-promo-link:hover {
+    background: #19447f;
+    color: #fff;
+}
+
+.developer-promo-link:focus-visible {
+    outline: 3px solid #e09b28;
+    outline-offset: 3px;
+}
+
+/* Mobile */
+@media (max-width: 640px) {
+    .developer-promo {
+        padding: 30px 0;
+    }
+
+    .developer-promo-content {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 18px;
+    }
+}
+
+
+/* =========================
+   WEBSITE DIRECTORY CARDS
+========================= */
+
+.website-card {
+    display: flex;
+    flex-direction: column;
+    padding: 28px;
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: 12px;
+    transition:
+        transform 0.2s ease,
+        box-shadow 0.2s ease,
+        border-color 0.2s ease;
+}
+
+.website-card:hover {
+    transform: translateY(-4px);
+    border-color: var(--color-primary);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+}
+
+.website-card-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 22px;
+}
+
+.website-card-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 52px;
+    height: 52px;
+    color: var(--color-primary);
+    background: rgba(36, 87, 166, 0.1);
+    border-radius: 10px;
+    font-size: 1.5rem;
+}
+
+.website-card-category {
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: var(--color-primary);
+}
+
+.website-card h3 {
+    margin-bottom: 12px;
+    font-size: 1.4rem;
+}
+
+.website-card p {
+    flex: 1;
+    line-height: 1.7;
+    margin-bottom: 24px;
+}
+
+.website-card a {
+    align-self: flex-start;
+    font-weight: 600;
+}
+
+

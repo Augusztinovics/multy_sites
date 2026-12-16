@@ -139,6 +139,14 @@ a:hover {
 
 }
 
+/* =========================
+   SMOOTH SCROLLING
+========================= */
+
+html {
+    scroll-behavior: smooth;
+}
+
 
 /* Respect reduced motion preferences */
 
@@ -156,6 +164,10 @@ a:hover {
 
         transition-duration: 0.01ms !important;
 
+    }
+
+    html {
+        scroll-behavior: auto;
     }
 
 }

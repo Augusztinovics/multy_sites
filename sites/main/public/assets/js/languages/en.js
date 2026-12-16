@@ -213,5 +213,11 @@ window.ajnetLanguages.en = {
     // Contact
     profileContactTitle: "Let's Connect",
 
-    profileContactDescription: "Interested in working together? Feel free to connect with me through LinkedIn or explore my development work on GitHub."
+    profileContactDescription: "Interested in working together? Feel free to connect with me through LinkedIn or explore my development work on GitHub.",
+    developerPromoTitle: "Meet the Developer",
+    developerPromoDescription: "Interested in the person behind AJNET? Explore my professional experience, technical skills and independent development projects.",
+    developerPromoLink: "View Developer Profile",
+
+    toolsCategory: "TOOLS & UTILITIES",
+    weatherCategory: "WEATHER & FORECASTS",
 };

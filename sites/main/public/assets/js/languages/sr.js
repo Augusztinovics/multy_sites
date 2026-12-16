@@ -167,5 +167,11 @@ window.ajnetLanguages.sr = {
 
     // Contact
     profileContactTitle: "Hajde da se povežemo",
-    profileContactDescription: "Zainteresovani ste za saradnju? Slobodno me kontaktirajte putem LinkedIn-a ili pogledajte moj razvojni rad na GitHub-u."
+    profileContactDescription: "Zainteresovani ste za saradnju? Slobodno me kontaktirajte putem LinkedIn-a ili pogledajte moj razvojni rad na GitHub-u.",
+    developerPromoTitle: "Upoznajte programera",
+    developerPromoDescription: "Zanima vas ko stoji iza AJNET-a? Pogledajte moje profesionalno iskustvo, tehničke veštine i samostalne razvojne projekte.",
+    developerPromoLink: "Pogledajte profil programera",
+
+    toolsCategory: "ALATI I USLUGE",
+    weatherCategory: "VREME I PROGNOZA",
 };
