@@ -1,8 +1,108 @@
+
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset
+    xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+    xmlns:xhtml="http://www.w3.org/1999/xhtml">
+
+    <!-- Homepage -->
+    <url>
+        <loc>https://myrealdomain.com/en/</loc>
+        <xhtml:link rel="alternate" hreflang="en" href="https://myrealdomain.com/en/" />
+        <xhtml:link rel="alternate" hreflang="sr" href="https://myrealdomain.com/sr/" />
+        <xhtml:link rel="alternate" hreflang="hu" href="https://myrealdomain.com/hu/" />
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://myrealdomain.com/en/" />
+    </url>
 
     <url>
-        <loc>https://myrealdomain.com/</loc>
+        <loc>https://myrealdomain.com/sr/</loc>
+        <xhtml:link rel="alternate" hreflang="en" href="https://myrealdomain.com/en/" />
+        <xhtml:link rel="alternate" hreflang="sr" href="https://myrealdomain.com/sr/" />
+        <xhtml:link rel="alternate" hreflang="hu" href="https://myrealdomain.com/hu/" />
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://myrealdomain.com/en/" />
+    </url>
+
+    <url>
+        <loc>https://myrealdomain.com/hu/</loc>
+        <xhtml:link rel="alternate" hreflang="en" href="https://myrealdomain.com/en/" />
+        <xhtml:link rel="alternate" hreflang="sr" href="https://myrealdomain.com/sr/" />
+        <xhtml:link rel="alternate" hreflang="hu" href="https://myrealdomain.com/hu/" />
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://myrealdomain.com/en/" />
+    </url>
+
+    <!-- Profile -->
+    <url>
+        <loc>https://myrealdomain.com/en/profile/</loc>
+        <xhtml:link rel="alternate" hreflang="en" href="https://myrealdomain.com/en/profile/" />
+        <xhtml:link rel="alternate" hreflang="sr" href="https://myrealdomain.com/sr/profile/" />
+        <xhtml:link rel="alternate" hreflang="hu" href="https://myrealdomain.com/hu/profile/" />
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://myrealdomain.com/en/profile/" />
+    </url>
+
+    <url>
+        <loc>https://myrealdomain.com/sr/profile/</loc>
+        <xhtml:link rel="alternate" hreflang="en" href="https://myrealdomain.com/en/profile/" />
+        <xhtml:link rel="alternate" hreflang="sr" href="https://myrealdomain.com/sr/profile/" />
+        <xhtml:link rel="alternate" hreflang="hu" href="https://myrealdomain.com/hu/profile/" />
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://myrealdomain.com/en/profile/" />
+    </url>
+
+    <url>
+        <loc>https://myrealdomain.com/hu/profile/</loc>
+        <xhtml:link rel="alternate" hreflang="en" href="https://myrealdomain.com/en/profile/" />
+        <xhtml:link rel="alternate" hreflang="sr" href="https://myrealdomain.com/sr/profile/" />
+        <xhtml:link rel="alternate" hreflang="hu" href="https://myrealdomain.com/hu/profile/" />
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://myrealdomain.com/en/profile/" />
+    </url>
+
+    <!-- Privacy Policy -->
+    <url>
+        <loc>https://myrealdomain.com/en/privacy-policy/</loc>
+        <xhtml:link rel="alternate" hreflang="en" href="https://myrealdomain.com/en/privacy-policy/" />
+        <xhtml:link rel="alternate" hreflang="sr" href="https://myrealdomain.com/sr/privacy-policy/" />
+        <xhtml:link rel="alternate" hreflang="hu" href="https://myrealdomain.com/hu/privacy-policy/" />
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://myrealdomain.com/en/privacy-policy/" />
+    </url>
+
+    <url>
+        <loc>https://myrealdomain.com/sr/privacy-policy/</loc>
+        <xhtml:link rel="alternate" hreflang="en" href="https://myrealdomain.com/en/privacy-policy/" />
+        <xhtml:link rel="alternate" hreflang="sr" href="https://myrealdomain.com/sr/privacy-policy/" />
+        <xhtml:link rel="alternate" hreflang="hu" href="https://myrealdomain.com/hu/privacy-policy/" />
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://myrealdomain.com/en/privacy-policy/" />
+    </url>
+
+    <url>
+        <loc>https://myrealdomain.com/hu/privacy-policy/</loc>
+        <xhtml:link rel="alternate" hreflang="en" href="https://myrealdomain.com/en/privacy-policy/" />
+        <xhtml:link rel="alternate" hreflang="sr" href="https://myrealdomain.com/sr/privacy-policy/" />
+        <xhtml:link rel="alternate" hreflang="hu" href="https://myrealdomain.com/hu/privacy-policy/" />
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://myrealdomain.com/en/privacy-policy/" />
+    </url>
+
+    <!-- Terms of Use -->
+    <url>
+        <loc>https://myrealdomain.com/en/terms/</loc>
+        <xhtml:link rel="alternate" hreflang="en" href="https://myrealdomain.com/en/terms/" />
+        <xhtml:link rel="alternate" hreflang="sr" href="https://myrealdomain.com/sr/terms/" />
+        <xhtml:link rel="alternate" hreflang="hu" href="https://myrealdomain.com/hu/terms/" />
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://myrealdomain.com/en/terms/" />
+    </url>
+
+    <url>
+        <loc>https://myrealdomain.com/sr/terms/</loc>
+        <xhtml:link rel="alternate" hreflang="en" href="https://myrealdomain.com/en/terms/" />
+        <xhtml:link rel="alternate" hreflang="sr" href="https://myrealdomain.com/sr/terms/" />
+        <xhtml:link rel="alternate" hreflang="hu" href="https://myrealdomain.com/hu/terms/" />
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://myrealdomain.com/en/terms/" />
+    </url>
+
+    <url>
+        <loc>https://myrealdomain.com/hu/terms/</loc>
+        <xhtml:link rel="alternate" hreflang="en" href="https://myrealdomain.com/en/terms/" />
+        <xhtml:link rel="alternate" hreflang="sr" href="https://myrealdomain.com/sr/terms/" />
+        <xhtml:link rel="alternate" hreflang="hu" href="https://myrealdomain.com/hu/terms/" />
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://myrealdomain.com/en/terms/" />
     </url>
 
 </urlset>
+

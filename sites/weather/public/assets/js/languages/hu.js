@@ -118,4 +118,7 @@ window.weatherLanguages.hu = {
     navForecast: 'Előrejelzés',
     navHourly: 'Óránként',
     navDetails: 'Részletek',
+
+    privacyPolicy: "Adatvédelmi szabályzat",
+    termsOfUse: "Felhasználási feltételek",
 };

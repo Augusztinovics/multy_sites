@@ -55,6 +55,31 @@
         return value;
     }
 
+    function updateLegalLinks() {
+        let lg = getLanguage();
+        const language = ['en', 'sr', 'hu'].includes(lg)
+            ? lg
+            : 'en'
+
+        const privacyLink = document.querySelector(
+            '.footer-nav a[data-i18n="privacyPolicy"]'
+        )
+
+        const termsLink = document.querySelector(
+            '.footer-nav a[data-i18n="termsOfUse"]'
+        )
+
+        if (privacyLink) {
+            privacyLink.href =
+                `https://myrealdomain.com/${language}/privacy-policy/`
+        }
+
+        if (termsLink) {
+            termsLink.href =
+                `https://myrealdomain.com/${language}/terms/`
+        }
+    }
+
     function applyTranslations(root = document) {
         root.querySelectorAll('[data-i18n]').forEach(element => {
             const key = element.dataset.i18n;
@@ -75,6 +100,8 @@
             const key = element.dataset.i18nAriaLabel;
             element.setAttribute('aria-label', translate(key));
         });
+
+        updateLegalLinks();
     }
 
     window.t = translate;

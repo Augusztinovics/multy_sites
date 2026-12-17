@@ -123,5 +123,7 @@ window.weatherLanguages.it = {
     navCurrent: 'Attuale',
     navForecast: 'Previsioni',
     navHourly: 'Orario',
-    navDetails: 'Dettagli'
+    navDetails: 'Dettagli',
+    privacyPolicy: "Informativa sulla privacy",
+    termsOfUse: "Termini di utilizzo",
 };

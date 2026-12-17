@@ -118,4 +118,7 @@ window.weatherLanguages.sr = {
     navForecast: 'Prognoza',
     navHourly: 'Po satima',
     navDetails: 'Detalji',
+
+    privacyPolicy: "Politika privatnosti",
+    termsOfUse: "Uslovi korišćenja",
 };

@@ -118,4 +118,7 @@ window.weatherLanguages.en = {
     navForecast: 'Forecast',
     navHourly: 'Hourly',
     navDetails: 'Details',
+
+    privacyPolicy: "Privacy Policy",
+    termsOfUse: "Terms of Use",
 };
