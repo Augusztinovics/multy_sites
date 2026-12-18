@@ -34,13 +34,37 @@
     ],
     "tools": [
         {
+            "id": "api-tester",
+            "name": "API Tester",
+            "description": "Send HTTP requests, configure headers and authentication, and inspect API responses directly in your browser.",
+            "category": "developer",
+            "url": "/developer/api-tester/",
+            "keywords": [
+                "api",
+                "api tester",
+                "rest api",
+                "http request",
+                "get",
+                "post",
+                "put",
+                "patch",
+                "delete",
+                "headers",
+                "authentication",
+                "json",
+                "response"
+            ],
+            "popular": true,
+            "status": "available"
+        },
+        {
             "id": "percentage-calculator",
             "name": "Percentage Calculator",
             "description": "Calculate percentages quickly and easily.",
             "category": "calculators",
             "url": "/calculators/percentage/",
             "keywords": ["percentage", "percent", "discount", "increase"],
-            "popular": true,
+            "popular": false,
             "status": "available"
         },
         {
@@ -50,7 +74,7 @@
             "category": "calculators",
             "url": "/calculators/age/",
             "keywords": ["age", "birthday", "birth date"],
-            "popular": true,
+            "popular": false,
             "status": "available"
         },
         {
@@ -60,7 +84,7 @@
             "category": "converters",
             "url": "/converters/length/",
             "keywords": ["length", "distance", "meter", "kilometer", "mile", "feet", "inch"],
-            "popular": false,
+            "popular": true,
             "status": "available"
         },
         {
@@ -160,7 +184,7 @@
             "category": "date-time",
             "url": "/date-time/stopwatch/",
             "keywords": ["stopwatch", "lap timer", "elapsed time", "stop watch"],
-            "popular": false,
+            "popular": true,
             "status": "available"
         },
         {
@@ -210,7 +234,7 @@
             "category": "text",
             "url": "/text/character-counter/",
             "keywords": ["character count", "letter count", "text statistics"],
-            "popular": true,
+            "popular": false,
             "status": "available"
         },
         {
@@ -304,30 +328,6 @@
             "status": "available"
         },
         {
-            "id": "api-tester",
-            "name": "API Tester",
-            "description": "Send HTTP requests, configure headers and authentication, and inspect API responses directly in your browser.",
-            "category": "developer",
-            "url": "/developer/api-tester/",
-            "keywords": [
-                "api",
-                "api tester",
-                "rest api",
-                "http request",
-                "get",
-                "post",
-                "put",
-                "patch",
-                "delete",
-                "headers",
-                "authentication",
-                "json",
-                "response"
-            ],
-            "popular": true,
-            "status": "available"
-        },
-        {
             "id": "random-number-generator",
             "name": "Random Number Generator",
             "description": "Generate random numbers within a range, with options for quantity and duplicate values.",
@@ -364,7 +364,7 @@
             "category": "other",
             "url": "/other/qr-code-generator/",
             "keywords": ["qr code", "qr generator", "qr code maker", "barcode"],
-            "popular": false,
+            "popular": true,
             "status": "available"
         }
 

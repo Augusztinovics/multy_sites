@@ -438,12 +438,11 @@ select:focus {
 }
 
 .tool-explanation h2 {
-    margin-bottom: var(--spacing-md);
+    margin: var(--spacing-md) 0;
 }
 
 .tool-explanation h3 {
-    margin-top: var(--spacing-md);
-    margin-bottom: var(--spacing-xs);
+    margin: var(--spacing-md) 0;
 }
 
 .tool-explanation p {
@@ -1611,4 +1610,100 @@ h1.not-found {
   .footer-brand .brand-logo {
     height: 30px;
   }
+}
+
+/* About Section */
+.about-section {
+    padding: 80px 20px;
+    background: #f4f6f9;
+}
+
+.about-section .container {
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+.about-section h2 {
+    margin: 0 0 20px;
+    color: #222;
+    font-size: 2rem;
+    text-align: center;
+}
+
+.about-section > .container > p {
+    max-width: 720px;
+    margin: 0 auto 45px;
+    color: #666;
+    font-size: 1.05rem;
+    line-height: 1.8;
+    text-align: center;
+}
+
+.about-content {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+}
+
+.about-item {
+    padding: 28px;
+    background: #fff;
+    border: 1px solid #e5e9ef;
+    border-radius: 12px;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.035);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.about-item:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.07);
+}
+
+.about-item h3 {
+    margin: 0 0 12px;
+    color: #2457a6;
+    font-size: 1.2rem;
+}
+
+.about-item p {
+    margin: 0;
+    color: #626b78;
+    font-size: 0.96rem;
+    line-height: 1.75;
+}
+
+/* Responsive layout */
+@media (max-width: 700px) {
+    .about-section {
+        padding: 60px 16px;
+    }
+
+    .about-section h2 {
+        font-size: 1.7rem;
+    }
+
+    .about-section > .container > p {
+        margin-bottom: 32px;
+        font-size: 1rem;
+    }
+
+    .about-content {
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+
+    .about-item {
+        padding: 24px;
+    }
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+    .about-item {
+        transition: none;
+    }
+
+    .about-item:hover {
+        transform: none;
+    }
 }
