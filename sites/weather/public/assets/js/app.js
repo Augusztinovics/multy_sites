@@ -488,7 +488,7 @@ function updateWeatherMapOverlay(layerType) {
         `https://weathermaps.weatherapi.com/${layerType}/tiles/${dateHour}/{z}/{x}/{y}.png`
 
     weatherMapOverlay = L.tileLayer(tileUrl, {
-        opacity: 0.65,
+        opacity: 0.4,
         minZoom: 0,
         maxZoom: 19,
         maxNativeZoom: 6,

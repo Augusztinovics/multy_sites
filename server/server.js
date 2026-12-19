@@ -11,6 +11,8 @@ const PORT = Number(process.env.PORT) || 3000
 
 const sitesDirectory = path.join(__dirname, '..', 'sites')
 
+const { trackPageView } = require('../analytics/tracker')
+
 // Store all website applications
 const siteApps = new Map()
 
@@ -235,6 +237,57 @@ function loadSite(siteName) {
         })
 
     }
+
+    // =========================
+    // ANALYTICS
+    // =========================
+
+    siteApp.use((req, res, next) => {
+        if (req.method !== 'GET' || req.path.startsWith('/api/')) {
+            return next()
+        }
+
+        const page = new URL(req.originalUrl, 'http://localhost').pathname
+
+        // Ignore requests for files such as CSS, JS, images and fonts.
+        const isPageRequest =
+            page.endsWith('/') ||
+            page.endsWith('.html') ||
+            !/\.[^/]+$/.test(page)
+
+        if (!isPageRequest) {
+            return next()
+        }
+
+        const language =
+            req.language ||
+            (config.languages?.enabled
+                ? config.languages.default || 'en'
+                : '')
+
+        res.on('finish', () => {
+            const contentType = res.getHeader('content-type') || ''
+
+            const isHtmlResponse =
+                res.statusCode === 304 ||
+                (
+                    res.statusCode === 200 &&
+                    contentType.toString().includes('text/html')
+                )
+
+            if (!isHtmlResponse) return
+
+            trackPageView({
+                site: siteName,
+                page,
+                language
+            })
+
+            console.log('[Analytics] Page view:', siteName, page, res.statusCode)
+        })
+
+        next()
+    })
 
 
     // =========================

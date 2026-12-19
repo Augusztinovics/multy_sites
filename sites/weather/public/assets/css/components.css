@@ -1488,6 +1488,7 @@
     border: 1px solid var(--color-border);
     border-radius: var(--border-radius);
     background: var(--color-surface);
+    box-shadow: var(--shadow-sm);
 }
 
 .weather-map {
@@ -1691,5 +1692,67 @@
 }
 
 .marketing-spacer {
-    height: 150px;
+    min-height: 100px;
+    margin: var(--spacing-lg) 0;
+}
+
+/* Affiliate Section */
+.affiliate-section {
+    background: var(--color-background);
+}
+
+.affiliate-section[hidden],
+.affiliate-content[hidden] {
+    display: none;
+}
+
+.affiliate-region {
+   text-align: right;
+}
+
+.affiliate-link {
+    padding: var(--spacing-xs);
+    display: flex;
+    background: #fff;
+    align-items: center;
+    gap: var(--spacing-sm);
+    text-decoration: none;
+    border: 1px solid var(--border-color);
+    border-radius: 16px;
+    box-shadow: var(--shadow-sm);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+@media (max-width: 635px) {
+    .affiliate-link {
+        flex-direction: column;
+        text-align: center;
+    }
+}
+
+.affiliate-link img {
+    height: 50px;
+    width: auto;
+}
+
+.affiliate-link h4 {
+    font-size: var(--font-size-base);
+    color: #19447f;
+}
+
+.affiliate-link p {
+    font-size: var(--font-size-small);
+    color: #202631;
+}
+
+.affiliate-link:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+}
+
+.affiliate-disclaimer {
+    margin: 18px auto 0;
+    color: #777;
+    font-size: 0.82rem;
+    line-height: 1.6;
 }

@@ -102,6 +102,7 @@
         });
 
         updateLegalLinks();
+        updateAffiliateVisibility(getLanguage());
     }
 
     window.t = translate;
